@@ -517,6 +517,57 @@ button.fbx:disabled{cursor:default}
 #vcOut h3{margin:.2em 0}
 @media (max-width:860px){.fnwrap,.vcgrid{grid-template-columns:1fr}.fnrow{grid-template-columns:1fr}}
 
+/* ---- Day 7 revisions ---- */
+.svgfig{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.svgfig text{font-family:var(--body);fill:var(--ink);font-size:15px}
+.svgfig .lbl{font-weight:700;font-size:16px}
+.svgfig .sm{font-size:13px;fill:var(--muted)}
+.g-node{fill:var(--surface);stroke:var(--teal);stroke-width:2.5}
+.g-prov{fill:var(--teal-soft);stroke:var(--teal);stroke-width:2.5}
+.g-spon{fill:#f3ecec;stroke:var(--maroon);stroke-width:2.5}
+.g-comm{fill:var(--gold-soft);stroke:var(--gold);stroke-width:2.5}
+.g-arrow{stroke:var(--muted);stroke-width:2.5;fill:none;marker-end:url(#arr)}
+.fnlwrap{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-top:.8em}
+#fnlFig .band{fill:var(--teal-soft);stroke:var(--teal);stroke-width:2;transition:fill .25s}
+#fnlFig .band.act{fill:var(--gold-soft);stroke:var(--gold);stroke-width:4}
+#fnlFig text{font-family:var(--body);fill:var(--ink)}
+.phone{width:240px;margin:0 auto;border:10px solid #222;border-radius:30px;background:#fff;color:#222;min-height:400px;padding:14px 12px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.phone .ph-top{display:flex;justify-content:space-between;font-size:11px;color:#777;margin-bottom:8px}
+.phone h4{margin:4px 0 8px;font-family:var(--display);font-size:16px;color:#73000a}
+.phone .row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0}
+.phone .pbtn{display:block;text-align:center;background:#73000a;color:#fff;border-radius:8px;padding:8px;margin-top:10px;font-weight:700}
+.phone .field{border:1px solid #ccc;border-radius:6px;padding:6px 8px;margin:6px 0;color:#999}
+.phone .ok{font-size:42px;color:#2f6b3a;text-align:center;margin:20px 0 6px}
+.fstepcap{background:var(--surface);border-left:6px solid var(--gold);padding:12px 18px;border-radius:0 8px 8px 0;margin-top:.8em;min-height:3.5em}
+.fneq{font-family:Consolas,'Courier New',monospace;background:var(--surface);border:1px dashed var(--muted);border-radius:8px;padding:8px 12px;margin-top:.6em}
+.mgrid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start;margin-top:.6em}
+.igpost{background:#fff;color:#111;border:1px solid #dbdbdb;border-radius:8px;overflow:hidden;font-size:14px}
+.igpost .ighead{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.igpost .av{width:34px;height:34px;border-radius:50%;background:#73000a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.igpost .who b{display:block;font-size:14px}.igpost .who small{color:#777}
+.igpost .cta{display:flex;justify-content:space-between;align-items:center;background:#efefef;padding:9px 12px;font-weight:700}
+.igpost .icons{display:flex;gap:14px;padding:8px 12px 2px}
+.igpost .icons svg{width:24px;height:24px}
+.igpost .cap{padding:4px 12px 12px}
+.insights{background:var(--surface);border:2px solid var(--teal);border-radius:10px;padding:12px 16px}
+.insights h3{margin:0 0 .4em}
+.insights .ins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:.6em}
+.insights .ins div{background:var(--teal-soft);border-radius:8px;padding:6px 10px;text-align:center}
+.insights .ins b{display:block;font-size:1.3em;color:var(--maroon-ink)}
+.mdefs{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.92em;margin:.4em 0}
+.mdefs p{margin:0}
+.check.sm{padding:8px 12px;margin-top:.6em}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1em}
+.tps>div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:12px 16px}
+.tps>div:nth-child(2){border-top-color:var(--teal)}.tps>div:nth-child(3){border-top-color:var(--gold)}
+.tps h3{margin:0 0 .2em}.tps .t{display:block;font-size:.85em;color:var(--muted);font-weight:700;margin-bottom:.4em}.tps p{margin:0}
+.plans{margin:.6em 0 0;padding-left:1.3em}
+.plans li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:8px}
+.vcgrid{grid-template-columns:repeat(3,1fr)}
+.vcgrid>div:nth-child(4){border-top-color:var(--teal)}
+.vcgrid>div:nth-child(3){border-top-color:var(--maroon)}
+.ttnote{font-size:.85em;color:var(--muted);margin:.3em 0 0}
+@media (max-width:860px){.fnlwrap,.mgrid,.tps,.mdefs{grid-template-columns:1fr}.insights .ins{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -621,9 +672,13 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Customer journey</div>
     <h2>Online guests drop out at every step</h2>
-    <p>A <b>funnel</b> follows people through the steps toward an order. Fewer people make it through each step, and the biggest drop shows where to focus.</p>
-    <div class="chevs4"><div class="chv">1. Visit</div><div class="chv">2. Start an order</div><div class="chv">3. Reach checkout</div><div class="chv">4. Pay</div></div>
-    <div class="warn">Each step has its own rate, the share of people who continue. Improving the weakest step usually adds more orders than polishing a step that already works.</div>
+    <p>A <b>funnel</b> follows people through the steps toward an order. Fewer people make it through each step, so the shape narrows. Step through one month of The Copper Table's online orders from social media.</p>
+    <div class="fnlwrap">
+      <svg id="fnlFig" class="svgfig" viewBox="0 0 500 320" role="img" aria-label="Funnel narrowing from 5,000 visitors to 1,000 who start an order, 600 who reach checkout, and 300 who pay."><g class="fb" data-i="1"><path class="band" d="M20.0 15 L480.0 15 L430.0 85 L70.0 85 Z"/><text x="250" y="48.0" text-anchor="middle" font-weight="700" font-size="16">1. Visit the ordering page</text><text x="250" y="67.0" text-anchor="middle" font-size="14">5,000 people</text></g><g class="fb" data-i="2"><path class="band" d="M70.0 90 L430.0 90 L385.0 160 L115.0 160 Z"/><text x="250" y="123.0" text-anchor="middle" font-weight="700" font-size="16">2. Start an order</text><text x="250" y="142.0" text-anchor="middle" font-size="14">1,000 people</text></g><g class="fb" data-i="3"><path class="band" d="M115.0 165 L385.0 165 L345.0 235 L155.0 235 Z"/><text x="250" y="198.0" text-anchor="middle" font-weight="700" font-size="16">3. Reach checkout</text><text x="250" y="217.0" text-anchor="middle" font-size="14">600 people</text></g><g class="fb" data-i="4"><path class="band" d="M155.0 240 L345.0 240 L310.0 310 L190.0 310 Z"/><text x="250" y="273.0" text-anchor="middle" font-weight="700" font-size="16">4. Pay</text><text x="250" y="292.0" text-anchor="middle" font-size="14">300 people</text></g></svg>
+      <div class="phone" id="fnlPhone" aria-live="polite"></div>
+    </div>
+    <div class="actions"><button class="btn" id="fnlNext" type="button">Start</button><button class="btn ghost" id="fnlReset" type="button">Reset</button><span class="feedback" id="fnlStep"></span></div>
+    <div class="fstepcap" id="fnlCap">Press <b>Start</b> to follow 5,000 people who tapped a link to the ordering page.</div>
   </div>
 </section>
 
@@ -631,38 +686,71 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Interactive</div>
     <h2>Find the leak in The Copper Table&#39;s funnel</h2>
-    <p>5,000 people visit the online ordering page from social media this month. Move the sliders to change how many continue at each step.</p>
+    <p>Same funnel, and now you're the manager. Each slider is the <b>percent of people from the step before who keep going</b>. The numbers multiply down the funnel, so changing one step changes every step after it.</p>
     <div class="fnwrap" id="fnBox">
       <div>
-        <label><b>Start an order:</b> <span id="fnv0"></span><input type="range" min="5" max="60" value="20"></label>
-        <label><b>Reach checkout:</b> <span id="fnv1"></span><input type="range" min="10" max="100" value="60"></label>
-        <label><b>Complete payment:</b> <span id="fnv2"></span><input type="range" min="10" max="100" value="50"></label>
+        <label><b>Of the 5,000 visitors, how many start an order?</b> <span id="fnv0"></span><input type="range" min="5" max="60" value="20"></label>
+        <label><b>Of those, how many reach checkout?</b> <span id="fnv1"></span><input type="range" min="10" max="100" value="60"></label>
+        <label><b>Of those, how many pay?</b> <span id="fnv2"></span><input type="range" min="10" max="100" value="50"></label>
+        <button class="btn ghost" id="fnReset" type="button">Reset to 20 / 60 / 50</button>
       </div>
       <div id="fnBars"></div>
     </div>
+    <div class="fneq" id="fnEq" aria-live="polite"></div>
     <div class="warn" id="fnMsg" aria-live="polite"></div>
+    <p class="note"><b>Try it:</b> you have budget to raise <i>one</i> step by 10 points. Test each step, resetting in between. Which change adds the most orders, and why?</p>
   </div>
 </section>
 
 <section class="slide" data-title="Digital metrics">
   <div class="inner">
     <div class="kicker">Digital metrics</div>
-    <h2>Four numbers tell you how a campaign performed</h2>
-    <div class="strat">
-      <div><h3>Impressions</h3><p>How many times the content was shown.</p><p><b>Ex:</b> an Instagram post shown 20,000 times.</p></div>
-      <div><h3>Click rate</h3><p>Clicks divided by impressions.</p><p><b>Ex:</b> 600 clicks on 20,000 impressions is 3%.</p></div>
-      <div><h3>Order rate</h3><p>Orders divided by clicks.</p><p><b>Ex:</b> 48 orders from 600 clicks is 8%.</p></div>
-      <div><h3>Cost per order</h3><p>Money spent divided by orders.</p><p><b>Ex:</b> $240 spent for 48 orders is $5.00 each.</p></div>
+    <h2>Four numbers tell you how a post performed</h2>
+    <p>The Copper Table paid $162 to boost this post to local accounts for a weekend. Here's the post, and the numbers the platform reported back.</p>
+    <div class="mgrid">
+      <div class="igpost" aria-label="Mockup of a sponsored social media post">
+        <div class="ighead"><div class="av">CT</div><div class="who"><b>thecoppertable</b><small>Sponsored</small></div></div>
+        <svg viewBox="0 0 340 300" style="display:block;width:100%;height:auto" aria-hidden="true">
+  <rect width="340" height="300" fill="#e9dcc4"/><rect y="210" width="340" height="90" fill="#8a5a3c"/>
+  <ellipse cx="170" cy="190" rx="120" ry="58" fill="#fafafa" stroke="#ddd" stroke-width="3"/>
+  <ellipse cx="135" cy="180" rx="34" ry="22" fill="#fff"/><circle cx="135" cy="178" r="12" fill="#f2b21b"/>
+  <ellipse cx="205" cy="182" rx="40" ry="20" fill="#d9a45b"/><ellipse cx="205" cy="176" rx="36" ry="14" fill="#e8bf7c"/>
+  <circle cx="160" cy="215" r="8" fill="#c0392b"/><circle cx="175" cy="218" r="8" fill="#c0392b"/><circle cx="190" cy="214" r="7" fill="#7d9c3a"/>
+  <rect x="20" y="22" width="232" height="64" rx="8" fill="#73000a" opacity=".92"/>
+  <text x="34" y="50" fill="#fff" font-size="22" font-weight="800" font-family="Archivo, Arial">Weekend Brunch</text>
+  <text x="34" y="74" fill="#efe6cf" font-size="15" font-family="Arial">is back. Order ahead.</text>
+</svg>
+        <div class="cta"><span>Order now</span><span>&#8250;</span></div>
+        <div class="icons"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="none" stroke="#111" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 21 11.5z" fill="none" stroke="#111" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 11 14M22 3l-7 19-4-8-8-4z" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="cap"><b>1,284 likes</b><br><b>thecoppertable</b> Weekend brunch is back: local eggs, house biscuits, and the bacon jam everyone asks about. Order ahead through the link.</div>
+      </div>
+      <div>
+        <div class="insights">
+          <h3>Post insights (one weekend)</h3>
+          <div class="ins"><div><b>12,000</b>Impressions</div><div><b>360</b>Link clicks</div><div><b>27</b>Orders</div><div><b>$162</b>Spend</div></div>
+          <div class="mdefs">
+            <p><b>Impressions:</b> times the post appeared on a screen. One person scrolling past twice counts twice.</p>
+            <p><b>Click rate</b> = Clicks &divide; Impressions. <i>Was it interesting?</i></p>
+            <p><b>Order rate</b> = Orders &divide; Clicks. <i>Did it work?</i></p>
+            <p><b>Cost per order</b> = Spend &divide; Orders. <i>Was it worth it?</i></p>
+          </div>
+        </div>
+        <p style="margin:.8em 0 0"><b>Your turn:</b> do the math with a calculator.</p>
+        <div class="check sm"><label for="pm1"><b>Click rate?</b></label><input id="pm1" type="text" inputmode="decimal" placeholder="a percent"><button class="btn" id="pm1Btn" type="button">Check</button><span class="feedback" id="pm1Fb" aria-live="polite"></span></div>
+        <div class="check sm"><label for="pm2"><b>Order rate?</b></label><input id="pm2" type="text" inputmode="decimal" placeholder="a percent"><button class="btn" id="pm2Btn" type="button">Check</button><span class="feedback" id="pm2Fb" aria-live="polite"></span></div>
+        <div class="check sm"><label for="pm3"><b>Cost per order?</b></label><input id="pm3" type="text" inputmode="decimal" placeholder="dollars"><button class="btn" id="pm3Btn" type="button">Check</button><span class="feedback" id="pm3Fb" aria-live="polite"></span></div>
+      </div>
     </div>
-    <div class="warn">Each metric answers a different question: was it seen, was it interesting, did it work, and was it worth the cost?</div>
+    <p class="note">The 1,284 likes feel good but appear in none of the formulas. Likes show interest; orders and cost per order show whether the money worked.</p>
   </div>
 </section>
 
 <section class="slide" data-title="Excel: campaign metrics">
   <div class="inner">
     <div class="kicker">Excel: Chapter 3</div>
-    <h2>Calculate the rates for three channels</h2>
-    <p>Enter the data in A1:E4, then add three formula columns.</p>
+    <h2>From one post to three channels: let Excel do the math</h2>
+    <p>You just did the math for one post. The owner runs campaigns on Instagram, Facebook, and email every week, and doing it by hand for each one gets old fast. In Excel you write each formula <b>once</b> and fill it down, and the same three rates appear for every channel.</p>
+    <p>Download <b>BUS2110_Week2_Day2_Workbook.xlsx</b> from Canvas (Week 2, Tuesday), save it to your BUS2110 folder, and open the <b>Campaigns</b> tab. The data is already in A1:E4.</p>
     <div class="xlsplit">
       <div>
         <table class="dtab xlike">
@@ -674,9 +762,9 @@ button.fbx:disabled{cursor:default}
         </table>
       </div>
       <div class="steps">
-        <label><input type="checkbox"><span>In <b>F1</b> type Click rate. In <b>F2</b> enter <code>=C2/B2</code> and fill down.</span></label>
-        <label><input type="checkbox"><span>In <b>G1</b> type Order rate. In <b>G2</b> enter <code>=D2/C2</code> and fill down.</span></label>
-        <label><input type="checkbox"><span>In <b>H1</b> type Cost per order. In <b>H2</b> enter <code>=E2/D2</code> and fill down.</span></label>
+        <label><input type="checkbox"><span><b>Click rate</b> (clicks &divide; impressions): in <b>F2</b> enter <code>=C2/B2</code> and fill down.</span></label>
+        <label><input type="checkbox"><span><b>Order rate</b> (orders &divide; clicks): in <b>G2</b> enter <code>=D2/C2</code> and fill down.</span></label>
+        <label><input type="checkbox"><span><b>Cost per order</b> (spend &divide; orders): in <b>H2</b> enter <code>=E2/D2</code> and fill down.</span></label>
         <label><input type="checkbox"><span>Select F2:G4 and choose the <b>Percent Style</b> button. Format H2:H4 as <b>Currency</b>.</span></label>
       </div>
     </div>
@@ -698,6 +786,7 @@ button.fbx:disabled{cursor:default}
       <button class="btn" id="mt3Btn" type="button">Check</button>
       <span class="feedback" id="mt3Fb" aria-live="polite"></span>
     </div>
+    <p class="note">Record your answers on the <b>Checkpoints</b> tab.</p>
   </div>
 </section>
 
@@ -705,7 +794,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel: Chapter 3</div>
     <h2>Chart the channels and total the orders</h2>
-    <p>Use the same sheet. A chart makes the comparison obvious, but only if you pick the right columns.</p>
+    <p>Stay on the <b>Campaigns</b> tab. A chart makes the comparison obvious, but only if you pick the right columns.</p>
     <div class="xlsplit">
       <div class="steps">
         <label><input type="checkbox"><span>Select <b>A1:A4</b>, hold Ctrl, and also select <b>D1:D4</b> (Channel and Orders).</span></label>
@@ -745,7 +834,7 @@ button.fbx:disabled{cursor:default}
     <h2>Simulation lab: Excel Chapter 3</h2>
     <p>About 40 minutes, in class. The simulation practices creating charts, choosing chart types, and adding titles, axis titles and data labels, in the same task-by-task format the certification exam uses.</p>
     <div class="steps"><label><input type="checkbox"><span>Open <b>Pearson MyLab IT</b> from the link in Canvas and sign in.</span></label><label><input type="checkbox"><span>Start the <b>Chapter 3 simulation</b>.</span></label><label><input type="checkbox"><span>Try every task yourself first. Use the built-in hints only after a real attempt.</span></label><label><input type="checkbox"><span>No AI on simulations. The certification exam is AI-free, so this is where you find out what you can do alone.</span></label><label><input type="checkbox"><span>Stuck for more than two minutes? Raise your hand. If you run out of time, finish the simulation tonight.</span></label></div>
-    <div class="warn"><b>Outside class:</b> the Chapter 3 Pearson project. The due date is in Canvas.</div>
+    <div class="warn"><b>Outside class:</b> the Chapter 3 Pearson project, due <b>Sunday at 11:59 p.m.</b></div>
   </div>
 </section>
 
@@ -753,12 +842,29 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Social media</div>
     <h2>Social media runs on three roles</h2>
-    <p>A <b>social media information system (SMIS)</b> supports sharing content among a network of users. Three roles make it work.</p>
-    <div class="strat three">
-      <div><h3>User communities</h3><p>Online communities of people who share information.</p><p><b>Ex:</b> local diners swapping restaurant photos in a group.</p></div>
-      <div><h3>Social media sponsors</h3><p>Companies and organizations that choose to have a presence on a platform.</p><p><b>Ex:</b> The Copper Table&#39;s business page.</p></div>
-      <div><h3>Application providers</h3><p>Companies that operate the social media sites.</p><p><b>Ex:</b> the company that runs the platform and sells the ads.</p></div>
-    </div>
+    <p>A <b>social media information system (SMIS)</b> supports sharing content among a network of users. Three roles make it work, and money and data flow between them.</p>
+    <svg class="svgfig" viewBox="0 0 1000 330" role="img" aria-label="Diagram: the application provider runs the platform for both the business sponsor and the user community. The sponsor posts content and pays for ads; the community follows, shares and reviews.">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+  <rect class="g-prov" x="310" y="18" width="380" height="92" rx="12"/>
+  <text class="lbl" x="500" y="46" text-anchor="middle">Application provider</text>
+  <text class="sm" x="500" y="68" text-anchor="middle">Meta (Instagram, Facebook), TikTok, Yelp, Reddit</text>
+  <text class="sm" x="500" y="88" text-anchor="middle">runs the app and servers, sets the rules, sells the ads</text>
+  <rect class="g-spon" x="40" y="200" width="330" height="110" rx="12"/>
+  <text class="lbl" x="205" y="230" text-anchor="middle">Social media sponsor</text>
+  <text class="sm" x="205" y="252" text-anchor="middle">A business or organization with a presence:</text>
+  <text class="sm" x="205" y="272" text-anchor="middle">The Copper Table's page, Starbucks, Nike,</text>
+  <text class="sm" x="205" y="292" text-anchor="middle">your university's account</text>
+  <rect class="g-comm" x="630" y="200" width="330" height="110" rx="12"/>
+  <text class="lbl" x="795" y="230" text-anchor="middle">User community</text>
+  <text class="sm" x="795" y="252" text-anchor="middle">People who follow, share, and talk:</text>
+  <text class="sm" x="795" y="272" text-anchor="middle">a city foodies group, r/Cooking,</text>
+  <text class="sm" x="795" y="292" text-anchor="middle">the restaurant's followers</text>
+  <path class="g-arrow" d="M375 245 L625 245"/><text class="sm" x="500" y="236" text-anchor="middle">posts content and offers</text>
+  <path class="g-arrow" d="M625 285 L375 285"/><text class="sm" x="500" y="305" text-anchor="middle">shares, comments, reviews</text>
+  <path class="g-arrow" d="M230 196 L390 114"/><text class="sm" x="295" y="150" text-anchor="end">pays for ads</text>
+  <path class="g-arrow" d="M610 114 L770 196"/><text class="sm" x="705" y="150" text-anchor="start">shows ads, collects data</text>
+</svg>
+    <p class="note">Follow the money: the sponsor pays the provider, the provider earns by showing the community ads, and the community gets the app for free. That's why people say that on a free platform, your attention and data are the product.</p>
   </div>
 </section>
 
@@ -785,8 +891,8 @@ button.fbx:disabled{cursor:default}
     <div class="kicker">Social media</div>
     <h2>Two kinds of communities matter most to businesses</h2>
     <div class="strat three" style="grid-template-columns:1fr 1fr">
-      <div><h3>Defenders of Belief</h3><p>Groups that share a common belief and form around it.</p><p><b>Ex:</b> supporters of local, farm-to-table food.</p></div>
-      <div><h3>Seekers of Truth</h3><p>Groups with a shared desire to learn something, solve a problem, or make something happen.</p><p><b>Ex:</b> home cooks working out why a sauce keeps splitting.</p></div>
+      <div><h3>Brand communities (brand advocates)</h3><p>People who form around a shared loyalty or belief, and promote it. Members recommend the brand, defend it, and bring in new customers through <b>word of mouth</b>.</p><p><b>Real examples:</b> Harley-Davidson's owners group (H.O.G.); fans who post every new menu item from a favorite chain.</p><p><b>At The Copper Table:</b> regulars and farm-to-table fans who share photos and defend it against a bad review.</p><p class="ttnote">Textbook term: <i>Defenders of Belief</i></p></div>
+      <div><h3>Support communities (help and Q&amp;A)</h3><p>People who come together to learn something or solve a problem. Members answer each other's questions, often faster than the company could.</p><p><b>Real examples:</b> Apple Support Communities; help threads on Reddit.</p><p><b>At The Copper Table:</b> a group where diners ask about allergen-friendly options and other guests answer.</p><p class="ttnote">Textbook term: <i>Seekers of Truth</i></p></div>
     </div>
     <div class="warn">By paying attention to these groups, a business can build loyalty among existing customers and reach new ones whose interests match what it offers.</div>
   </div>
@@ -795,8 +901,9 @@ button.fbx:disabled{cursor:default}
 <section class="slide" data-title="Which community?">
   <div class="inner">
     <div class="kicker">Social media</div>
-    <h2>Defender of Belief or Seeker of Truth?</h2>
-<div class="dilist"><div class="di five" data-ans="Defender"><p>A group that champions locally sourced food and shares restaurants that match.</p><div class="dibtns"><button type="button" data-pick="Defender">Defender of Belief</button><button type="button" data-pick="Seeker">Seeker of Truth</button></div><p class="diwhy">The group is organized around a belief, so it is a Defender of Belief.</p></div><div class="di five" data-ans="Seeker"><p>A forum where people ask how to cook for guests with food allergies.</p><div class="dibtns"><button type="button" data-pick="Defender">Defender of Belief</button><button type="button" data-pick="Seeker">Seeker of Truth</button></div><p class="diwhy">The group is organized around solving a problem, so it is a Seeker of Truth.</p></div><div class="di five" data-ans="Seeker"><p>A thread where suppliers and chefs work out how to fix a late delivery.</p><div class="dibtns"><button type="button" data-pick="Defender">Defender of Belief</button><button type="button" data-pick="Seeker">Seeker of Truth</button></div><p class="diwhy">Solving a specific problem together marks a Seeker of Truth.</p></div><div class="di five" data-ans="Defender"><p>Followers who loyally defend a favorite restaurant against a bad review.</p><div class="dibtns"><button type="button" data-pick="Defender">Defender of Belief</button><button type="button" data-pick="Seeker">Seeker of Truth</button></div><p class="diwhy">A shared belief in the place makes this a Defender of Belief.</p></div></div>
+    <h2>Brand community or support community?</h2>
+    <p>Ask: is the group held together by <b>loyalty</b> to something, or by a <b>problem</b> to solve?</p>
+<div class="dilist"><div class="di five" data-ans="Defender"><p>A group that champions locally sourced food and shares restaurants that match.</p><div class="dibtns"><button type="button" data-pick="Defender">Brand community</button><button type="button" data-pick="Seeker">Support community</button></div><p class="diwhy">The group is held together by a shared belief and promotes places that match it: a brand community.</p></div><div class="di five" data-ans="Seeker"><p>A forum where people ask how to cook for guests with food allergies.</p><div class="dibtns"><button type="button" data-pick="Defender">Brand community</button><button type="button" data-pick="Seeker">Support community</button></div><p class="diwhy">People come to solve a problem and help each other: a support community.</p></div><div class="di five" data-ans="Seeker"><p>A thread where suppliers and chefs work out how to fix a late delivery.</p><div class="dibtns"><button type="button" data-pick="Defender">Brand community</button><button type="button" data-pick="Seeker">Support community</button></div><p class="diwhy">Working out a specific problem together marks a support community.</p></div><div class="di five" data-ans="Defender"><p>Followers who loyally defend a favorite restaurant against a bad review.</p><div class="dibtns"><button type="button" data-pick="Defender">Brand community</button><button type="button" data-pick="Seeker">Support community</button></div><p class="diwhy">Loyal fans defending the brand are brand advocates: a brand community.</p></div></div>
   </div>
 </section>
 
@@ -804,7 +911,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Interactive</div>
     <h2>Where social media adds value, and where it adds risk</h2>
-    <p>Select a business activity to see the type of community involved, how social media helps, and what can go wrong.</p>
+    <p>Pick an activity. Each one shows which community helps, how it helps, and the main risk.</p>
     <div class="actions" id="vcBtns">
       <button class="btn" type="button" data-k="sm" aria-pressed="true">Sales and marketing</button>
       <button class="btn ghost" type="button" data-k="cs" aria-pressed="false">Customer service</button>
@@ -861,7 +968,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel: Chapter 3</div>
     <h2>Was that spike a trend?</h2>
-    <p>Enter weekly online orders in A1:B7. A promotion ran in Week 4. Build a line chart, then judge what it shows.</p>
+    <p>Open the <b>Spike</b> tab. Weekly online orders are already in A1:B7. A promotion ran in Week 4. Build a line chart, then judge what it shows.</p>
     <div class="xlsplit">
       <div>
         <table class="dtab xlike">
@@ -878,7 +985,7 @@ button.fbx:disabled{cursor:default}
       <div class="steps">
         <label><input type="checkbox"><span>Select <b>B1:B7</b> and insert a <b>Line with Markers</b> chart. Set the horizontal labels to <b>A2:A7</b>.</span></label>
         <label><input type="checkbox"><span>Title it <code>Weekly Online Orders</code> and add axis titles.</span></label>
-        <label><input type="checkbox"><span>In <b>D1</b> type Usual week. In <b>D2</b> enter <code>=AVERAGE(B2:B4,B6:B7)</code>, which skips the promotion week.</span></label>
+        <label><input type="checkbox"><span>In <b>D2</b> (under "Usual week") enter <code>=AVERAGE(B2:B4,B6:B7)</code>, which skips the promotion week.</span></label>
         <label><input type="checkbox"><span>In <b>D3</b> enter <code>=(B5-D2)/D2</code> and format it as a percent.</span></label>
       </div>
     </div>
@@ -894,21 +1001,45 @@ button.fbx:disabled{cursor:default}
       <button class="btn" id="ev2Btn" type="button">Check</button>
       <span class="feedback" id="ev2Fb" aria-live="polite"></span>
     </div>
+    <p class="note">Record your answers on the <b>Checkpoints</b> tab.</p>
     <div class="warn">Orders returned to normal in Week 5. One promotion week lifts the total, but it is not a trend. Evidence of a lasting change would need several weeks above the usual level.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="What the data says">
+  <div class="inner">
+    <div class="kicker">Activity &middot; in class &middot; about 15 minutes</div>
+    <h2>What Does the Data Actually Say?</h2>
+    <p>A pattern in the data is not the same as an explanation for it. Say what the numbers show, without claiming more than the evidence allows.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Open the <b>Activity - What Does Data Say</b> tab. Choose one pattern from today: the Week 4 spike, or a difference between two channels.</span></label>
+      <label><input type="checkbox"><span><b>Observation:</b> one sentence on what the data shows, using the actual numbers.</span></label>
+      <label><input type="checkbox"><span><b>Explanations:</b> two different reasons it could have happened, including one you find less likely. Rate how likely each is.</span></label>
+      <label><input type="checkbox"><span><b>Evidence:</b> what extra data would help you tell the explanations apart? <b>Overreach:</b> one conclusion that would go too far, and why.</span></label>
+      <label><input type="checkbox"><span><b>Sample size:</b> how many orders or records are behind the number? Does that change your trust? Then copy your answers into <b>Week 2 - Activity 2</b> in Canvas.</span></label>
+    </div>
+    <div class="warn"><b>Example of overreach:</b> "The Week 4 promotion grew our business." Orders fell to 130 the next week, close to the usual 124, so the evidence shows a one-week lift, not lasting growth.</div>
+    <p class="note">Completion credit. This leads to Assignment 2, Audit 1, Step 4 and Assignment 3, Part 3.</p>
   </div>
 </section>
 
 <section class="slide" data-title="Your call">
   <div class="inner">
-    <div class="kicker">Decide</div>
+    <div class="kicker">Think, pair, share &middot; Decide</div>
     <h2>Where should the $300 ad budget go?</h2>
-    <p>The owner can spend $300 this month. Email costs $0.50 per order but reaches only the 4,000 people on the list. Instagram costs $5.00 per order and reaches many more people. Which plan fits the evidence best?</p>
-<div class="q" data-quiz>
-<p></p>
-<div class="opts"><button class="opt">Put it all into Instagram because it has the most impressions.</button><button class="opt" data-right>Use email for the whole list first because it is cheapest per order, then test Instagram and Facebook with the rest.</button><button class="opt">Split it evenly across channels without looking at the numbers.</button><button class="opt">Spend nothing until a perfect result is guaranteed.</button></div>
-<p class="explain">Cost per order favors Email, but the list is limited. Using the efficient channel first and testing the others with the remainder follows the evidence without treating a small test as proof.</p>
-</div>
-    <p class="lede">Discuss: what extra evidence would you want before moving more money to Instagram?</p>
+    <p>The owner can spend $300 this month. Email costs $0.50 per order but reaches only the 4,000 people on the list. Instagram costs $5.00 per order and reaches many more people. Four plans are on the table:</p>
+    <ol class="plans">
+      <li>Put it all into Instagram because it has the most impressions.</li>
+      <li>Use email for the whole list first because it is cheapest per order, then test Instagram and Facebook with the rest.</li>
+      <li>Split it evenly across channels without looking at the numbers.</li>
+      <li>Spend nothing until a perfect result is guaranteed.</li>
+    </ol>
+    <div class="tps">
+      <div><h3>Think</h3><span class="t">2 minutes, on your own</span><p>Pick a plan. Name the metric that decided it, and one limit of that metric.</p></div>
+      <div><h3>Pair</h3><span class="t">3 minutes, with a neighbor</span><p>Compare plans. If you agree, find the strongest argument <i>against</i> your plan.</p></div>
+      <div><h3>Share</h3><span class="t">With the class</span><p>What extra evidence would you want before moving more money to Instagram?</p></div>
+    </div>
+    <div class="warn"><b>Debrief:</b> plan 2 follows the evidence best. Cost per order favors email, but the list is limited, so using the efficient channel first and testing the others with what's left avoids treating one small result as proof.</div>
   </div>
 </section>
 
@@ -1051,6 +1182,9 @@ button.fbx:disabled{cursor:default}
   makeSort('poolM','binsM','sortCheckM','sortResetM','sortFbM',8);
   makeSort('poolR','binsR','sortCheckR','sortResetR','sortFbR',6);
 
+  numCheck('pm1','pm1Btn','pm1Fb',[3],'Correct: 3%. 360 clicks divided by 12,000 impressions.','Not quite. Divide clicks (360) by impressions (12,000), then convert to a percent.');
+  numCheck('pm2','pm2Btn','pm2Fb',[7.5],'Correct: 7.5%. 27 orders divided by 360 clicks.','Not quite. Order rate uses clicks, not impressions: 27 / 360.');
+  numCheck('pm3','pm3Btn','pm3Fb',[6],'Correct: $6.00 per order. $162 divided by 27 orders.','Not quite. Divide spend ($162) by orders (27).');
   numCheck('mt1','mt1Btn','mt1Fb',[15],'Correct: 15%. Facebook: 45 orders divided by 300 clicks.','Not quite. Order rate is Orders divided by Clicks, so 45 / 300 for Facebook.');
   numCheck('mt2','mt2Btn','mt2Fb',[5],'Correct: $5.00 per order. Instagram: $240 spend divided by 48 orders.','Not quite. Cost per order is Spend divided by Orders, so 240 / 48 for Instagram.');
   numCheck('mt3','mt3Btn','mt3Fb',[10],'Correct: 10%. Email: 400 clicks divided by 4,000 impressions.','Not quite. Click rate is Clicks divided by Impressions, so 400 / 4000 for Email.');
@@ -1067,28 +1201,30 @@ button.fbx:disabled{cursor:default}
       const r=sl.map(s=>+s.value/100);
       const n=[V,V*r[0],V*r[0]*r[1],V*r[0]*r[1]*r[2]];
       sl.forEach((s,i)=>document.getElementById('fnv'+i).textContent=s.value+'%');
+      document.getElementById('fnEq').textContent='5,000 visitors \u00d7 '+sl[0].value+'% = '+Math.round(n[1]).toLocaleString()+' start  \u2192  \u00d7 '+sl[1].value+'% = '+Math.round(n[2]).toLocaleString()+' reach checkout  \u2192  \u00d7 '+sl[2].value+'% = '+Math.round(n[3]).toLocaleString()+' orders';
       box.innerHTML=n.map((x,i)=>'<div class="fnrow"><span>'+names[i]+'</span><div class="fntrack"><i style="width:'+Math.max(1.5,x/V*100)+'%"></i></div><b>'+Math.round(x).toLocaleString()+'</b></div>').join('');
       const low=r.indexOf(Math.min(...r));
       msg.innerHTML='<b>'+Math.round(n[3]).toLocaleString()+' orders</b>, about <b>$'+Math.round(n[3]*31).toLocaleString()+'</b> at a $31 average check. The weakest step is <b>'+['starting an order','reaching checkout','completing payment'][low]+'</b> ('+sl[low].value+'%), so that is where a fix would pay off most.';
     }
     sl.forEach(s=>s.oninput=render);render();
+    document.getElementById('fnReset').onclick=()=>{[20,60,50].forEach((v,i)=>sl[i].value=v);render()};
   })();
 
   // value chain selector
   (function(){
     const D={
-      sm:['Sales and marketing','Defender of Belief','Outward to prospects','Social CRM and peer-to-peer sales','Loss of credibility and bad PR','Local farm-to-table fans share photos of the Copper Table and recommend it to friends. One careless or fake-looking post can damage trust.'],
-      cs:['Customer service','Seeker of Truth','Outward to customers','Peer-to-peer support','Loss of control','Guests answer each other\'s questions about allergens in an online group. It saves staff time, but the restaurant does not control what is said.'],
-      il:['Inbound logistics','Seeker of Truth','Upstream supply chain providers','Problem solving','Privacy','A group chat with produce suppliers sorts out a late delivery fast. Order volumes and prices may be shared more widely than intended.'],
-      ol:['Outbound logistics','Seeker of Truth','Downstream shippers and delivery partners','Problem solving','Privacy','Staff and drivers coordinate a missing delivery in a shared thread. Guest names and addresses must not leak.'],
-      op:['Operations','Seeker of Truth','Outward for user design, inward to operations','User-guided design and knowledge management','Efficiency and effectiveness','Guests vote on a new seasonal dish and the kitchen records what works. The risk is spending effort on feedback that does not improve the operation.'],
-      hr:['Human resources','Defender of Belief','Employee candidates and employee communication','Employee prospecting, recruiting, and evaluation','Error and loss of credibility','The restaurant posts open server jobs and finds candidates through their profiles. Judging someone from a profile can be wrong or unfair.']
+      sm:['Sales and marketing','Brand community','Fans recommend the restaurant to friends: free word of mouth.','One careless or fake-looking post can damage trust.','Farm-to-table fans share photos of their dinners.'],
+      cs:['Customer service','Support community','Guests answer each other\'s questions, saving staff time.','The restaurant does not control what people say.','A guest asks about gluten-free options and other diners reply.'],
+      il:['Inbound logistics','Support community','Suppliers and staff solve delivery problems fast.','Prices or order sizes get shared too widely.','A group chat sorts out a late produce delivery.'],
+      ol:['Outbound logistics','Support community','Staff and drivers coordinate deliveries in real time.','Guest names and addresses could leak.','A shared thread tracks down a missing delivery order.'],
+      op:['Operations','Support community','Guests help shape what the kitchen makes.','Effort spent on feedback that does not improve anything.','Guests vote on the next seasonal dish.'],
+      hr:['Human resources','Brand community','People who already like the brand apply for jobs.','Judging a candidate unfairly from a profile.','The restaurant posts openings and fans share them.']
     };
     const btns=[...document.querySelectorAll('#vcBtns button')],out=document.getElementById('vcOut');
     function show(k){
       const d=D[k];
       btns.forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-pressed',on);b.classList.toggle('ghost',!on)});
-      out.innerHTML='<h3>'+d[0]+'</h3><div class="vcgrid"><div><span class="tag">Community type</span>'+d[1]+'</div><div><span class="tag">Focus</span>'+d[2]+'</div><div><span class="tag">Dynamic process</span>'+d[3]+'</div><div><span class="tag">Risk</span>'+d[4]+'</div></div><p><b>At The Copper Table:</b> '+d[5]+'</p>';
+      out.innerHTML='<h3>'+d[0]+'</h3><div class="vcgrid"><div><span class="tag">Community</span>'+d[1]+'</div><div><span class="tag">How it helps</span>'+d[2]+'</div><div><span class="tag">Main risk</span>'+d[3]+'</div></div><p><b>At The Copper Table:</b> '+d[4]+'</p>';
     }
     btns.forEach(b=>b.onclick=()=>show(b.dataset.k));show('sm');
   })();
@@ -1108,6 +1244,36 @@ button.fbx:disabled{cursor:default}
     go.onclick=draw;draw();
   })();
 
+  // step-through funnel (slide 6)
+  (function(){
+    const fig=document.getElementById('fnlFig'); if(!fig) return;
+    const ph=document.getElementById('fnlPhone'), cap=document.getElementById('fnlCap'),
+          nx=document.getElementById('fnlNext'), rs=document.getElementById('fnlReset'), st=document.getElementById('fnlStep');
+    const top='<div class="ph-top"><span>9:41</span><span>thecoppertable.com</span></div>';
+    const screens=[
+      top+'<h4>The Copper Table</h4><p>Order online for pickup or delivery.</p><div class="row"><span>Brunch</span><span>&rsaquo;</span></div><div class="row"><span>Dinner</span><span>&rsaquo;</span></div><div class="row"><span>Desserts</span><span>&rsaquo;</span></div><span class="pbtn">Start an order</span>',
+      top+'<h4>Your order</h4><div class="row"><span>Bacon jam biscuit</span><span>$12</span></div><div class="row"><span>Shrimp &amp; grits</span><span>$16</span></div><div class="row"><span>Cold brew</span><span>$4</span></div><span class="pbtn">Go to checkout</span>',
+      top+'<h4>Checkout</h4><div class="field">Name</div><div class="field">Phone</div><div class="field">Card number</div><div class="row"><b>Total</b><b>$32.00</b></div><span class="pbtn">Pay $32.00</span>',
+      top+'<div class="ok">&#10003;</div><h4 style="text-align:center">Order placed!</h4><p style="text-align:center">Ready for pickup at 11:15.</p>'
+    ];
+    const caps=[
+      '<b>Step 1, Visit: 5,000 people.</b> They tapped a link in a post. Many are just looking at the menu.',
+      '<b>Step 2, Start an order: 1,000 people (20% of visitors).</b> 4,000 left without adding anything. Was the menu hard to read on a phone?',
+      '<b>Step 3, Reach checkout: 600 people (60% of starters).</b> 400 abandoned their cart. A surprise delivery fee is a common reason.',
+      '<b>Step 4, Pay: 300 orders (50% of checkouts).</b> Half quit at the payment form. In the end only 6% of visitors (300 of 5,000) ordered. Which step is the biggest leak? You will test that on the next slide.'
+    ];
+    let i=0;
+    function show(){
+      fig.querySelectorAll('.fb').forEach(g=>g.querySelector('.band').classList.toggle('act',+g.dataset.i===i));
+      if(i===0){ph.innerHTML=top+'<p style="color:#888;margin-top:120px;text-align:center">Phone view appears here</p>';cap.innerHTML='Press <b>Start</b> to follow 5,000 people who tapped a link to the ordering page.';st.textContent='';nx.textContent='Start';nx.disabled=false;return;}
+      ph.innerHTML=screens[i-1];cap.innerHTML=caps[i-1];st.textContent='Step '+i+' of 4';
+      nx.textContent=i<4?'Next step':'Done';nx.disabled=i>=4;
+    }
+    nx.onclick=()=>{if(i<4){i++;show();}};
+    rs.onclick=()=>{i=0;show();};
+    fig.querySelectorAll('.fb').forEach(g=>{g.style.cursor='pointer';g.onclick=()=>{i=+g.dataset.i;show();};});
+    show();
+  })();
 })();
 </script>
 </body>
