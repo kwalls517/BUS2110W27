@@ -583,6 +583,32 @@ button.fbx:disabled{cursor:default}
 .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:.6em}
 @media (max-width:860px){.tbx,.joingrid,.chain{grid-template-columns:1fr}.wts,.scorebar,.slbl{grid-template-columns:1fr}}
 
+/* ---- Week 3 Day 1 revisions ---- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:.8em}
+.facts>div{background:var(--surface);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:12px 16px;text-align:center}
+.facts b{display:block;font-family:var(--display);font-size:2.1em;color:var(--maroon-ink);line-height:1.1}
+.facts span{font-size:.9em;color:var(--muted)}
+.rtab{width:100%;border-collapse:collapse;background:var(--surface);margin-top:.8em;font-size:.92em}
+.rtab th,.rtab td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+.rtab th{background:var(--teal-soft);font-family:var(--display)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1em}
+.tps>div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:12px 16px}
+.tps>div:nth-child(2){border-top-color:var(--teal)}.tps>div:nth-child(3){border-top-color:var(--gold)}
+.tps h3{margin:0 0 .2em}.tps .t{display:block;font-size:.85em;color:var(--muted);font-weight:700;margin-bottom:.4em}.tps p{margin:0}
+.mxsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:.6em 0}
+.mxsteps div{background:var(--surface);border-top:5px solid var(--teal);border-radius:0 0 8px 8px;padding:8px 12px;font-size:.9em}
+.mxsteps b{display:block;color:var(--maroon-ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0}
+.presets button{border:2px solid var(--maroon);background:var(--surface);border-radius:999px;padding:6px 16px;font-weight:700}
+.presets button[aria-pressed=true]{background:var(--maroon);color:#fff}
+.wm{width:100%;border-collapse:collapse;background:var(--surface);font-size:.95em}
+.wm th,.wm td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.wm th{background:var(--teal-soft);font-family:var(--display)}
+.wm td:first-child,.wm th:first-child{text-align:left}
+.wm small{display:block;color:var(--muted);font-size:.78em}
+.wm tr.win td{background:var(--gold-soft);font-weight:700}
+.wm td.tot{font-family:var(--display);font-weight:800;font-size:1.15em;color:var(--maroon-ink)}
+@media (max-width:860px){.facts,.tps,.mxsteps{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -609,6 +635,7 @@ button.fbx:disabled{cursor:default}
       <div><h3>Excel practice</h3>Shares, growth, and business metrics</div>
       <div><h3>Excel vs. AI</h3>Who should do which task</div>
       <div><h3>Verify</h3>Check an AI claim in Excel</div>
+      <div><h3>Your team</h3>Team charter and Tableau Public</div>
       <div><h3>Log it</h3>Consultant Log entry #11</div>
     </div>
   </div>
@@ -640,10 +667,39 @@ button.fbx:disabled{cursor:default}
 <section class="slide" data-title="Certification exam">
   <div class="inner">
     <div class="kicker">Excel certification</div>
-    <h2>Excel certification exam</h2>
-    <p>Same skills, same format as Friday&#39;s practice exam. You have practiced every one of them on Copper Table files and in the Pearson simulations.</p>
-    <div class="steps"><label><input type="checkbox"><span>Sign in exactly as the exam instructions in Canvas describe. Raise your hand if the launch fails.</span></label><label><input type="checkbox"><span>Read each task twice before you touch the keyboard.</span></label><label><input type="checkbox"><span>Watch the clock, but do not rush the reading.</span></label><label><input type="checkbox"><span>Before you submit, return to any task you flagged.</span></label><label><input type="checkbox"><span>When you are done, close your laptop quietly. After a short break we start business analytics and meet your teams. If you cannot test today, a makeup exam is offered on Friday, January 22.</span></label></div>
-    <div class="warn">If something technical goes wrong, stop and raise your hand right away. Do not try to fix it yourself.</div>
+    <h2>Excel certification exam: getting signed in</h2>
+    <p>You take the exam on the <b>classroom computers</b>. Same skills, same format as Friday&#39;s GMetrix practice exam. Follow these steps in order, then stop and wait.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span><b>Create your Certiport account</b> at certiport.com if you haven&#39;t already. Use your Elon email.</span></label>
+      <label><input type="checkbox"><span><b>Write down your Certiport username and password</b> now, on paper. Compass does not fill them in for you, and you can&#39;t look them up once the exam software is open.</span></label>
+      <label><input type="checkbox"><span>On the classroom computer, go to <b>appsanywhere.elon.edu</b> and sign in with your Elon account.</span></label>
+      <label><input type="checkbox"><span>Find and launch <b>Compass Cloud</b>.</span></label>
+      <label><input type="checkbox"><span>Sign in to Compass with your <b>Certiport</b> username and password (the ones you wrote down).</span></label>
+      <label><input type="checkbox"><span><b>Stop and wait.</b> I will give you the exam code. Do not start until I do.</span></label>
+    </div>
+    <div class="warn">If something technical goes wrong at any step, stop and raise your hand right away. Do not try to fix it yourself. If you cannot test today, the makeup exam is Friday, January 22.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Exam details">
+  <div class="inner">
+    <div class="kicker">Excel certification</div>
+    <h2>What to expect once you start</h2>
+    <p>The exam is <b>Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)</b>, exam MO-210, delivered by Certiport.</p>
+    <div class="facts">
+      <div><b>700</b><span>out of 1,000 to pass</span></div>
+      <div><b>50</b><span>minutes for the exam</span></div>
+      <div><b>0</b><span>minutes counted during the tutorial</span></div>
+      <div><b>Now</b><span>your score appears when you finish</span></div>
+    </div>
+    <div class="steps" style="margin-top:1em">
+      <label><input type="checkbox"><span><b>The tutorial comes first, and the clock has not started.</b> Read it calmly; your 50 minutes begin after you leave it.</span></label>
+      <label><input type="checkbox"><span>The exam is a series of <b>projects</b>, each a workbook with several tasks. You work in real Excel.</span></label>
+      <label><input type="checkbox"><span>Tasks describe <b>what to accomplish</b>, often without naming the button or function. Ask yourself, &quot;which Excel tool does that?&quot;</span></label>
+      <label><input type="checkbox"><span>Stuck on a task? Mark it and move on. Every task is worth trying, and you can come back.</span></label>
+      <label><input type="checkbox"><span>No AI, no notes, no phones, nothing else open. When you finish, sit quietly until everyone is done.</span></label>
+    </div>
+    <div class="warn">After a short break we start business analytics and meet your teams.</div>
   </div>
 </section>
 
@@ -712,14 +768,18 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
-<section class="slide" data-title="ROI calculator">
+<section class="slide" data-title="Which metric?">
   <div class="inner">
-    <div class="kicker">Interactive</div>
-    <h2>Is the investment worth it?</h2>
-    <p>The Copper Table is considering a loyalty program. Move the sliders to change what it costs and what it earns.</p>
-    <div class="wts"><b>Cost</b><input id="roiC" type="range" min="1000" max="10000" step="500" value="5000"><span id="roiCv"></span></div>
-    <div class="wts"><b>Benefit</b><input id="roiB" type="range" min="1000" max="15000" step="500" value="6500"><span id="roiBv"></span></div>
-    <div class="warn" id="roiMsg" aria-live="polite"></div>
+    <div class="kicker">Business metrics</div>
+    <h2>Which metric answers the owner&#39;s question?</h2>
+    <p>Each metric answers a different question. Pick the one the owner needs.</p>
+    <div class="dilist">
+      <div class="di five" data-ans="Margin"><p>&quot;Of every $100 we took in last month, how much did we actually keep after paying for food, staff, and rent?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Profit margin: profit divided by sales. It tells you how much of each dollar you keep.</p></div>
+      <div class="di five" data-ans="ROI"><p>&quot;We spent $3,000 on patio heaters to keep outdoor seating open in winter. Did it pay off?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">ROI compares what an investment earned with what it cost.</p></div>
+      <div class="di five" data-ans="Churn"><p>&quot;Of the 200 guests who joined our loyalty program last year, how many have stopped coming?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Churn rate: customers lost divided by customers at the start.</p></div>
+      <div class="di five" data-ans="Share"><p>&quot;Are we winning business from the other casual restaurants downtown, or just growing with the area?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Market share compares your sales with the whole market&#39;s. Your sales can grow while your share shrinks.</p></div>
+      <div class="di five" data-ans="ROI"><p>&quot;A catering package cost $2,500 to launch and brought in $4,000 of profit. Was it a good use of money?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Benefit compared with cost is ROI: ($4,000 &minus; $2,500) &divide; $2,500 = 60%.</p></div>
+    </div>
   </div>
 </section>
 
@@ -738,6 +798,21 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
+<section class="slide" data-title="Decision process TPS">
+  <div class="inner">
+    <div class="kicker">Think, pair, share &middot; Decision-making</div>
+    <h2>Walk one decision through the five steps</h2>
+    <p>The Copper Table&#39;s owner is wondering: <b>&quot;Should we open for Sunday brunch?&quot;</b></p>
+    <div class="tps">
+      <div><h3>Think</h3><span class="t">3 minutes, on your own</span><p>Write one sentence for each step: Define, Gather, Analyze, Choose, Act and check. Be specific about the data in Gather.</p></div>
+      <div><h3>Pair</h3><span class="t">3 minutes, with a neighbor</span><p>Compare. Did you define the same goal? Which step was hardest to make specific?</p></div>
+      <div><h3>Share</h3><span class="t">With the class</span><p>What would you measure in &quot;Act and check&quot; to know whether brunch worked?</p></div>
+    </div>
+    <div class="warn"><b>One way it could go:</b>
+      <b>Define:</b> Would brunch add profit without hurting Saturday dinner? <b>Gather:</b> Sunday foot traffic nearby, competitors&#39; brunch prices, staff availability, ingredient costs. <b>Analyze:</b> estimate covers, average check, and added labor cost. <b>Choose:</b> run brunch as a four-week pilot (last Wednesday&#39;s go-live idea) instead of committing. <b>Act and check:</b> compare brunch profit and Saturday sales with the four weeks before.</div>
+  </div>
+</section>
+
 <section class="slide" data-title="Which step?">
   <div class="inner">
     <div class="kicker">Decision-making</div>
@@ -749,16 +824,22 @@ button.fbx:disabled{cursor:default}
 <section class="slide" data-title="Decision matrix">
   <div class="inner">
     <div class="kicker">Interactive</div>
-    <h2>Weigh the options against your priorities</h2>
-    <p>The owner has three ideas. Each is scored from 1 (poor) to 5 (strong) on three criteria. Change how much each criterion matters and watch the ranking move.</p>
-    <table class="matrix"><tr><th>Option</th><th>Profit impact</th><th>Ease</th><th>Low risk</th></tr>
-      <tr><td>A. Weekend dine-in promotion</td><td>5</td><td>4</td><td>4</td></tr>
-      <tr><td>B. Expand delivery</td><td>2</td><td>3</td><td>3</td></tr>
-      <tr><td>C. Pickup discount</td><td>3</td><td>5</td><td>5</td></tr></table>
-    <div class="wts"><b>Profit weight</b><input id="wP" type="range" min="1" max="10" value="6"><span id="wPv"></span></div>
-    <div class="wts"><b>Ease weight</b><input id="wE" type="range" min="1" max="10" value="3"><span id="wEv"></span></div>
-    <div class="wts"><b>Risk weight</b><input id="wR" type="range" min="1" max="10" value="3"><span id="wRv"></span></div>
-    <div id="mxBars"></div>
+    <h2>A decision matrix: score, weight, multiply, add</h2>
+    <p>The owner has three ideas and wants to pick one. A weighted decision matrix makes the choice visible in four steps.</p>
+    <div class="mxsteps">
+      <div><b>1. List options</b>A, B, and C below.</div>
+      <div><b>2. Score each</b>1 (poor) to 5 (strong) on each criterion.</div>
+      <div><b>3. Weight criteria</b>How much each matters. Weights add to 100%.</div>
+      <div><b>4. Multiply and add</b>Score &times; weight, then total each row. Highest wins.</div>
+    </div>
+    <p style="margin:.4em 0 0"><b>Which owner are you?</b> Pick one and watch the weights and totals change.</p>
+    <div class="presets" id="mxPre">
+      <button type="button" data-w="60,20,20" aria-pressed="true">Profit first</button>
+      <button type="button" data-w="20,60,20" aria-pressed="false">Short on staff (ease matters)</button>
+      <button type="button" data-w="20,20,60" aria-pressed="false">Can&#39;t afford a mistake (risk matters)</button>
+      <button type="button" data-w="40,30,30" aria-pressed="false">Balanced</button>
+    </div>
+    <table class="wm" id="mxTab"></table>
     <div class="warn" id="mxMsg" aria-live="polite"></div>
   </div>
 </section>
@@ -767,8 +848,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel review</div>
     <h2>Excel practice: orders by month</h2>
-    <p>Enter the monthly order counts in A1:D4. Then add totals, shares, and a chart.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Month</td><td>Dine-in</td><td>Delivery</td><td>Pickup</td></tr><tr><td>Oct</td><td class="n">27</td><td class="n">10</td><td class="n">3</td></tr><tr><td>Nov</td><td class="n">23</td><td class="n">13</td><td class="n">3</td></tr><tr><td>Dec</td><td class="n">16</td><td class="n">18</td><td class="n">7</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>In <b>E1</b> type Total. In <b>E2</b> enter <code>=SUM(B2:D2)</code> and fill down.</span></label><label><input type="checkbox"><span>In <b>F1</b> type Delivery share. In <b>F2</b> enter <code>=C2/E2</code>, fill down, and format as <b>Percent</b>.</span></label><label><input type="checkbox"><span>Select A1:D4 and insert a <b>Clustered Column</b> chart. Add a title, axis titles, and a legend.</span></label><label><input type="checkbox"><span>Notice which series rises and which falls from October to December.</span></label></div></div>
+    <p>Time to put metrics into Excel. Download <b>BUS2110_Week3_Day1_Workbook.xlsx</b> from Canvas (Week 3, Tuesday) and open the <b>Orders by Month</b> tab. The monthly order counts are already in A1:D4.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Month</td><td>Dine-in</td><td>Delivery</td><td>Pickup</td></tr><tr><td>Oct</td><td class="n">27</td><td class="n">10</td><td class="n">3</td></tr><tr><td>Nov</td><td class="n">23</td><td class="n">13</td><td class="n">3</td></tr><tr><td>Dec</td><td class="n">16</td><td class="n">18</td><td class="n">7</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>In <b>E2</b> (Total) enter <code>=SUM(B2:D2)</code> and fill down.</span></label><label><input type="checkbox"><span>In <b>F2</b> (Delivery share) enter <code>=C2/E2</code>, fill down, and format as <b>Percent</b>.</span></label><label><input type="checkbox"><span>Select A1:D4 and insert a <b>Clustered Column</b> chart. Add a title, axis titles, and a legend.</span></label><label><input type="checkbox"><span>In <b>D6</b>, find delivery growth from October to December: <code>=(C4-C2)/C2</code>. Format as Percent.</span></label></div></div>
     <div class="check">
       <label for="mo1"><b>What is the total number of orders in October?</b></label>
       <input id="mo1" type="text" inputmode="decimal" placeholder="a number">
@@ -795,8 +876,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel review</div>
     <h2>Excel practice: business metrics</h2>
-    <p>Enter these figures in A1:B7. Then write a formula for each metric.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th></tr><tr><td>Measure</td><td>Value</td></tr><tr><td>Program cost</td><td class="n">1200</td></tr><tr><td>Extra profit earned</td><td class="n">1800</td></tr><tr><td>Customers at start</td><td class="n">200</td></tr><tr><td>Customers lost</td><td class="n">14</td></tr><tr><td>Copper Table sales</td><td class="n">18000</td></tr><tr><td>Local casual dining sales</td><td class="n">240000</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>In <b>D1</b> type ROI. In <b>D2</b> enter <code>=(B3-B2)/B2</code>. Format as <b>Percent</b>.</span></label><label><input type="checkbox"><span>In <b>D3</b> type Churn. In <b>D4</b> enter <code>=B5/B4</code>. Format as <b>Percent</b>.</span></label><label><input type="checkbox"><span>In <b>D5</b> type Market share. In <b>D6</b> enter <code>=B6/B7</code>. Format as <b>Percent</b>.</span></label></div></div>
+    <p>Open the <b>Business Metrics</b> tab. The figures are already in A1:B7. Write a formula for each metric in the yellow cells.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th></tr><tr><td>Measure</td><td>Value</td></tr><tr><td>Program cost</td><td class="n">1200</td></tr><tr><td>Extra profit earned</td><td class="n">1800</td></tr><tr><td>Customers at start</td><td class="n">200</td></tr><tr><td>Customers lost</td><td class="n">14</td></tr><tr><td>Copper Table sales</td><td class="n">18000</td></tr><tr><td>Local casual dining sales</td><td class="n">240000</td></tr></table></div><div class="steps"><label><input type="checkbox"><span><b>ROI</b> in <b>E1</b>: <code>=(B3-B2)/B2</code>. Format as <b>Percent</b>.</span></label><label><input type="checkbox"><span><b>Churn</b> in <b>E2</b>: <code>=B5/B4</code>. Format as <b>Percent</b>.</span></label><label><input type="checkbox"><span><b>Market share</b> in <b>E3</b>: <code>=B6/B7</code>. Format as <b>Percent</b>.</span></label></div></div>
     <div class="check">
       <label for="kp1"><b>What is the ROI of the loyalty program? (Number only.)</b></label>
       <input id="kp1" type="text" inputmode="decimal" placeholder="a percent">
@@ -856,8 +937,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel vs. AI</div>
     <h2>Check the AI claim</h2>
-    <p>An AI wrote two claims about last week&#39;s sales. Enter the sales in A1:B8 and test each claim.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th></tr><tr><td>Day</td><td>Sales</td></tr><tr><td>Mon</td><td class="n">1200</td></tr><tr><td>Tue</td><td class="n">1050</td></tr><tr><td>Wed</td><td class="n">1350</td></tr><tr><td>Thu</td><td class="n">1500</td></tr><tr><td>Fri</td><td class="n">2600</td></tr><tr><td>Sat</td><td class="n">3100</td></tr><tr><td>Sun</td><td class="n">1700</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Claim 1: &quot;Saturday made up about 40% of the week&#39;s sales.&quot; In <b>D2</b> enter <code>=B7/SUM(B2:B8)</code>.</span></label><label><input type="checkbox"><span>Claim 2: &quot;Friday through Sunday made up about 60% of sales.&quot; In <b>D3</b> enter <code>=SUM(B6:B8)/SUM(B2:B8)</code>.</span></label><label><input type="checkbox"><span>Format both as <b>Percent</b> and compare with the claims.</span></label></div></div>
+    <p>An AI wrote two claims about last week&#39;s sales. Open the <b>AI Claims</b> tab; the sales are already in A1:B8. Test each claim.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th></tr><tr><td>Day</td><td>Sales</td></tr><tr><td>Mon</td><td class="n">1200</td></tr><tr><td>Tue</td><td class="n">1050</td></tr><tr><td>Wed</td><td class="n">1350</td></tr><tr><td>Thu</td><td class="n">1500</td></tr><tr><td>Fri</td><td class="n">2600</td></tr><tr><td>Sat</td><td class="n">3100</td></tr><tr><td>Sun</td><td class="n">1700</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Claim 1: &quot;Saturday made up about 40% of the week&#39;s sales.&quot; In <b>D2</b> enter <code>=B7/SUM(B2:B8)</code>.</span></label><label><input type="checkbox"><span>Claim 2: &quot;Friday through Sunday made up about 60% of sales.&quot; In <b>D3</b> enter <code>=SUM(B6:B8)/SUM(B2:B8)</code>.</span></label><label><input type="checkbox"><span>Format both as <b>Percent</b>. In <b>D5</b>, enter which claim was badly wrong (1 or 2).</span></label></div></div>
     <div class="check">
       <label for="vc1"><b>What share of sales was Saturday? (One decimal place, number only.)</b></label>
       <input id="vc1" type="text" inputmode="decimal" placeholder="a percent">
@@ -871,6 +952,7 @@ button.fbx:disabled{cursor:default}
       <span class="feedback" id="vc2Fb" aria-live="polite"></span>
     </div>
 <div class="warn">One claim was badly wrong and one was close. You cannot know which until you check each one.</div>
+    <p class="note">Record your answers on the <b>Checkpoints</b> tab (questions 1 to 8 cover all three Excel slides).</p>
   </div>
 </section>
 
@@ -879,27 +961,46 @@ button.fbx:disabled{cursor:default}
     <div class="kicker">Assignment 3</div>
     <h2>Final Consulting Engagement: meet your team</h2>
     <p>The Copper Table&#39;s owner is hiring consulting teams this week. Tomorrow you get her data. Today you get organized. There are only three class days, so use them well.</p>
+    <p><b>Your teams are set.</b> I assigned them over the weekend based on your answers to Friday&#39;s team skills survey, so each team has a mix of strengths. Find your team and sit together.</p>
     <div class="strat">
-      <div><h3>The team</h3>Teams of about four. Sit together for the next three days and swap contact details today.</div>
+      <div><h3>The team</h3>Teams of about four, built from Friday&#39;s survey. Sit together for the next three days and swap contact details today.</div>
       <div><h3>The question</h3>Compare the business questions from your Client Discovery Briefs. Tomorrow, once you see the data, your team will agree on one question it can answer: keep, modify, or replace.</div>
       <div><h3>The work</h3>In class: clean, analyze, and visualize the data together. Outside class: the management deliverable and your slides.</div>
       <div><h3>Friday, January 22</h3>A five-minute team presentation, then questions. Every team member should be ready to answer, with a Consultant Log in hand.</div>
     </div>
-    <div class="warn">The full assignment and rubric are in Canvas. <b>Before Thursday:</b> install Tableau using the link in Canvas so it is ready when we need it.</div>
+    <div class="warn">The full assignment and rubric are in Canvas. <b>Before Thursday:</b> install Tableau Public (next slide but one) so it is ready when we need it.</div>
   </div>
 </section>
 
-<section class="slide" data-title="Your call">
+<section class="slide" data-title="Team charter activity">
   <div class="inner">
-    <div class="kicker">Decide</div>
-    <h2>The owner asks: &quot;Should we expand delivery?&quot;</h2>
-    <p>You have just started. What is the best first move?</p>
-<div class="q" data-quiz>
-<p></p>
-<div class="opts"><button class="opt">Say yes, because delivery is growing.</button><button class="opt" data-right>Define the question, gather the order data, and compare profit by channel before recommending anything.</button><button class="opt">Ask an AI tool and use its answer.</button><button class="opt">Say no, because delivery has fees.</button></div>
-<p class="explain">The decision process starts by defining the problem and gathering data. Growth alone does not show whether delivery is profitable, and an AI answer without data is a guess.</p>
-</div>
-    <p class="lede">Discuss: what data would change your mind either way?</p>
+    <div class="kicker">Activity &middot; in class &middot; about 15 minutes &middot; with your team</div>
+    <h2>Team Charter &amp; Candidate Questions</h2>
+    <p>A team that agrees how it will work finishes better work. One person shares their screen; everyone fills in their own copy.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Open the <b>Activity - Team Charter</b> tab. In rows 6 to 9, list each member, the best way to reach them, and a starting role: <b>Analyst</b>, <b>Visualizer</b>, <b>Checker</b>, or <b>Writer</b>.</span></label>
+      <label><input type="checkbox"><span>In rows 14 to 17, each member adds the final business question from their Client Discovery Brief. Rate each: specific, answerable with data, matters to The Copper Table, could change a decision?</span></label>
+      <label><input type="checkbox"><span>In <b>B19</b>, choose your <b>two candidate questions</b>. Tomorrow, once you see the data, you&#39;ll keep, modify, or replace them.</span></label>
+      <label><input type="checkbox"><span>Agree on two team rules: where you keep shared files (<b>B21</b>) and what happens if someone misses a deadline (<b>B23</b>).</span></label>
+      <label><input type="checkbox"><span>Each member copies the team&#39;s answers into <b>Week 3 - Activity 1</b> in Canvas (text entry).</span></label>
+    </div>
+    <p class="note">Completion credit. This leads to Assignment 3, Part 1, and your team contribution statement.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Install Tableau Public">
+  <div class="inner">
+    <div class="kicker">Before Thursday &middot; on your own laptop</div>
+    <h2>Download Tableau Public</h2>
+    <p>Tableau is the visualization tool your team will use for the project. The free version is called <b>Tableau Public</b> (the app is Tableau Desktop Public Edition). It runs on <b>Windows and Mac</b>, not Chromebooks or iPads.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Go to <b>tableau.com/products/public/download</b>.</span></label>
+      <label><input type="checkbox"><span>Enter your Elon email and select the download button. The site detects whether you are on Windows or Mac.</span></label>
+      <label><input type="checkbox"><span>Open the downloaded installer, accept the license, and select <b>Install</b>. On a Mac, drag Tableau Public into Applications if asked.</span></label>
+      <label><input type="checkbox"><span>Open Tableau Public. On the start page, under <b>Connect</b>, you should see <b>Microsoft Excel</b> and <b>Text file</b>. If you do, you&#39;re ready.</span></label>
+      <label><input type="checkbox"><span>Optional: create a free Tableau Public profile at public.tableau.com. You only need it if you want to publish a view online.</span></label>
+    </div>
+    <div class="warn"><b>Remember Day 9:</b> anything you <i>publish</i> to Tableau Public is visible to anyone on the internet. Save your project work on your own computer with <b>File &rarr; Save As</b> and never publish the Copper Table data. If the install fails or you don&#39;t have a Windows or Mac laptop, tell me before Thursday.</div>
   </div>
 </section>
 
@@ -1061,24 +1162,21 @@ button.fbx:disabled{cursor:default}
   numCheck('kp3','kp3Btn','kp3Fb',[7.5],'Correct: 7.5%. 18,000 divided by 240,000.','Not quite. Market share is company sales divided by total market sales.');
   numCheck('vc1','vc1Btn','vc1Fb',[24.8],'Correct: 24.8%. The AI claimed about 40%, so it was badly wrong.','Not quite. Saturday is 3,100 out of a weekly total of 12,500.');
   numCheck('vc2','vc2Btn','vc2Fb',[59.2],'Correct: 59.2%. The AI claim of about 60% was close.','Not quite. Friday + Saturday + Sunday is 7,400 out of 12,500.');
+
   (function(){
-    const c=document.getElementById('roiC'),b=document.getElementById('roiB'),m=document.getElementById('roiMsg');
-    function r(){const C=+c.value,B=+b.value,roi=(B-C)/C*100;
-      document.getElementById('roiCv').textContent='$'+C.toLocaleString();document.getElementById('roiBv').textContent='$'+B.toLocaleString();
-      m.innerHTML='ROI = ('+B.toLocaleString()+' &minus; '+C.toLocaleString()+') / '+C.toLocaleString()+' = <b>'+roi.toFixed(0)+'%</b>. '+(roi<0?'The program does not earn back its cost.':(roi===0?'The program only breaks even.':'The program returns '+roi.toFixed(0)+' cents of profit for every dollar spent, beyond getting the dollar back.'))}
-    c.oninput=r;b.oninput=r;r();
-  })();
-  (function(){
-    const ids=['wP','wE','wR'],O=[['A. Weekend dine-in promotion',[5,4,4]],['B. Expand delivery',[2,3,3]],['C. Pickup discount',[3,5,5]]];
-    const box=document.getElementById('mxBars'),msg=document.getElementById('mxMsg');
-    function r(){
-      const w=ids.map(i=>+document.getElementById(i).value);ids.forEach((i,k)=>document.getElementById(i+'v').textContent=w[k]);
-      const tot=w.reduce((a,b)=>a+b,0);
-      const sc=O.map(o=>o[1].reduce((a,s,k)=>a+s*w[k],0)/tot);const best=sc.indexOf(Math.max(...sc));
-      box.innerHTML=O.map((o,i)=>'<div class="scorebar'+(i===best?' win':'')+'"><span>'+o[0]+'</span><div class="fntrack"><i style="width:'+(sc[i]/5*100)+'%"></i></div><b>'+sc[i].toFixed(2)+'</b></div>').join('');
-      msg.innerHTML='<b>'+O[best][0]+'</b> scores highest. The scores did not change, only the priorities did. A matrix does not remove judgment. It shows you exactly where your judgment is.';
+    const O=[['A. Weekend dine-in promotion',[5,4,4]],['B. Expand delivery',[2,3,3]],['C. Pickup discount',[3,5,5]]];
+    const C=['Profit impact','Ease','Low risk'];
+    const tab=document.getElementById('mxTab'),msg=document.getElementById('mxMsg'),pre=document.getElementById('mxPre');
+    function r(w){
+      const W=w.map(x=>x/100);
+      const tot=O.map(o=>o[1].reduce((a,s,k)=>a+s*W[k],0));const best=tot.indexOf(Math.max(...tot));
+      let h='<tr><th>Option</th>'+C.map((c,k)=>'<th>'+c+'<small>weight '+w[k]+'%</small></th>').join('')+'<th>Total</th></tr>';
+      h+=O.map((o,i)=>'<tr'+(i===best?' class="win"':'')+'><td>'+o[0]+'</td>'+o[1].map((s,k)=>'<td>'+s+' &times; '+W[k].toFixed(2)+' = <b>'+(s*W[k]).toFixed(1)+'</b></td>').join('')+'<td class="tot">'+tot[i].toFixed(1)+'</td></tr>').join('');
+      tab.innerHTML=h;
+      msg.innerHTML='<b>'+O[best][0]+'</b> wins with '+tot[best].toFixed(1)+' out of 5. The scores never changed; only the owner&#39;s priorities did. Notice that B never wins: it scores lowest on every criterion, so no weighting can rescue it.';
     }
-    ids.forEach(i=>document.getElementById(i).oninput=r);r();
+    pre.querySelectorAll('button').forEach(b=>b.onclick=()=>{pre.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r(b.dataset.w.split(',').map(Number))});
+    r([60,20,20]);
   })();
 
 })();
