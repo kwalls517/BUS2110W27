@@ -541,6 +541,41 @@ button.fbx:disabled{cursor:default}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:.6em}
 @media (max-width:860px){.tempwrap,.cols2{grid-template-columns:1fr}}
 
+/* ---- Day 9 revisions ---- */
+.proposal{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--maroon);border-radius:0 10px 10px 0;padding:18px 24px;font-size:1.2em;line-height:1.55;margin-top:.6em}
+.proposal .ph{font-family:var(--display);font-weight:800;color:var(--maroon-ink);font-size:.8em;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.3em}
+.proposal p{max-width:none;margin:0 0 .5em}
+.fields{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 .2em}
+.fields span{background:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:2px 12px;font-size:.85em;font-weight:700}
+.lvl3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:.8em}
+.lvl3>div{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--good);border-radius:0 0 10px 10px;padding:14px 18px}
+.lvl3>div:nth-child(2){border-top-color:var(--gold)}.lvl3>div:nth-child(3){border-top-color:var(--maroon)}
+.lvl3 h3{margin:0 0 .2em}.lvl3 p{margin:.3em 0;font-size:.93em}
+.lvl3 ul{margin:.3em 0 0;padding-left:1.2em;font-size:.93em}
+.lvl3 .who{font-weight:700;color:var(--muted);font-size:.85em}
+.rtab{width:100%;border-collapse:collapse;background:var(--surface);margin-top:.8em;font-size:.9em}
+.rtab th,.rtab td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+.rtab th{background:var(--teal-soft);font-family:var(--display)}
+.rtab td:first-child{font-weight:700;color:var(--maroon-ink);white-space:nowrap}
+.phish{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+.sms{background:#e9e9eb;border-radius:18px;padding:12px 16px;color:#111;font-size:.92em;max-width:320px}
+.sms small{display:block;color:#666;font-size:.8em;margin-bottom:4px}
+.sms a,.sms button.lnk{color:#0a58ca;text-decoration:underline;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+#gotcha{position:fixed;inset:0;background:#73000a;color:#fff;z-index:50;display:none;align-items:center;justify-content:center;padding:30px}
+#gotcha.on{display:flex}
+#gotcha .gbox{max-width:760px}
+#gotcha h2{color:#fff;font-size:clamp(48px,8vw,110px);margin:0}
+#gotcha li{margin:.3em 0}
+#gotcha .btn{background:#fff;color:#73000a;margin-top:1em}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1em}
+.tps>div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:12px 16px}
+.tps>div:nth-child(2){border-top-color:var(--teal)}.tps>div:nth-child(3){border-top-color:var(--gold)}
+.tps h3{margin:0 0 .2em}.tps .t{display:block;font-size:.85em;color:var(--muted);font-weight:700;margin-bottom:.4em}.tps p{margin:0}
+.sp2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:.8em}
+.sp2>div{background:var(--surface);border-top:6px solid var(--teal);border-radius:0 0 10px 10px;padding:12px 18px}
+.sp2>div:nth-child(2){border-top-color:var(--gold)}
+.sp2 h3{margin:0 0 .2em}.sp2 ul{margin:.4em 0 0;padding-left:1.2em}.sp2 li{margin:.25em 0}
+@media (max-width:860px){.lvl3,.phish,.tps,.sp2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -598,7 +633,12 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Assignment 2 &middot; Audit 2</div>
     <h2>Before we start: should the company do this?</h2>
-    <p><b>Management proposal.</b> A company wants to find customer groups that respond differently to marketing campaigns. The marketing team proposes uploading a customer dataset (purchase history, ZIP code, age, email address, and customer-service notes) into a publicly available generative AI system. They argue AI could analyze it much faster than employees and may find patterns the company has missed.</p>
+    <div class="proposal">
+      <div class="ph">Management proposal</div>
+      <p>A company wants to find customer groups that respond differently to marketing campaigns. The marketing team proposes uploading a customer dataset into a <b>publicly available generative AI system</b>. The dataset includes:</p>
+      <div class="fields"><span>Purchase history</span><span>ZIP code</span><span>Age</span><span>Email address</span><span>Customer-service notes</span></div>
+      <p style="margin-top:.5em">They argue AI could analyze it much faster than employees and may find patterns the company has missed.</p>
+    </div>
     <div class="strat three">
       <div><h3>Proceed</h3>Go ahead as proposed.</div>
       <div><h3>Proceed with conditions</h3>Go ahead only if certain things change.</div>
@@ -621,6 +661,20 @@ button.fbx:disabled{cursor:default}
       <div><h3>Business plans</h3>Information on your competitive advantage.</div>
     </div>
     <div class="warn">You protect other valuable things by locking doors, limiting who has keys, and buying insurance. Information deserves the same care.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Data classification">
+  <div class="inner">
+    <div class="kicker">Security</div>
+    <h2>Not all data needs the same protection</h2>
+    <p>Organizations sort data into levels by asking one question: <b>how much harm would it cause if this got out?</b> The answer decides who can see it, where it can be stored, and whether it can be pasted into a tool like AI.</p>
+    <div class="lvl3">
+      <div><h3>Public</h3><span class="who">Who can see it: anyone</span><p>Already shared on purpose. Exposure causes no harm.</p><ul><li>A press release about a new location</li><li>Job postings</li><li>Posts on the restaurant&#39;s Instagram</li><li>The address and phone number</li></ul></div>
+      <div><h3>Internal</h3><span class="who">Who can see it: employees</span><p>Meant for staff only. Exposure is embarrassing or helps a competitor, but nobody&#39;s identity or money is at risk.</p><ul><li>The staff training manual</li><li>Meeting notes</li><li>Daily inventory counts</li><li>Next month&#39;s specials, before they are announced</li></ul></div>
+      <div><h3>Confidential</h3><span class="who">Who can see it: only those who need it</span><p>Exposure can cause identity theft, financial loss, lawsuits, or fines.</p><ul><li>Guests&#39; names linked to allergy or health notes</li><li>The business bank account login</li><li>Employee home addresses</li><li>Signed contracts and legal disputes</li></ul></div>
+    </div>
+    <div class="warn"><b>A quick test:</b> imagine the item posted on a billboard outside the restaurant. No problem? Public. Awkward or useful to a competitor? Internal. Someone could be harmed or the business could be sued? Confidential.</div>
   </div>
 </section>
 
@@ -649,14 +703,18 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Threats</div>
     <h2>Five common ways attackers get in</h2>
-    <div class="strat five">
-      <div><h3>Phishing</h3>Fake emails, sites, or calls that trick people into giving up data or money.</div>
-      <div><h3>Malware</h3>Software built to damage systems or gain access to them.</div>
-      <div><h3>Ransomware</h3>Malware that locks files until a ransom is paid.</div>
-      <div><h3>Social engineering</h3>Manipulating people into revealing confidential information.</div>
-      <div><h3>Tampering</h3>Physically altering devices to steal money, data, or identities.</div>
+    <table class="rtab">
+      <tr><th>Threat</th><th>What it is</th><th>What it looks like</th></tr>
+      <tr><td>Phishing</td><td>Fake emails, texts, sites, or calls that trick people into giving up data or money.</td><td>A text says your package is held and asks you to pay a $1.99 fee through a link. A &quot;Microsoft&quot; email says your password expires today.</td></tr>
+      <tr><td>Malware</td><td>Software built to damage systems or secretly gain access to them.</td><td>A free recipe app or a &quot;browser update&quot; pop-up installs a program that records everything you type.</td></tr>
+      <tr><td>Ransomware</td><td>Malware that locks or scrambles files until a ransom is paid.</td><td>In 2021, ransomware shut down Colonial Pipeline, the largest U.S. fuel pipeline, and the company paid about $4.4 million.</td></tr>
+      <tr><td>Social engineering</td><td>Talking people into revealing information or doing something, often by pretending to be someone trusted.</td><td>In 2023, attackers called MGM Resorts&#39; IT help desk pretending to be an employee and got access that shut down hotel and casino systems.</td></tr>
+      <tr><td>Tampering</td><td>Physically altering devices to steal money, data, or identities.</td><td>A card skimmer clipped over a gas pump or ATM card slot copies every card swiped.</td></tr>
+    </table>
+    <div class="phish" style="margin-top:1em">
+      <div class="warn" style="margin-top:0">No set of products makes an organization fully safe. Most attacks start with a <b>person</b> clicking, opening, or answering. The goal is to be a harder target than the next one.</div>
+      <div class="sms"><small>Text message &middot; now</small>Copper Table Rewards: Congrats! You&#39;ve earned a FREE dessert &#127856;. Claim within 1 hour or it expires: <button type="button" class="lnk" id="gotchaLink">ct-rewards-claim.example/free</button></div>
     </div>
-    <div class="warn">Other tricks include fake Wi-Fi hotspots, stolen cookies, misleading file names, and malicious ads. No set of products makes an organization fully safe. The goal is to be a harder target than the next one.</div>
   </div>
 </section>
 
@@ -689,14 +747,16 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Defenses</div>
     <h2>No single defense is enough, so use layers</h2>
-    <div class="strat three">
-      <div><h3>People</h3>Training staff to spot phishing and social engineering.</div>
-      <div><h3>Access control</h3>Strong passwords, multi-factor sign-in, and access only for those who need it.</div>
-      <div><h3>Software</h3>Keeping systems updated so known holes are closed.</div>
-      <div><h3>Backups</h3>Copies kept safely apart so a locked system can be restored.</div>
-      <div><h3>EMV and tokenization</h3>Chip cards and replacing card numbers with tokens that are worthless if stolen.</div>
-      <div><h3>Cyber insurance</h3>Helps cover costs like recovery, legal fees, and public relations after an incident.</div>
-    </div>
+    <p>Security professionals call this <b>defense in depth</b>: stack several protections so that when one fails, the next one still stops the attack. Think of a restaurant at night: a locked door, an alarm, cameras, and a safe. A thief who gets past one still faces the rest.</p>
+    <table class="rtab">
+      <tr><th>Defense</th><th>How it works</th><th>At The Copper Table</th><th>Mainly stops</th></tr>
+      <tr><td>People (training)</td><td>Teaches staff to spot fake messages and to verify requests through a second channel.</td><td>A 15-minute phishing talk each quarter; a rule to call the owner before changing any bank details.</td><td>Phishing, social engineering</td></tr>
+      <tr><td>Access control</td><td>Strong, unique passwords, <b>multi-factor sign-in</b> (a code on your phone as well as a password), and <b>least privilege</b>: each person gets only the access their job needs.</td><td>Servers can use the register but can&#39;t open payroll. The printer vendor gets access to the printers only.</td><td>Stolen passwords, vendor breaches</td></tr>
+      <tr><td>Software updates</td><td>Updates (patches) close security holes that attackers already know about.</td><td>The office computer and register update automatically overnight.</td><td>Malware, known exploits</td></tr>
+      <tr><td>Backups</td><td>Regular copies stored <b>apart</b> from the system (offline or in a separate cloud account), so they can&#39;t be locked too.</td><td>Nightly backup of the reservation and sales data to a separate account; tested monthly.</td><td>Ransomware, hardware failure</td></tr>
+      <tr><td>EMV and tokenization</td><td>Chip cards create a one-time code for each purchase. Tokenization swaps the card number for a stand-in value that is useless if stolen.</td><td>Card readers take chip and tap only; the online ordering system stores tokens, not card numbers.</td><td>Card theft, skimming</td></tr>
+      <tr><td>Cyber insurance</td><td>Doesn&#39;t prevent an attack, but pays for recovery, legal help, and notifying customers afterward.</td><td>A small-business policy that covers breach response costs.</td><td>Financial damage after an incident</td></tr>
+    </table>
   </div>
 </section>
 
@@ -712,13 +772,14 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Compliance</div>
     <h2>Some security is required by rule</h2>
-    <div class="strat five">
-      <div><h3>PCI DSS</h3>Payment cards. Applies to anyone who processes, stores, or transmits card data.</div>
-      <div><h3>HIPAA</h3>Health information held by healthcare organizations.</div>
-      <div><h3>Sarbanes-Oxley</h3>Financial reporting by public companies.</div>
-      <div><h3>GDPR</h3>Personal data of people in the European Union.</div>
-      <div><h3>CCPA</h3>Privacy rights of California residents.</div>
-    </div>
+    <table class="rtab">
+      <tr><th>Rule</th><th>Who it covers</th><th>What it requires (one example)</th><th>Real-world example</th></tr>
+      <tr><td>PCI DSS</td><td>Any business that processes, stores, or sends payment card data</td><td>Never store the 3-digit security code after a sale; keep card systems on a protected network.</td><td>The Copper Table, a food truck with a card reader, and Amazon all must comply.</td></tr>
+      <tr><td>HIPAA</td><td>Healthcare providers, insurers, and their partners handling health information</td><td>Only staff who need a patient&#39;s record may see it; breaches must be reported.</td><td>Anthem paid $16 million in 2018 after a breach exposed nearly 79 million people&#39;s records.</td></tr>
+      <tr><td>Sarbanes-Oxley</td><td>Publicly traded U.S. companies</td><td>The CEO and CFO personally certify that the financial statements are accurate, backed by internal controls.</td><td>Passed in 2002 after the Enron and WorldCom accounting scandals.</td></tr>
+      <tr><td>GDPR</td><td>Any organization handling personal data of people in the EU, wherever it is based</td><td>A lawful reason to collect data; people can see, fix, and delete their data.</td><td>Meta was fined &euro;1.2 billion in 2023 for transferring EU users&#39; data to the U.S.</td></tr>
+      <tr><td>CCPA</td><td>Larger businesses that collect personal data from California residents</td><td>Tell people what data is collected and let them opt out of its sale.</td><td>Sephora paid $1.2 million in 2022 for selling customer data without proper notice.</td></tr>
+    </table>
     <div class="warn">The card brands cannot fine you like a government, but they can raise your processing fees or stop you from accepting cards. For most restaurants that is as strong as a law.</div>
   </div>
 </section>
@@ -750,11 +811,39 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Privacy</div>
     <h2>Security protects data. Privacy governs how it is used.</h2>
-    <div class="strat three" style="grid-template-columns:1fr 1fr">
-      <div><h3>Security</h3><p>Keeping data safe from unauthorized access.</p><p><b>Ex:</b> locking the guest database with strong sign-in.</p></div>
-      <div><h3>Privacy</h3><p>Rules about what organizations may collect, store, and do with personal data.</p><p><b>Ex:</b> a guest asks to have their data deleted.</p></div>
+    <p>A business can have perfect security and still violate privacy, for example by using data in a way people never agreed to. Security asks <b>&quot;Can the wrong people get in?&quot;</b> Privacy asks <b>&quot;Should we be doing this with it at all?&quot;</b></p>
+    <div class="sp2">
+      <div><h3>Security examples</h3><ul>
+        <li>Requiring multi-factor sign-in on the guest database</li>
+        <li>Encrypting the laptop that holds reservation data</li>
+        <li>Locking the office where paper receipts are kept</li>
+        <li>Removing a former employee&#39;s accounts on their last day</li>
+      </ul></div>
+      <div><h3>Privacy examples</h3><ul>
+        <li>A guest asks to have their data deleted</li>
+        <li>Asking permission before adding someone to the email list</li>
+        <li>Deciding not to sell the guest list to a nearby wine shop</li>
+        <li>Telling guests on the website what data the app collects and why</li>
+      </ul></div>
     </div>
-    <p>Two early laws set the pattern. The <b>GDPR</b> covers organizations that handle personal data of people in the EU, and the <b>CCPA</b> gives California residents data privacy rights. Both cover any data that relates to an identifiable person, including names, email addresses, and IP addresses. Breaking these rules can bring fines or the loss of the right to do business with the people covered.</p>
+    <p style="margin-top:1em">Two laws set the pattern. The <b>GDPR</b> covers organizations that handle personal data of people in the EU, and the <b>CCPA</b> gives California residents data privacy rights. Both cover any data that relates to an identifiable person, including names, email addresses, and IP addresses. Breaking these rules can bring fines or the loss of the right to do business with the people covered.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Privacy rights">
+  <div class="inner">
+    <div class="kicker">Privacy</div>
+    <h2>Five rights people have over their data</h2>
+    <p>Under laws like the GDPR (and, in similar form, the CCPA), a person can make these requests, and the business has to respond, usually within 30 to 45 days.</p>
+    <table class="rtab">
+      <tr><th>Right</th><th>What the person can ask for</th><th>Everyday example</th></tr>
+      <tr><td>Access</td><td>To see what data a business holds about them and how it is used.</td><td>You ask Spotify for a copy of everything it has on you, and it sends a download of your listening history.</td></tr>
+      <tr><td>Rectification</td><td>To correct data that is wrong or out of date.</td><td>Your bank has your old address, and you ask them to fix it.</td></tr>
+      <tr><td>Be forgotten (erasure)</td><td>To have their personal data deleted when there&#39;s no good reason to keep it.</td><td>You close a shopping account and ask the store to delete your profile.</td></tr>
+      <tr><td>Object</td><td>To stop a business using their data for a certain purpose, especially marketing.</td><td>You tell an airline to stop using your trip history for ads.</td></tr>
+      <tr><td>Portability</td><td>To get their data in a usable format and take it to another service.</td><td>You move your photos and contacts from one phone company&#39;s cloud to another&#39;s.</td></tr>
+    </table>
+    <div class="warn">Some limits apply. A restaurant can keep sales records it needs for taxes even if a guest asks to be forgotten, but it has to delete what it no longer needs, like the guest&#39;s marketing profile.</div>
   </div>
 </section>
 
@@ -769,9 +858,10 @@ button.fbx:disabled{cursor:default}
 <section class="slide" data-title="Staff table and subtotals">
   <div class="inner">
     <div class="kicker">Excel: Chapter 4</div>
-    <h2>Staff table and subtotals</h2>
-    <p>Staff pay is confidential data. Enter it in A1:D9 and make a table, then practice with subtotals.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Name</td><td>Role</td><td>Hours</td><td>Rate</td></tr><tr><td>Ana</td><td>Server</td><td class="n">30</td><td class="n">14</td></tr><tr><td>Ben</td><td>Server</td><td class="n">25</td><td class="n">14</td></tr><tr><td>Cara</td><td>Server</td><td class="n">35</td><td class="n">15</td></tr><tr><td>Dev</td><td>Cook</td><td class="n">40</td><td class="n">18</td></tr><tr><td>Eli</td><td>Cook</td><td class="n">32</td><td class="n">17</td></tr><tr><td>Fay</td><td>Host</td><td class="n">20</td><td class="n">13</td></tr><tr><td>Gus</td><td>Host</td><td class="n">24</td><td class="n">13</td></tr><tr><td>Hana</td><td>Dishwasher</td><td class="n">28</td><td class="n">12</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Press <b>Ctrl+T</b> to make a table named <code>Staff</code>.</span></label><label><input type="checkbox"><span>In <b>E1</b> type Pay. In <b>E2</b> enter <code>=[@Hours]*[@Rate]</code>.</span></label><label><input type="checkbox"><span>Turn on the <b>Total Row</b> and set the Pay total to <b>Sum</b>.</span></label><label><input type="checkbox"><span>Filter <b>Role</b> to Server and read the total again. Then clear the filter.</span></label><label><input type="checkbox"><span>Select the Hours column and use <b>Conditional Formatting</b>, <b>Highlight Cells Rules</b>, <b>Greater Than</b> 32.</span></label></div></div>
+    <h2>Working with confidential data in Excel</h2>
+    <p>You just sorted pay records into the <b>confidential</b> bin. Managers still have to work with that data: totaling payroll, checking hours, spotting overtime. The skill is analyzing it accurately while sharing as little as possible. Today you do that with Excel tables, total rows, and conditional formatting.</p>
+    <p>Download <b>BUS2110_Week2_Day4_Workbook.xlsx</b> from Canvas (Week 2, Thursday) and open the <b>Staff</b> tab. The made-up staff data is already in A1:D9.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Name</td><td>Role</td><td>Hours</td><td>Rate</td></tr><tr><td>Ana</td><td>Server</td><td class="n">30</td><td class="n">14</td></tr><tr><td>Ben</td><td>Server</td><td class="n">25</td><td class="n">14</td></tr><tr><td>Cara</td><td>Server</td><td class="n">35</td><td class="n">15</td></tr><tr><td>Dev</td><td>Cook</td><td class="n">40</td><td class="n">18</td></tr><tr><td>Eli</td><td>Cook</td><td class="n">32</td><td class="n">17</td></tr><tr><td>Fay</td><td>Host</td><td class="n">20</td><td class="n">13</td></tr><tr><td>Gus</td><td>Host</td><td class="n">24</td><td class="n">13</td></tr><tr><td>Hana</td><td>Dishwasher</td><td class="n">28</td><td class="n">12</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Press <b>Ctrl+T</b> to make a table named <code>Staff</code>.</span></label><label><input type="checkbox"><span>In <b>E2</b> (under Pay) enter <code>=[@Hours]*[@Rate]</code>.</span></label><label><input type="checkbox"><span>Turn on the <b>Total Row</b> and set the Pay total to <b>Sum</b>.</span></label><label><input type="checkbox"><span>Filter <b>Role</b> to Server and read the total again. Then clear the filter.</span></label><label><input type="checkbox"><span>Select the Hours column and use <b>Conditional Formatting</b>, <b>Highlight Cells Rules</b>, <b>Greater Than</b> 32.</span></label></div></div>
     <div class="check">
       <label for="st1"><b>What is the total pay for all staff?</b></label>
       <input id="st1" type="text" inputmode="decimal" placeholder="a number">
@@ -791,6 +881,7 @@ button.fbx:disabled{cursor:default}
       <span class="feedback" id="st3Fb" aria-live="polite"></span>
     </div>
 <div class="warn">Before emailing this sheet, ask who truly needs it. Share only the columns required, and never send pay records to people who do not need them.</div>
+    <p class="note">Record your results in <b>I2:I6</b> on the Staff tab and on the <b>Checkpoints</b> tab.</p>
   </div>
 </section>
 
@@ -798,7 +889,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel: Chapter 4</div>
     <h2>Sort and highlight</h2>
-    <p>Use the same Staff table. Sorting and highlighting help you see where the biggest numbers are.</p>
+    <p>Stay on the <b>Staff</b> tab. Sorting and highlighting help you see where the biggest numbers are. Record the highest and third-highest pay in <b>I5:I6</b>.</p>
     <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>Name</td><td>Role</td><td>Hours</td><td>Rate</td><td>Pay</td></tr><tr><td>Ana</td><td>Server</td><td class="n">30</td><td class="n">14</td><td class="n">420</td></tr><tr><td>Ben</td><td>Server</td><td class="n">25</td><td class="n">14</td><td class="n">350</td></tr><tr><td>Cara</td><td>Server</td><td class="n">35</td><td class="n">15</td><td class="n">525</td></tr><tr><td>Dev</td><td>Cook</td><td class="n">40</td><td class="n">18</td><td class="n">720</td></tr><tr><td>Eli</td><td>Cook</td><td class="n">32</td><td class="n">17</td><td class="n">544</td></tr><tr><td>Fay</td><td>Host</td><td class="n">20</td><td class="n">13</td><td class="n">260</td></tr><tr><td>Gus</td><td>Host</td><td class="n">24</td><td class="n">13</td><td class="n">312</td></tr><tr><td>Hana</td><td>Dishwasher</td><td class="n">28</td><td class="n">12</td><td class="n">336</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Clear any filters. Click the <b>Pay</b> filter arrow and choose <b>Sort Largest to Smallest</b>.</span></label><label><input type="checkbox"><span>Select the Pay column. Choose <b>Conditional Formatting</b>, <b>Top/Bottom Rules</b>, <b>Top 10 Items</b>, and change 10 to <b>3</b>.</span></label><label><input type="checkbox"><span>Open <b>Data</b>, <b>Sort</b>. Sort by <b>Role</b> A to Z, then add a level to sort by <b>Pay</b> Largest to Smallest.</span></label></div></div>
     <div class="check">
       <label for="so1"><b>What is the highest pay amount?</b></label>
@@ -822,7 +913,7 @@ button.fbx:disabled{cursor:default}
     <h2>Simulation lab: Excel Chapter 4</h2>
     <p>About 40 minutes, in class. The simulation practices tables, sorting, filtering, total rows, and conditional formatting, in the same task-by-task format the certification exam uses.</p>
     <div class="steps"><label><input type="checkbox"><span>Open <b>Pearson MyLab IT</b> from the link in Canvas and sign in.</span></label><label><input type="checkbox"><span>Start the <b>Chapter 4 simulation</b>.</span></label><label><input type="checkbox"><span>Try every task yourself first. Use the built-in hints only after a real attempt.</span></label><label><input type="checkbox"><span>No AI on simulations. The certification exam is AI-free, so this is where you find out what you can do alone.</span></label><label><input type="checkbox"><span>Stuck for more than two minutes? Raise your hand. If you run out of time, finish the simulation tonight.</span></label></div>
-    <div class="warn"><b>Outside class:</b> the Chapter 4 Pearson project. The due date is in Canvas.</div>
+    <div class="warn"><b>Outside class:</b> the Chapter 4 Pearson project, due <b>Sunday at 11:59 p.m.</b></div>
   </div>
 </section>
 
@@ -844,7 +935,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Sort</div>
     <h2>The Denver Police case: who says what?</h2>
-    <p>A police department licensed software that collects public social media posts to help prevent violence and track events affecting public safety. Privacy advocates raised alarms. Sort the arguments.</p>
+    <p><b>Why this case?</b> Real ethical decisions rarely have one side that is simply wrong. Both sides here want something good: safety on one side, privacy and free speech on the other. Before you judge, lay out each side&#39;s strongest arguments fairly. You&#39;ll make the same move in Assignment 2, Audit 2, when you weigh business value against risks to stakeholders.</p>
+    <p><b>The case:</b> a police department licensed software that collects public social media posts to help prevent violence and track events affecting public safety. Privacy advocates raised alarms. Sort the arguments.</p>
     <div class="pool" id="poolP" aria-label="Items to sort">
 <button class="item" draggable="true" data-ans="Pro" aria-pressed="false">Public posts can reveal threats and help prevent violence.</button>
 <button class="item" draggable="true" data-ans="Pro" aria-pressed="false">Open posts are already visible to anyone.</button>
@@ -860,7 +952,7 @@ button.fbx:disabled{cursor:default}
 
 <section class="slide" data-title="Ask before you act">
   <div class="inner">
-    <div class="kicker">Business ethics</div>
+    <div class="kicker">Think, pair, share &middot; Business ethics</div>
     <h2>Questions that test a decision</h2>
     <p>Business ethics scholar Laura Nash offered a list of questions to ask before acting. A few of them, in our own words:</p>
     <div class="strat three">
@@ -868,7 +960,12 @@ button.fbx:disabled{cursor:default}
       <div><h3>Think about people</h3>Who could this decision hurt? Can you talk with those affected first?</div>
       <div><h3>Test the decision</h3>Could you explain it without qualms to your boss, your family, or the public? Would it still look right years from now?</div>
     </div>
-    <div class="warn">Try them on the Denver case: Is the goal good? Could the method harm someone? Could the department explain it openly?</div>
+    <div class="tps">
+      <div><h3>Think</h3><span class="t">2 minutes, on your own</span><p>Run the Denver case through all three questions. Would you approve the monitoring as-is, with conditions, or not at all?</p></div>
+      <div><h3>Pair</h3><span class="t">3 minutes, with a neighbor</span><p>Compare answers. Which question pushed you hardest? Agree on one condition that would make the program easier to defend.</p></div>
+      <div><h3>Share</h3><span class="t">With the class</span><p>Share your condition. Would it satisfy both the police and the privacy advocates?</p></div>
+    </div>
+    <div class="warn"><b>Debrief:</b> conditions people often land on: tell the public the program exists, limit it to specific threats instead of general monitoring, delete data that isn&#39;t needed, and have someone outside the department review how it is used. Notice that these are the same kinds of safeguards Assignment 2 asks you to recommend.</div>
   </div>
 </section>
 
@@ -918,6 +1015,23 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
+<section class="slide" data-title="Upload to AI activity">
+  <div class="inner">
+    <div class="kicker">Activity &middot; in class &middot; about 10 minutes</div>
+    <h2>What Should You Upload to AI?</h2>
+    <p>Back to the proposal from the start of class. Here is one made-up customer record from that dataset. Decide what could go wrong before anyone pastes it into a public AI tool.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Open the <b>Activity - Upload to AI</b> tab. For each field in rows 6 to 12, choose <b>Safe to share</b>, <b>Remove or mask first</b>, or <b>Never upload</b>, and write a one-line reason.</span></label>
+      <label><input type="checkbox"><span>In <b>B14</b>, rewrite the record the way you would prepare it for AI, with your changes applied.</span></label>
+      <label><input type="checkbox"><span>In <b>B16</b>, name one risk that remains even after the obvious details are gone. Think about what could still identify a person (ZIP code + age + visit pattern?).</span></label>
+      <label><input type="checkbox"><span>In <b>B18</b>, write a one-sentence rule the company could use for deciding what may be pasted into a public AI tool.</span></label>
+      <label><input type="checkbox"><span>Copy your answers into <b>Week 2 - Activity 4</b> in Canvas (text entry).</span></label>
+    </div>
+    <div class="warn"><b>Watch the customer-service note.</b> &quot;Mentioned a recent surgery&quot; is health information, even though it was written by a server, not a doctor.</div>
+    <p class="note">Completion credit. This leads to Assignment 2, Audit 2 (risks, stakeholders, and safeguards or conditions).</p>
+  </div>
+</section>
+
 <section class="slide" data-title="Your call">
   <div class="inner">
     <div class="kicker">Decide</div>
@@ -954,11 +1068,19 @@ button.fbx:disabled{cursor:default}
       <div class="on">DEFEND<small>Could I explain and defend this?</small></div>
     </div>
     <div class="prompts"><div><span class="tag">KNOW</span><p>Explain the difference between security and privacy, with one Copper Table example of each.</p></div><div><span class="tag">DO</span><p>Describe how to build a table in Excel, total a column, and filter so the total shows only one role.</p></div><div><span class="tag">DECIDE</span><p>Choose one defense the Copper Table should add first, and name the threat it addresses.</p></div><div><span class="tag">VERIFY</span><p>You receive an email asking you to sign in. How do you check whether it is real without clicking it?</p></div><div><span class="tag">DEFEND</span><p>A classmate says, "If I remove the names, anything is safe to paste into AI." Defend or challenge that claim.</p></div><div><span class="tag">AUDIT</span><p>Reread the decision you logged at the start of class without changing it. Would you decide the same way now? Name the specific concept, example, or discussion from today that changed your mind or made your reasoning stronger. (Assignment 2, reflection)</p></div></div>
-    <div class="warn"><b>Looking ahead:</b> tomorrow is the Excel practice exam, then AI in business. The real certification exam is Tuesday, January 19. Bring your laptop charged, your Pearson sign-in, and anything your exam instructions in Canvas ask for.</div>
+    <div class="warn"><b>Looking ahead:</b> tomorrow is the GMetrix Excel practice exam, then AI in business. The real certification exam is Tuesday, January 19. You take both on the <b>classroom computers</b>, so you don&#39;t need your laptop for them. Bring your sign-in details and anything your exam instructions in Canvas ask for.</div>
   </div>
 </section>
 
 
+<div id="gotcha" role="dialog" aria-modal="true" aria-labelledby="gotchaH"><div class="gbox">
+  <h2 id="gotchaH">Gotcha!</h2>
+  <p style="font-size:1.3em;color:#fff">That was a fake. In real life, that click could have installed malware or opened a page asking for your sign-in or card number.</p>
+  <p style="color:#fff"><b>The red flags you could have caught:</b></p>
+  <ul><li>A deal that seems too good, with a countdown (&quot;within 1 hour&quot;) to rush you</li><li>A web address that is not the restaurant&#39;s real site</li><li>An unexpected text from a number you don&#39;t know</li><li>No way to check it except the link itself</li></ul>
+  <p style="color:#fff"><b>Better move:</b> open the restaurant&#39;s app or website yourself, or call them, instead of using the link.</p>
+  <button class="btn" type="button" id="gotchaClose">Close</button>
+</div></div>
 </main>
 
 <footer class="nav">
@@ -1090,6 +1212,11 @@ button.fbx:disabled{cursor:default}
   numCheck('so1','so1Btn','so1Fb',[720],'Correct: 720, Dev.','Not quite. Sort Pay from largest to smallest and read the first row.');
   numCheck('so2','so2Btn','so2Fb',[525],'Correct: 525. The top three are 720, 544, and 525.','Not quite. The three largest are 720, 544, and one more. Read the third row after sorting.');
 
+  (function(){const g=document.getElementById('gotcha');if(!g)return;
+    document.getElementById('gotchaLink').onclick=()=>{g.classList.add('on');document.getElementById('gotchaClose').focus()};
+    document.getElementById('gotchaClose').onclick=()=>g.classList.remove('on');
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')g.classList.remove('on')});
+  })();
 })();
 </script>
 </body>
