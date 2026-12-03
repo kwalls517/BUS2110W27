@@ -541,6 +541,47 @@ button.fbx:disabled{cursor:default}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:.6em}
 @media (max-width:860px){.tempwrap,.cols2{grid-template-columns:1fr}}
 
+/* ---- Day 8 revisions ---- */
+.svgfig{width:100%;height:auto;display:block}
+.svgfig text{font-family:var(--body);fill:var(--ink);font-size:13px}
+.svgfig .sm{font-size:11.5px;fill:var(--muted)}
+.svgfig .b-old{fill:#c9c4c0}
+.svgfig .b-new{fill:var(--teal)}
+.svgfig .b-both{fill:var(--gold);fill-opacity:.25;stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3}
+.svgfig .sw{stroke:var(--maroon);stroke-width:3}
+.svgfig .ax{stroke:var(--muted);stroke-width:1.5}
+.golive{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:.8em}
+.gm{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:0 0 10px 10px;padding:12px 16px}
+.gm:nth-child(1){border-top-color:var(--maroon)}.gm:nth-child(3){border-top-color:var(--gold)}
+.gm h3{margin:0 0 .2em}
+.gm p{margin:.3em 0 0;font-size:.92em}
+.gm .ex{color:var(--muted)}
+.gm .rk{display:flex;gap:8px;margin-top:.4em;font-size:.82em;font-weight:700}
+.gm .rk span{border-radius:999px;padding:1px 10px;background:var(--bg);border:1px solid var(--line)}
+.legend{display:flex;gap:16px;font-size:.85em;color:var(--muted);margin-top:.4em}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.dk{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;margin-top:.8em;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dk>div{padding:10px 14px;border-bottom:1px solid var(--line)}
+.dk>div:nth-last-child(-n+3){border-bottom:none}
+.dk .hd{background:var(--teal-soft);font-family:var(--display);font-weight:700}
+.dk h3{margin:0;color:var(--maroon-ink);font-size:1.05em}
+.dk small{display:block;color:var(--muted);font-size:.85em}
+.mini{border-collapse:collapse;font-size:.82em;font-family:Consolas,'Courier New',monospace}
+.mini td,.mini th{border:1px solid var(--line);padding:2px 8px;text-align:left}
+.mini th{background:var(--bg)}
+.mini .bad{background:var(--bad-soft);outline:2px solid var(--bad);outline-offset:-2px}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1em}
+.tps>div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:12px 16px}
+.tps>div:nth-child(2){border-top-color:var(--teal)}.tps>div:nth-child(3){border-top-color:var(--gold)}
+.tps h3{margin:0 0 .2em}.tps .t{display:block;font-size:.85em;color:var(--muted);font-weight:700;margin-bottom:.4em}.tps p{margin:0}
+.plans{margin:.6em 0 0;padding-left:1.3em}
+.plans li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:8px}
+.wstems{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:.8em}
+.wstems div{background:var(--surface);border-top:5px solid var(--teal);border-radius:0 0 8px 8px;padding:8px 12px;font-size:.92em}
+.wstems b{display:block;font-family:var(--display);font-size:1.2em;color:var(--maroon-ink)}
+.wstems small{display:block;color:var(--muted)}
+.wex{margin:.4em 0 0;padding-left:1.2em}.wex li{margin:.2em 0}
+@media (max-width:860px){.golive,.tps,.wstems{grid-template-columns:1fr}.dk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -598,12 +639,13 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Managing systems</div>
     <h2>Building the system is not the end</h2>
-    <p>After development and testing comes <b>implementation</b>: switching the organization to the new system, training people, and then keeping the system healthy during <b>maintenance</b>. How you switch matters. There are four common ways.</p>
-    <div class="strat">
-      <div><h3>Direct</h3>Turn off the old system and switch to the new one on a set date. Fast, but risky if the new system fails.</div>
-      <div><h3>Parallel</h3>Run the old and new systems side by side for a while. Safe, but double the work.</div>
-      <div><h3>Phased</h3>Switch one part at a time. Lower risk, but it takes longer.</div>
-      <div><h3>Pilot</h3>Try the new system with one small group first. Problems show up early and stay small.</div>
+    <p>After development and testing comes <b>implementation</b>: switching the organization to the new system and training people. Then the system needs <b>maintenance</b> to stay healthy. How you switch matters. Each picture shows when the old and new systems are running.</p>
+    <div class="legend"><span><i style="background:#c9c4c0"></i>Old system</span><span><i style="background:var(--teal)"></i>New system</span><span><i style="background:var(--gold-soft);border:2px dashed var(--gold)"></i>Both running</span></div>
+    <div class="golive">
+      <div class="gm"><h3>Direct (plunge)</h3><svg class="svgfig" viewBox="0 0 300 124" role="img" aria-label="Direct: the old system stops and the new one starts on the same day."><text x="64" y="43" text-anchor="end" class="sm">Old</text><rect class="b-old" x="70" y="30" width="100" height="18" rx="3"/><text x="64" y="75" text-anchor="end" class="sm">New</text><rect class="b-new" x="170" y="62" width="120" height="18" rx="3"/><line class="sw" x1="170" y1="20" x2="170" y2="96"/><text x="176" y="20" class="sm">switch day</text><line class="ax" x1="70" y1="104" x2="292" y2="104"/><text class="sm" x="70" y="118">start</text><text class="sm" x="292" y="118" text-anchor="end">time &#8594;</text></svg><p>Turn off the old system and switch to the new one on a set date.</p><p class="ex"><b>Copper Table:</b> the paper reservation book is gone on Monday; the app is the only system.</p><div class="rk"><span>Risk: high</span><span>Cost and effort: low</span></div></div>
+      <div class="gm"><h3>Parallel</h3><svg class="svgfig" viewBox="0 0 300 124" role="img" aria-label="Parallel: the old and new systems run side by side for a while."><text x="64" y="43" text-anchor="end" class="sm">Old</text><rect class="b-old" x="70" y="30" width="150" height="18" rx="3"/><text x="64" y="75" text-anchor="end" class="sm">New</text><rect class="b-new" x="130" y="62" width="160" height="18" rx="3"/><rect class="b-both" x="130" y="24" width="90" height="62" rx="5"/><text x="175" y="18" text-anchor="middle" class="sm">both run</text><line class="ax" x1="70" y1="104" x2="292" y2="104"/><text class="sm" x="70" y="118">start</text><text class="sm" x="292" y="118" text-anchor="end">time &#8594;</text></svg><p>Run both systems side by side and compare results.</p><p class="ex"><b>Copper Table:</b> for two weeks hosts write every booking in the book <i>and</i> the app.</p><div class="rk"><span>Risk: low</span><span>Cost and effort: high (double work)</span></div></div>
+      <div class="gm"><h3>Phased</h3><svg class="svgfig" viewBox="0 0 300 124" role="img" aria-label="Phased: ordering switches first, then bookings, then payroll."><text x="64" y="31" text-anchor="end" class="sm">Ordering</text><rect class="b-old" x="70" y="18" width="50" height="18" rx="3"/><rect class="b-new" x="120" y="18" width="170" height="18" rx="3"/><text x="64" y="61" text-anchor="end" class="sm">Bookings</text><rect class="b-old" x="70" y="48" width="110" height="18" rx="3"/><rect class="b-new" x="180" y="48" width="110" height="18" rx="3"/><text x="64" y="91" text-anchor="end" class="sm">Payroll</text><rect class="b-old" x="70" y="78" width="170" height="18" rx="3"/><rect class="b-new" x="240" y="78" width="50" height="18" rx="3"/><line class="ax" x1="70" y1="104" x2="292" y2="104"/><text class="sm" x="70" y="118">start</text><text class="sm" x="292" y="118" text-anchor="end">time &#8594;</text></svg><p>Switch one part (module) at a time.</p><p class="ex"><b>Copper Table:</b> online ordering moves first, bookings next month, payroll last.</p><div class="rk"><span>Risk: medium</span><span>Takes longer</span></div></div>
+      <div class="gm"><h3>Pilot</h3><svg class="svgfig" viewBox="0 0 300 124" role="img" aria-label="Pilot: one small group switches first, then everyone else."><text x="64" y="37" text-anchor="end" class="sm">Patio</text><rect class="b-old" x="70" y="24" width="30" height="18" rx="3"/><rect class="b-new" x="100" y="24" width="190" height="18" rx="3"/><text x="64" y="75" text-anchor="end" class="sm">All rooms</text><rect class="b-old" x="70" y="62" width="150" height="18" rx="3"/><rect class="b-new" x="220" y="62" width="70" height="18" rx="3"/><text x="160" y="18" text-anchor="middle" class="sm">test with one small group</text><line class="ax" x1="70" y1="104" x2="292" y2="104"/><text class="sm" x="70" y="118">start</text><text class="sm" x="292" y="118" text-anchor="end">time &#8594;</text></svg><p>One small group uses the new system first, then everyone.</p><p class="ex"><b>Copper Table:</b> the patio room tries the new tablets for a week before the main dining room.</p><div class="rk"><span>Risk: low</span><span>Problems stay small</span></div></div>
     </div>
   </div>
 </section>
@@ -645,14 +687,25 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Messy data</div>
     <h2>Five kinds of dirty data</h2>
-    <div class="strat five">
-      <div><h3>Missing values</h3>Gaps from collection errors. A row with an item but no price.</div>
-      <div><h3>Duplicates</h3>Rows that appear twice. They inflate totals.</div>
-      <div><h3>Inconsistent formats</h3>Mixed dates or capitalization, such as East, east, and EAST.</div>
-      <div><h3>Outliers</h3>Extreme values that skew results, like a $1,500,000 burger.</div>
-      <div><h3>Irrelevant data</h3>Columns or rows that do not help answer the question.</div>
+    <p>Here is what each kind looks like in The Copper Table&#39;s order export, and what it does to the numbers.</p>
+    <div class="dk">
+      <div class="hd">Kind</div><div class="hd">What it looks like</div><div class="hd">What it does to the analysis</div>
+      <div><h3>Missing values</h3><small>Gaps from collection or entry errors.</small></div>
+      <div><table class="mini"><tr><th>Order</th><th>Item</th><th>Price</th></tr><tr><td>4002</td><td>Burger</td><td class="bad">&nbsp;</td></tr></table></div>
+      <div>Revenue is too low: the burger counts as $0. Other common cases: a guest with no email, an order with no date.</div>
+      <div><h3>Duplicates</h3><small>The same record appears twice.</small></div>
+      <div><table class="mini"><tr><th>Order</th><th>Item</th><th>Price</th></tr><tr><td class="bad">1042</td><td>Salmon</td><td>28</td></tr><tr><td class="bad">1042</td><td>Salmon</td><td>28</td></tr></table></div>
+      <div>Totals are inflated: $28 is counted twice. Common when a file is imported twice or two systems are merged.</div>
+      <div><h3>Inconsistent formats</h3><small>Same value written different ways.</small></div>
+      <div><table class="mini"><tr><th>Date</th><th>Type</th></tr><tr><td>1/5/26</td><td>Delivery</td></tr><tr><td class="bad">Jan 5</td><td class="bad">delivery</td></tr><tr><td class="bad">2026-01-05</td><td class="bad">DELIVERY</td></tr></table></div>
+      <div>Grouping and sorting break: many tools (Python, databases, some reports) count Delivery, delivery, and DELIVERY as three types, and dates stored as text will not sort in date order. Also common: phone numbers, state names (NC vs. N.C.).</div>
+      <div><h3>Outliers</h3><small>Extreme values far from the rest.</small></div>
+      <div><table class="mini"><tr><th>Item</th><th>Price</th></tr><tr><td>Burger</td><td>16</td></tr><tr><td>Burger</td><td>16</td></tr><tr><td>Burger</td><td class="bad">1600</td></tr></table></div>
+      <div>The average burger price jumps from $16 to $544. Often a typo (an extra zero, a missing decimal), but sometimes real, like a $1,600 catering order. Check before changing.</div>
+      <div><h3>Irrelevant data</h3><small>Fields that do not help answer the question.</small></div>
+      <div><table class="mini"><tr><th>Order</th><th>Price</th><th class="bad">Cook&#39;s lunch</th></tr><tr><td>4001</td><td>28</td><td class="bad">Tacos</td></tr></table></div>
+      <div>Adds noise and clutter, and can hide the columns that matter. Irrelevant depends on the question: a parking-spot column is noise for sales but useful for a parking study.</div>
     </div>
-    <div class="warn">Each kind damages the analysis differently. Missing values make revenue wrong, duplicates inflate it, formats break grouping, outliers distort averages, and irrelevant data adds noise.</div>
   </div>
 </section>
 
@@ -737,10 +790,30 @@ button.fbx:disabled{cursor:default}
 
 <section class="slide" data-title="The five Ws">
   <div class="inner">
-    <div class="kicker">Exploring data</div>
-    <h2>Ask the five Ws of the data</h2>
-    <p>Match each question about The Copper Table to the W it answers.</p>
-<div class="dilist"><div class="di five" data-ans="Who"><p>Who are the managers that will use this analysis?</p><div class="dibtns"><button type="button" data-pick="Who">Who</button><button type="button" data-pick="What">What</button><button type="button" data-pick="Where">Where</button><button type="button" data-pick="Why">Why</button><button type="button" data-pick="How">How</button></div><p class="diwhy">This names the stakeholders, so it is a Who question.</p></div><div class="di five" data-ans="What"><p>What is total revenue, and which dishes drive it?</p><div class="dibtns"><button type="button" data-pick="Who">Who</button><button type="button" data-pick="What">What</button><button type="button" data-pick="Where">Where</button><button type="button" data-pick="Why">Why</button><button type="button" data-pick="How">How</button></div><p class="diwhy">This asks about the thing being measured, so it is a What question.</p></div><div class="di five" data-ans="Where"><p>Where, at which location, is revenue highest?</p><div class="dibtns"><button type="button" data-pick="Who">Who</button><button type="button" data-pick="What">What</button><button type="button" data-pick="Where">Where</button><button type="button" data-pick="Why">Why</button><button type="button" data-pick="How">How</button></div><p class="diwhy">Location is a Where question.</p></div><div class="di five" data-ans="Why"><p>Why is delivery stronger on rainy nights?</p><div class="dibtns"><button type="button" data-pick="Who">Who</button><button type="button" data-pick="What">What</button><button type="button" data-pick="Where">Where</button><button type="button" data-pick="Why">Why</button><button type="button" data-pick="How">How</button></div><p class="diwhy">Looking for causes is a Why question.</p></div><div class="di five" data-ans="How"><p>How can sales trends help predict next month?</p><div class="dibtns"><button type="button" data-pick="Who">Who</button><button type="button" data-pick="What">What</button><button type="button" data-pick="Where">Where</button><button type="button" data-pick="Why">Why</button><button type="button" data-pick="How">How</button></div><p class="diwhy">Using findings to act or forecast is a How question.</p></div></div>
+    <div class="kicker">Think, pair, share &middot; Exploring data</div>
+    <h2>Write your own five Ws for The Copper Table</h2>
+    <p>Before exploring a dataset, good analysts write the questions first. Picture The Copper Table&#39;s cleaned order data: <b>Order, Date, Type</b> (dine-in, pickup, delivery), <b>Item, Qty, Price</b>.</p>
+    <div class="wstems">
+      <div><b>Who</b><small>people who use or are in the data</small>Who will use the analysis? Who are the customers?</div>
+      <div><b>What</b><small>the thing being measured</small>What sells? What is the total?</div>
+      <div><b>Where</b><small>place or channel</small>Where do orders come from?</div>
+      <div><b>Why</b><small>causes and reasons</small>Why did something change?</div>
+      <div><b>How</b><small>action or prediction</small>How can we use this?</div>
+    </div>
+    <div class="tps">
+      <div><h3>Think</h3><span class="t">3 minutes, on your own</span><p>On paper, write one question for each W that The Copper Table&#39;s manager would actually want answered.</p></div>
+      <div><h3>Pair</h3><span class="t">3 minutes, with a neighbor</span><p>Swap lists. Can each question be answered with the six columns above? Mark any that need more data, and name the missing field.</p></div>
+      <div><h3>Share</h3><span class="t">With the class</span><p>Share your best question. Which W was hardest to answer from this data, and why?</p></div>
+    </div>
+    <div class="warn"><b>Examples to compare against:</b>
+      <ul class="wex">
+        <li><b>Who:</b> Who will act on this, the owner or the kitchen manager? <i>(not in the data; ask)</i></li>
+        <li><b>What:</b> What were total sales last week, and which item brought in the most? <i>(Qty &times; Price by Item)</i></li>
+        <li><b>Where:</b> Do more orders come through delivery or dine-in? <i>(Type)</i></li>
+        <li><b>Why:</b> Why did delivery jump on Tuesday? <i>(needs outside data, such as weather or a promotion)</i></li>
+        <li><b>How:</b> How many salmon fillets should we order for next week? <i>(Date and Qty trends)</i></li>
+      </ul>
+      Why questions usually need data from outside the table. That is the step where people start guessing.</div>
   </div>
 </section>
 
@@ -763,8 +836,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel: Chapter 4</div>
     <h2>Build an order table</h2>
-    <p>Enter the data in A1:F11, press Ctrl+T, and follow the steps.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>Order</td><td>Date</td><td>Type</td><td>Item</td><td>Qty</td><td>Price</td></tr><tr><td class="n">1001</td><td>1/4/26</td><td>Dine-in</td><td>Salmon</td><td class="n">2</td><td class="n">28</td></tr><tr><td class="n">1002</td><td>1/4/26</td><td>Delivery</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">1003</td><td>1/4/26</td><td>Dine-in</td><td>Pasta</td><td class="n">3</td><td class="n">18</td></tr><tr><td class="n">1004</td><td>1/5/26</td><td>Pickup</td><td>Salad</td><td class="n">1</td><td class="n">12</td></tr><tr><td class="n">1005</td><td>1/5/26</td><td>Delivery</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr><tr><td class="n">1006</td><td>1/5/26</td><td>Dine-in</td><td>Burger</td><td class="n">2</td><td class="n">16</td></tr><tr><td class="n">1007</td><td>1/6/26</td><td>Delivery</td><td>Pasta</td><td class="n">2</td><td class="n">18</td></tr><tr><td class="n">1008</td><td>1/6/26</td><td>Pickup</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">1009</td><td>1/6/26</td><td>Dine-in</td><td>Salad</td><td class="n">4</td><td class="n">12</td></tr><tr><td class="n">1010</td><td>1/7/26</td><td>Delivery</td><td>Salmon</td><td class="n">2</td><td class="n">28</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Select a cell in the data and press <b>Ctrl+T</b>. Name the table <code>Orders</code> on the <b>Table Design</b> tab.</span></label><label><input type="checkbox"><span>In <b>G1</b> type Line Total. In <b>G2</b> enter <code>=[@Qty]*[@Price]</code>. The formula fills the whole column.</span></label><label><input type="checkbox"><span>Turn on <b>Total Row</b> on the Table Design tab and set the Line Total total to <b>Sum</b>.</span></label><label><input type="checkbox"><span>Use the <b>Type</b> filter arrow to show only <b>Delivery</b>.</span></label></div></div>
+    <p>Download <b>BUS2110_Week2_Day3_Workbook.xlsx</b> from Canvas (Week 2, Wednesday), save it to your BUS2110 folder, and open the <b>Order Table</b> tab. The data is already in A1:F11.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>Order</td><td>Date</td><td>Type</td><td>Item</td><td>Qty</td><td>Price</td></tr><tr><td class="n">1001</td><td>1/4/26</td><td>Dine-in</td><td>Salmon</td><td class="n">2</td><td class="n">28</td></tr><tr><td class="n">1002</td><td>1/4/26</td><td>Delivery</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">1003</td><td>1/4/26</td><td>Dine-in</td><td>Pasta</td><td class="n">3</td><td class="n">18</td></tr><tr><td class="n">1004</td><td>1/5/26</td><td>Pickup</td><td>Salad</td><td class="n">1</td><td class="n">12</td></tr><tr><td class="n">1005</td><td>1/5/26</td><td>Delivery</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr><tr><td class="n">1006</td><td>1/5/26</td><td>Dine-in</td><td>Burger</td><td class="n">2</td><td class="n">16</td></tr><tr><td class="n">1007</td><td>1/6/26</td><td>Delivery</td><td>Pasta</td><td class="n">2</td><td class="n">18</td></tr><tr><td class="n">1008</td><td>1/6/26</td><td>Pickup</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">1009</td><td>1/6/26</td><td>Dine-in</td><td>Salad</td><td class="n">4</td><td class="n">12</td></tr><tr><td class="n">1010</td><td>1/7/26</td><td>Delivery</td><td>Salmon</td><td class="n">2</td><td class="n">28</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Select a cell in the data and press <b>Ctrl+T</b>. Name the table <code>Orders</code> on the <b>Table Design</b> tab.</span></label><label><input type="checkbox"><span>In <b>G2</b> (under Line Total) enter <code>=[@Qty]*[@Price]</code>. The formula fills the whole column.</span></label><label><input type="checkbox"><span>Turn on <b>Total Row</b> on the Table Design tab and set the Line Total total to <b>Sum</b>.</span></label><label><input type="checkbox"><span>Use the <b>Type</b> filter arrow to show only <b>Delivery</b>. Record the count and total in <b>K2:K3</b>, then clear the filter and record the all-orders total in <b>K4</b>.</span></label></div></div>
     <div class="check">
       <label for="tb1"><b>With the filter on Delivery, how many orders show?</b></label>
       <input id="tb1" type="text" inputmode="decimal" placeholder="a number">
@@ -784,6 +857,7 @@ button.fbx:disabled{cursor:default}
       <span class="feedback" id="tb3Fb" aria-live="polite"></span>
     </div>
 <div class="warn">The total row uses SUBTOTAL, so it adds only the rows that are visible. That is why the number changes when you filter.</div>
+    <p class="note">Record your answers on the <b>Checkpoints</b> tab too (questions 1 to 3).</p>
   </div>
 </section>
 
@@ -791,8 +865,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel: Chapter 4</div>
     <h2>Clean in Excel</h2>
-    <p>Enter this messy list in A1:D9. It has duplicates, a case problem, and a typo.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Order</td><td>Item</td><td>Qty</td><td>Price</td></tr><tr><td class="n">2001</td><td>Salmon</td><td class="n">2</td><td class="n">28</td></tr><tr><td class="n">2002</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">2002</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">2003</td><td>Pasta</td><td class="n">3</td><td class="n">18</td></tr><tr><td class="n">2004</td><td>salad</td><td class="n">1</td><td class="n">12</td></tr><tr><td class="n">2005</td><td>Burger</td><td class="n">2</td><td class="n">1500000</td></tr><tr><td class="n">2006</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr><tr><td class="n">2006</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Select the data. On the <b>Data</b> tab choose <b>Remove Duplicates</b>, and use all four columns.</span></label><label><input type="checkbox"><span>Fix <b>salad</b> to <b>Salad</b>. In another column, <code>=PROPER(B5)</code> does this for you.</span></label><label><input type="checkbox"><span>The price <b>1500000</b> is an outlier. After checking, assume it was meant to be <b>16</b> and correct it.</span></label><label><input type="checkbox"><span>In <b>F1</b> enter <code>=AVERAGE(D2:D7)</code> after the cleaning.</span></label></div></div>
+    <p>Open the <b>Clean Copy</b> tab. The messy list is already in A1:D9. It has duplicates, a case problem, and a typo. The <b>Original List</b> tab keeps an untouched copy.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Order</td><td>Item</td><td>Qty</td><td>Price</td></tr><tr><td class="n">2001</td><td>Salmon</td><td class="n">2</td><td class="n">28</td></tr><tr><td class="n">2002</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">2002</td><td>Burger</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="n">2003</td><td>Pasta</td><td class="n">3</td><td class="n">18</td></tr><tr><td class="n">2004</td><td>salad</td><td class="n">1</td><td class="n">12</td></tr><tr><td class="n">2005</td><td>Burger</td><td class="n">2</td><td class="n">1500000</td></tr><tr><td class="n">2006</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr><tr><td class="n">2006</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Select the data. On the <b>Data</b> tab choose <b>Remove Duplicates</b>, and use all four columns.</span></label><label><input type="checkbox"><span>Fix <b>salad</b> to <b>Salad</b>. In another column, <code>=PROPER(B5)</code> does this for you.</span></label><label><input type="checkbox"><span>The price <b>1500000</b> is an outlier. After checking, assume it was meant to be <b>16</b> and correct it.</span></label><label><input type="checkbox"><span>After cleaning, count the orders in <b>G1</b> with <code>=COUNTA(A2:A7)</code> and average the prices in <b>G2</b> with <code>=AVERAGE(D2:D7)</code>.</span></label></div></div>
     <div class="check">
       <label for="dd1"><b>After removing duplicates, how many orders remain?</b></label>
       <input id="dd1" type="text" inputmode="decimal" placeholder="a number">
@@ -805,7 +879,24 @@ button.fbx:disabled{cursor:default}
       <button class="btn" id="dd2Btn" type="button">Check</button>
       <span class="feedback" id="dd2Fb" aria-live="polite"></span>
     </div>
-<div class="warn">Always keep the original data. Clean a copy, so you can see exactly what changed.</div>
+<div class="warn">Always keep the original data. Clean a copy, so you can see exactly what changed. Record your answers on the <b>Checkpoints</b> tab (questions 4 and 5).</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Data cleaning activity">
+  <div class="inner">
+    <div class="kicker">Activity &middot; in class &middot; about 15 minutes</div>
+    <h2>Data Cleaning &amp; Structured Analysis</h2>
+    <p>Every cleaning decision is a judgment, so write yours down. Use the list you just cleaned on the <b>Clean Copy</b> tab (or the order list from &quot;Find the dirt&quot;).</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Open the <b>Activity - Data Cleaning</b> tab. In rows 6 to 9, record at least <b>four problems</b>: the problem, its kind of dirty data, what you did (fix, flag, or remove), why, and how you verified it.</span></label>
+      <label><input type="checkbox"><span>At least one row must be a case where you did <b>not</b> simply delete the data. Say what you did instead.</span></label>
+      <label><input type="checkbox"><span>In <b>B11</b>, record the effect of your cleaning: the row count or a total before and after.</span></label>
+      <label><input type="checkbox"><span>In <b>B13</b>, write one judgment you made that someone else might have made differently.</span></label>
+      <label><input type="checkbox"><span>Copy your answers into <b>Week 2 - Activity 3</b> in Canvas (text entry).</span></label>
+    </div>
+    <div class="warn"><b>Example of a before-and-after effect:</b> 8 rows became 6, and the average price fell from $187,518.25 to $19.67 once the duplicates were removed and the $1,500,000 burger was corrected.</div>
+    <p class="note">Completion credit. This leads to Assignment 3, Part 2.</p>
   </div>
 </section>
 
@@ -813,6 +904,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel: Chapter 4</div>
     <h2>Which Excel tool does the job?</h2>
+    <p>Pick a tool for each job, then type your answers on the <b>Which Tool</b> tab.</p>
 <div class="dilist"><div class="di five" data-ans="Remove"><p>The same order is listed twice.</p><div class="dibtns"><button type="button" data-pick="Remove">Remove Duplicates</button><button type="button" data-pick="Filter">Filter</button><button type="button" data-pick="Sort">Sort</button><button type="button" data-pick="Format">Conditional formatting</button><button type="button" data-pick="Total">Total row</button></div><p class="diwhy">Remove Duplicates deletes repeated rows.</p></div><div class="di five" data-ans="Filter"><p>Show only the Delivery orders.</p><div class="dibtns"><button type="button" data-pick="Remove">Remove Duplicates</button><button type="button" data-pick="Filter">Filter</button><button type="button" data-pick="Sort">Sort</button><button type="button" data-pick="Format">Conditional formatting</button><button type="button" data-pick="Total">Total row</button></div><p class="diwhy">A filter hides rows that do not match without deleting them.</p></div><div class="di five" data-ans="Sort"><p>List the orders from highest price to lowest.</p><div class="dibtns"><button type="button" data-pick="Remove">Remove Duplicates</button><button type="button" data-pick="Filter">Filter</button><button type="button" data-pick="Sort">Sort</button><button type="button" data-pick="Format">Conditional formatting</button><button type="button" data-pick="Total">Total row</button></div><p class="diwhy">Sorting rearranges the rows in order.</p></div><div class="di five" data-ans="Format"><p>Make any price over $25 turn red.</p><div class="dibtns"><button type="button" data-pick="Remove">Remove Duplicates</button><button type="button" data-pick="Filter">Filter</button><button type="button" data-pick="Sort">Sort</button><button type="button" data-pick="Format">Conditional formatting</button><button type="button" data-pick="Total">Total row</button></div><p class="diwhy">Conditional formatting changes how cells look based on their values.</p></div><div class="di five" data-ans="Total"><p>Add a total that follows the filter.</p><div class="dibtns"><button type="button" data-pick="Remove">Remove Duplicates</button><button type="button" data-pick="Filter">Filter</button><button type="button" data-pick="Sort">Sort</button><button type="button" data-pick="Format">Conditional formatting</button><button type="button" data-pick="Total">Total row</button></div><p class="diwhy">A table total row uses SUBTOTAL, which respects filters.</p></div></div>
   </div>
 </section>
@@ -821,7 +913,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Certification warm-up</div>
     <h2>Mixed practice: all four chapters</h2>
-    <p>The certification exam is Tuesday, January 19. Use skills from all four chapters. Enter the data in A1:D7.</p>
+    <p>The certification exam is Tuesday, January 19. Use skills from all four chapters. Open the <b>Mixed Practice</b> tab; the data is already in A1:D7. Record your answers in <b>E9:E12</b> and on the <b>Checkpoints</b> tab.</p>
     <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Dish</td><td>Category</td><td>Qty</td><td>Price</td></tr><tr><td>Salmon</td><td>Entree</td><td class="n">42</td><td class="n">28</td></tr><tr><td>Burger</td><td>Entree</td><td class="n">30</td><td class="n">16</td></tr><tr><td>Pasta</td><td>Entree</td><td class="n">18</td><td class="n">18</td></tr><tr><td>Salad</td><td>Starter</td><td class="n">25</td><td class="n">12</td></tr><tr><td>Soup</td><td>Starter</td><td class="n">20</td><td class="n">9</td></tr><tr><td>Cake</td><td>Dessert</td><td class="n">15</td><td class="n">10</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Format the Price column as <b>Currency</b> and widen any column that shows ####.</span></label><label><input type="checkbox"><span>Make a table named <code>Menu</code>. Add <b>Revenue</b> with <code>=[@Qty]*[@Price]</code>.</span></label><label><input type="checkbox"><span>Add a <b>Total Row</b> for Revenue. Then, in a cell, count the dishes above average: <code>=COUNTIF(Menu[Revenue],"&gt;"&amp;AVERAGE(Menu[Revenue]))</code>.</span></label><label><input type="checkbox"><span>Filter Category to <b>Entree</b> and read the total row.</span></label><label><input type="checkbox"><span>Make a bar chart of Dish and Revenue, sorted from largest to smallest, with a title and axis titles.</span></label></div></div>
     <div class="check" data-num="2610" data-ok="Correct: 2,610." data-bad="Not quite. Add Revenue (Qty times Price) for all six dishes.">
       <label for="mp1"><b>What is the total revenue for all dishes?</b></label>
@@ -862,15 +954,21 @@ button.fbx:disabled{cursor:default}
 
 <section class="slide" data-title="Your call">
   <div class="inner">
-    <div class="kicker">Decide</div>
+    <div class="kicker">Think, pair, share &middot; Decide</div>
     <h2>The old data is messy. What now?</h2>
-    <p>The Copper Table is moving three years of order history from the old system into the new one. The old data has duplicates and mixed formats. What should the manager do first?</p>
-<div class="q" data-quiz>
-<p></p>
-<div class="opts"><button class="opt">Import everything now and fix problems later when they cause trouble.</button><button class="opt" data-right>Understand and clean a copy of the data, validate it, then import it.</button><button class="opt">Delete any row that looks odd.</button><button class="opt">Skip the old data and start with an empty system.</button></div>
-<p class="explain">Cleaning before migration follows the understand, clean, validate flow. Importing dirty data carries the problems into the new system, and deleting odd rows throws away real information.</p>
-</div>
-    <p class="lede">Discuss: which go-live method would you choose for this migration, and why?</p>
+    <p>The Copper Table is moving three years of order history from the old system into the new one. The old data has duplicates and mixed formats. The manager is weighing four plans:</p>
+    <ol class="plans">
+      <li>Import everything now and fix problems later when they cause trouble.</li>
+      <li>Understand and clean a copy of the data, validate it, then import it.</li>
+      <li>Delete any row that looks odd.</li>
+      <li>Skip the old data and start with an empty system.</li>
+    </ol>
+    <div class="tps">
+      <div><h3>Think</h3><span class="t">2 minutes, on your own</span><p>Pick a plan and one go-live method (direct, parallel, phased, or pilot) for the switch. Write one reason for each.</p></div>
+      <div><h3>Pair</h3><span class="t">3 minutes, with a neighbor</span><p>Compare. What could go wrong with your partner&#39;s plan? With yours?</p></div>
+      <div><h3>Share</h3><span class="t">With the class</span><p>Which go-live method did you pick, and what would make you change your mind?</p></div>
+    </div>
+    <div class="warn"><b>Debrief:</b> plan 2 follows the understand, clean, validate flow. Importing dirty data carries the problems into the new system, deleting odd rows throws away real information, and an empty system loses three years of history. For the switch, <b>parallel</b> lets the manager compare the old and new totals, and a <b>pilot</b> keeps any problems small. Direct is the riskiest choice for a data migration.</div>
   </div>
 </section>
 
