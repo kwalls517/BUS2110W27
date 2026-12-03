@@ -541,6 +541,33 @@ button.fbx:disabled{cursor:default}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:.6em}
 @media (max-width:860px){.tempwrap,.cols2{grid-template-columns:1fr}}
 
+/* ---- Day 10 revisions ---- */
+.svgfig{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.svgfig text{font-family:var(--body);fill:var(--ink);font-size:14px}
+.svgfig .sm{font-size:12px;fill:var(--muted)}
+.svgfig .lbl{font-weight:700;font-size:15px}
+.chars{display:flex;gap:4px;flex-wrap:wrap;margin:.6em 0}
+.chars div{width:46px;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:6px;padding:4px 0;font-family:Consolas,'Courier New',monospace;font-size:1.2em;transition:all .2s}
+.chars div small{display:block;font-family:var(--body);font-size:.55em;color:var(--muted)}
+.chars div.on{background:var(--gold-soft);border-color:var(--gold);font-weight:700}
+.tfbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tfbtns button{border:2px solid var(--maroon);background:var(--surface);border-radius:8px;padding:6px 14px;font-weight:700;font-family:Consolas,'Courier New',monospace}
+.tfbtns button[aria-pressed=true]{background:var(--maroon);color:#fff}
+.tfout{background:var(--surface);border-left:6px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 16px;margin-top:.6em;min-height:3em}
+.rtab{width:100%;border-collapse:collapse;background:var(--surface);margin-top:.8em;font-size:.9em}
+.rtab th,.rtab td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+.rtab th{background:var(--teal-soft);font-family:var(--display)}
+.rtab td:first-child{font-weight:700;color:var(--maroon-ink);white-space:nowrap}
+.task{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 16px;margin:.5em 0;font-size:.95em}
+.task b.n{color:var(--maroon-ink)}
+.match mark{background:var(--gold-soft);border-bottom:2px solid var(--gold);padding:0 3px}
+.login{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--surface);border:2px solid var(--teal);border-radius:10px;padding:12px 18px;margin-top:.6em;max-width:640px}
+.login b{color:var(--maroon-ink)}
+.tscale{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:.8em}
+.tscale>div{background:var(--surface);border-top:6px solid var(--teal);border-radius:0 0 10px 10px;padding:10px 14px;font-size:.92em}
+.tscale>div:nth-child(2){border-top-color:var(--gold)}.tscale>div:nth-child(3){border-top-color:var(--maroon)}
+.tscale h3{margin:0 0 .2em}.tscale ul{margin:.2em 0 0;padding-left:1.1em}
+@media (max-width:860px){.tscale{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -557,7 +584,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Week 2 &middot; Practice Exam and AI in Business</div>
     <h1>First you practice your Excel skills without AI.<span>Then we learn how AI works, where it fails, and how to check it.</span></h1>
-    <p class="lede">You will review the four Excel chapters and take a timed practice exam. The real certification exam is Tuesday, January 19. After the break you will see how a language model produces text and learn to spot hallucinations and bias.</p>
+    <p class="lede">You will review the four Excel chapters, practice text functions and importing data, and take a timed practice exam on GMetrix. The real certification exam is Tuesday, January 19. After the break you will see how a language model produces text and learn to spot hallucinations and bias.</p>
     <div class="agenda">
       <div><h3>Excel review</h3>Chapters 1 to 4</div>
       <div><h3>Practice exam</h3>A full timed run</div>
@@ -608,6 +635,48 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
+<section class="slide" data-title="Text functions">
+  <div class="inner">
+    <div class="kicker">Excel review &middot; also on the exam</div>
+    <h2>Pull pieces out of text: LEFT, MID, RIGHT</h2>
+    <p>Data often arrives packed into one cell. The Copper Table&#39;s order codes hold three facts: the <b>location</b>, the <b>order number</b>, and the <b>order type</b>. Text functions pull each piece into its own column. Count characters from the left, starting at 1; the dashes count too.</p>
+    <div class="chars" id="tfChars"></div>
+    <div class="tfbtns" id="tfBtns">
+      <button type="button" data-f="L" aria-pressed="false">=LEFT(A2,3)</button>
+      <button type="button" data-f="M" aria-pressed="false">=MID(A2,5,4)</button>
+      <button type="button" data-f="R" aria-pressed="false">=RIGHT(A2,3)</button>
+    </div>
+    <div class="tfout" id="tfOut" aria-live="polite">Select a formula to see which characters it returns from <code>RAL-0142-DEL</code> in A2.</div>
+    <table class="rtab">
+      <tr><th>Function</th><th>What it does</th><th>Pattern</th></tr>
+      <tr><td>LEFT</td><td>Returns characters from the start of the text.</td><td><code>=LEFT(text, how many)</code></td></tr>
+      <tr><td>MID</td><td>Returns characters from the middle, beginning at a position you choose.</td><td><code>=MID(text, start position, how many)</code></td></tr>
+      <tr><td>RIGHT</td><td>Returns characters from the end of the text.</td><td><code>=RIGHT(text, how many)</code></td></tr>
+    </table>
+    <p class="note">The result is always text, so MID returns &quot;0142&quot; with the leading zero kept. Related exam functions: <code>UPPER</code>, <code>LOWER</code>, <code>PROPER</code>, <code>LEN</code>, and <code>CONCAT</code>.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Importing data">
+  <div class="inner">
+    <div class="kicker">Excel review &middot; also on the exam</div>
+    <h2>Bring data in from other files</h2>
+    <p>Most business data doesn&#39;t start in Excel. It is exported from a point-of-sale system, a website, or another workbook. The file extension tells you what you&#39;re dealing with.</p>
+    <table class="rtab">
+      <tr><th>Extension</th><th>What it is</th><th>How to bring it in</th></tr>
+      <tr><td>.csv</td><td>Comma-separated values: plain text, one row per line, commas between columns. The most common export.</td><td><b>Data</b> tab &rarr; <b>From Text/CSV</b></td></tr>
+      <tr><td>.txt</td><td>Plain text, with columns separated by tabs, commas, or another character (the <b>delimiter</b>).</td><td><b>Data</b> tab &rarr; <b>From Text/CSV</b>, then pick the delimiter</td></tr>
+      <tr><td>.xlsx</td><td>Another Excel workbook.</td><td><b>Data</b> &rarr; <b>Get Data</b> &rarr; <b>From File</b> &rarr; <b>From Excel Workbook</b></td></tr>
+      <tr><td>.pdf, web page</td><td>Tables inside a PDF report or on a website.</td><td><b>Get Data</b> &rarr; <b>From PDF</b> or <b>From Web</b> (Windows Excel)</td></tr>
+    </table>
+    <div class="steps" style="margin-top:.8em">
+      <label><input type="checkbox"><span><b>Data</b> tab &rarr; <b>From Text/CSV</b> &rarr; choose the file &rarr; <b>Import</b>.</span></label>
+      <label><input type="checkbox"><span>Check the preview: is the <b>delimiter</b> right, and are the column headers in the first row?</span></label>
+      <label><input type="checkbox"><span><b>Load</b> puts the data in a new sheet as a table. <b>Load To&hellip;</b> lets you choose a location, such as cell A1 of an existing sheet. Exam tasks often name the location, so read for it.</span></label>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="Which chapter?">
   <div class="inner">
     <div class="kicker">Sort</div>
@@ -638,26 +707,74 @@ button.fbx:disabled{cursor:default}
       <div><h3>Use Undo freely</h3>Ctrl+Z is faster than fixing a mistake by hand.</div>
       <div><h3>Watch references</h3>Ask whether each cell reference should move or stay fixed.</div>
       <div><h3>Keep moving</h3>If a task stalls you, mark it and come back. Every task counts the same whether it was easy or hard.</div>
+      <div><h3>Use the fx button</h3>Can&#39;t remember a function&#39;s arguments? Click <b>fx</b> (Insert Function) beside the formula bar. It lists each argument with a description.</div>
+      <div><h3>Match the words</h3>Task wording usually matches the button names in Excel. If the task says &quot;Apply the <b>Accent 1</b> cell style,&quot; look for those exact words on the ribbon.</div>
+      <div><h3>Search the ribbon</h3>The <b>Search</b> box at the top (Alt+Q) finds commands by name. It is limited on the exam, so use it as a backup, not a plan.</div>
     </div>
+    <div class="task match"><b>Example task:</b> &quot;On the Orders worksheet, <mark>sort</mark> the table by <mark>Date</mark> from <mark>Oldest to Newest</mark>, then <mark>freeze</mark> the <mark>top row</mark>.&quot; <br><small>Each highlighted word is a button or option name: Sort &rarr; Oldest to Newest; View &rarr; Freeze Panes &rarr; Freeze Top Row.</small></div>
     <div class="warn">No AI, no classmates, and nothing open except what the exam allows. This is the timed, AI-free work the course has been pointing to since Day 1.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Practice questions">
+  <div class="inner">
+    <div class="kicker">Excel review &middot; warm-up tasks</div>
+    <h2>Try a few exam-style tasks</h2>
+    <p>Download <b>BUS2110_Week2_Day5_Workbook.xlsx</b> and <b>copper_orders.csv</b> from Canvas (Week 2, Friday). Open the <b>Practice Questions</b> tab. Read each task the way you will on the exam: find the sheet, the cells, and the exact words.</p>
+    <div class="task"><b class="n">Task 1.</b> On the <b>Practice Questions</b> worksheet, in cells B2:B7, use a function to return the first <b>three</b> characters of each order code in column A.</div>
+    <div class="task"><b class="n">Task 2.</b> In C2:C7, use a function to return the <b>four-digit order number</b>, which begins at character 5. In D2:D7, return the last three characters.</div>
+    <div class="task"><b class="n">Task 3.</b> In G2, use a function to count how many order types in column D are <b>DEL</b>.</div>
+    <div class="task"><b class="n">Task 4.</b> Import <b>copper_orders.csv</b> into a new worksheet. Make sure the first row is used as headers.</div>
+    <div class="check"><label for="pq1"><b>What does C4 show?</b></label><input id="pq1" type="text" inputmode="decimal" placeholder="a number"><button class="btn" id="pq1Btn" type="button">Check</button><span class="feedback" id="pq1Fb" aria-live="polite"></span></div>
+    <div class="check"><label for="pq2"><b>What number is in G2?</b></label><input id="pq2" type="text" inputmode="decimal" placeholder="a number"><button class="btn" id="pq2Btn" type="button">Check</button><span class="feedback" id="pq2Fb" aria-live="polite"></span></div>
+    <div class="check"><label for="pq3"><b>How many orders (data rows, not counting headers) did the CSV import?</b></label><input id="pq3" type="text" inputmode="decimal" placeholder="a number"><button class="btn" id="pq3Btn" type="button">Check</button><span class="feedback" id="pq3Fb" aria-live="polite"></span></div>
+    <div class="check"><label for="pq4"><b>In the imported data, how many orders are Delivery?</b></label><input id="pq4" type="text" inputmode="decimal" placeholder="a number"><button class="btn" id="pq4Btn" type="button">Check</button><span class="feedback" id="pq4Fb" aria-live="polite"></span></div>
+    <p class="note">Record your answers on the <b>Checkpoints</b> tab (questions 6 to 9).</p>
   </div>
 </section>
 
 <section class="slide" data-title="Practice exam">
   <div class="inner">
     <div class="kicker">Excel certification</div>
-    <h2>Practice exam</h2>
-    <p>A full practice run under exam conditions. Treat it as real so that the real one feels familiar.</p>
-    <div class="steps"><label><input type="checkbox"><span>Close every other window and tab. Phones away.</span></label><label><input type="checkbox"><span>Open the <b>Excel Cert Practice Exam</b> from the Week 2 module in Canvas and follow the launch instructions.</span></label><label><input type="checkbox"><span>Work alone and in order. Flag anything you skip so you can come back to it.</span></label><label><input type="checkbox"><span>When you finish, write down the two skills that cost you the most time.</span></label><label><input type="checkbox"><span>Finished early? Stay quiet and review those two skills in your own workbook.</span></label><label><input type="checkbox"><span>Before Tuesday, practice those two skills again. The certification exam is the same format.</span></label></div>
+    <h2>Practice exam on GMetrix</h2>
+    <p>A full practice run under exam conditions, on the <b>classroom computers</b>. GMetrix uses the same task-by-task format as the real certification exam, so treat it as real and Tuesday will feel familiar.</p>
+    <div class="login">
+      <span>Website</span><b>gmetrix.net</b>
+      <span>Username</span><b>your Elon email address</b>
+      <span>Password</span><b>your student ID number</b>
+    </div>
+    <div class="steps" style="margin-top:.8em">
+      <label><input type="checkbox"><span>Before you start, rate yourself on each skill in the <b>Before</b> column of the <b>Skills Checklist</b> tab.</span></label>
+      <label><input type="checkbox"><span>Sign in to GMetrix on a classroom computer and launch the Excel practice test I point you to. Choose <b>Testing</b> mode so it is timed like the real exam.</span></label>
+      <label><input type="checkbox"><span>Phones away, no AI, no notes. Work in order and mark anything you skip so you can come back.</span></label>
+      <label><input type="checkbox"><span>When you finish, fill in the <b>After</b> column of the Skills Checklist and the <b>Practice Log</b> tab: your score and the two skills that cost you the most time.</span></label>
+      <label><input type="checkbox"><span>Finished early? Stay quiet and review those two skills on the <b>Weekend Drill</b> tab.</span></label>
+    </div>
     <div class="warn">We take a ten-minute break after the practice exam. Stand up, get water, and leave the practice score behind.</div>
   </div>
 </section>
 
 <section class="slide" data-title="How LLMs work">
   <div class="inner">
-    <div class="kicker">After the practice exam &middot; How it works</div>
+    <div class="kicker">Part 2 &middot; AI in business</div>
     <h2>A language model predicts the next word</h2>
-    <p>Generative AI creates new content, such as text, images, or code, from patterns learned in training data. A <b>large language model (LLM)</b> works with text. Three ideas explain it, and they fit a kitchen.</p>
+    <p>For the last hour you worked in Excel with no AI, because the certification measures what <i>you</i> can do. Now we turn to the tool you set aside: how does it produce an answer, and why can that answer be wrong? Generative AI creates new content from patterns in its training data. A <b>large language model (LLM)</b> works with text, and it does one thing over and over:</p>
+    <svg class="svgfig" viewBox="0 0 960 300" role="img" aria-label="Pipeline: the prompt is split into tokens, a neural network with attention processes them, and the model outputs a probability for each possible next word; salmon is most likely.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="40" class="lbl">1. Your prompt is split into tokens</text>
+  <text x="20" y="62" class="sm">Tokens are words or pieces of words.</text>
+  <rect x="20" y="128" width="31" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="35.5" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">The</text><rect x="54" y="128" width="52" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="80.0" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">Copper</text><rect x="109" y="128" width="59" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="138.5" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">Table&#39;s</text><rect x="171" y="128" width="45" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="193.5" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">best-</text><rect x="219" y="128" width="59" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="248.5" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">selling</text><rect x="281" y="128" width="38" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="300.0" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">dish</text><rect x="322" y="128" width="24" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="334.0" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">is</text><rect x="349" y="128" width="31" height="26" rx="5" style="fill:var(--gold-soft);stroke:var(--gold)"/><text x="364.5" y="146" text-anchor="middle" class="sm" style="fill:var(--ink)">the</text>
+  <line x1="387" y1="141" x2="462" y2="152" style="stroke:var(--muted);stroke-width:2" marker-end="url(#ar)"/>
+  <text x="540" y="40" text-anchor="middle" class="lbl">2. The neural network</text>
+  <text x="540" y="62" text-anchor="middle" class="sm">Attention links &quot;dish&quot; to &quot;best-selling&quot;</text>
+  <line x1="480" y1="95" x2="540" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="95" x2="540" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="95" x2="540" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="95" x2="540" y2="215" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="135" x2="540" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="135" x2="540" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="135" x2="540" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="135" x2="540" y2="215" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="175" x2="540" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="175" x2="540" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="175" x2="540" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="175" x2="540" y2="215" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="215" x2="540" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="215" x2="540" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="215" x2="540" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="480" y1="215" x2="540" y2="215" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="95" x2="600" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="95" x2="600" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="95" x2="600" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="95" x2="600" y2="215" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="135" x2="600" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="135" x2="600" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="135" x2="600" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="135" x2="600" y2="215" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="175" x2="600" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="175" x2="600" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="175" x2="600" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="175" x2="600" y2="215" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="215" x2="600" y2="95" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="215" x2="600" y2="135" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="215" x2="600" y2="175" style="stroke:var(--line);stroke-width:1.2"/><line x1="540" y1="215" x2="600" y2="215" style="stroke:var(--line);stroke-width:1.2"/><circle cx="480" cy="95" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="480" cy="135" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="480" cy="175" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="480" cy="215" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="540" cy="95" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="540" cy="135" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="540" cy="175" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="540" cy="215" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="600" cy="95" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="600" cy="135" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="600" cy="175" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><circle cx="600" cy="215" r="7" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/>
+  <line x1="618" y1="155" x2="700" y2="155" style="stroke:var(--muted);stroke-width:2" marker-end="url(#ar)"/>
+  <text x="830" y="40" text-anchor="middle" class="lbl">3. Scores for every next word</text>
+  <text x="830" y="62" text-anchor="middle" class="sm">It picks one, adds it, and repeats.</text>
+  <text x="770" y="103" text-anchor="end" class="sm">salmon</text><rect x="778" y="90" width="110" height="16" rx="3" style="fill:var(--gold)"/><text x="894" y="103" class="sm">52%</text><text x="770" y="128" text-anchor="end" class="sm">burger</text><rect x="778" y="115" width="75" height="16" rx="3" style="fill:var(--teal)"/><text x="859" y="128" class="sm">28%</text><text x="770" y="153" text-anchor="end" class="sm">pasta</text><rect x="778" y="140" width="40" height="16" rx="3" style="fill:var(--teal)"/><text x="824" y="153" class="sm">15%</text><text x="770" y="178" text-anchor="end" class="sm">soup</text><rect x="778" y="165" width="12" height="16" rx="3" style="fill:var(--teal)"/><text x="796" y="178" class="sm">4%</text><text x="770" y="203" text-anchor="end" class="sm">moon</text><rect x="778" y="190" width="3" height="16" rx="3" style="fill:var(--teal)"/><text x="787" y="203" class="sm">&lt;1%</text>
+  <text x="480" y="280" text-anchor="middle" class="sm">No step looks anything up. Every word is chosen by probability, one token at a time.</text>
+</svg>
+    <p style="margin-top:.8em">Three ideas explain it, and they fit a kitchen.</p>
     <div class="strat three">
       <div><h3>Training data</h3>The cookbook. Huge collections of text the model studied. If the data is biased or incomplete, the output can be too.</div>
       <div><h3>Neural network</h3>The kitchen team. Layers of simple units that find patterns and turn input into output.</div>
@@ -681,6 +798,14 @@ button.fbx:disabled{cursor:default}
       <div id="tpBars"></div>
     </div>
     <div class="warn" id="tpMsg" aria-live="polite"></div>
+    <h3 style="margin-top:1em">How temperature works</h3>
+    <p>The model gives each possible word a raw score. Before turning scores into percentages, it <b>divides every score by the temperature</b>. A low temperature (below 1) stretches the gaps, so the top word dominates. A high temperature (above 1) shrinks the gaps, so the percentages flatten and long shots get picked more. At temperature 0 the model always takes the top word.</p>
+    <div class="tscale">
+      <div><h3>Low (0 to 0.3)</h3>Same question, nearly the same answer every time.<ul><li>A support bot quoting the refund policy</li><li>Pulling totals from invoices</li><li>Writing an Excel formula</li></ul></div>
+      <div><h3>Medium (about 0.7)</h3>Natural but still focused. A common default for chat apps.<ul><li>Drafting an email to a supplier</li><li>Summarizing meeting notes</li></ul></div>
+      <div><h3>High (1 and up)</h3>Varied and surprising, and more likely to drift or be wrong.<ul><li>Brainstorming names for a new dish</li><li>Ten taglines for a campaign</li></ul></div>
+    </div>
+    <p class="note">Most chat apps choose the temperature for you. Developers building AI into a business system set it directly. Even at temperature 0, the top word can still be wrong; low temperature means consistent, not correct.</p>
   </div>
 </section>
 
@@ -720,13 +845,14 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Bias</div>
     <h2>AI can repeat and amplify unfairness</h2>
-    <p>Models learn from large datasets that may include biased or unrepresentative information. The results can reinforce stereotypes or leave some groups out.</p>
-    <div class="strat">
-      <div><h3>Biased training data</h3>Past decisions that favored one group get copied.</div>
-      <div><h3>Missing groups</h3>People who are rare in the data get worse results.</div>
-      <div><h3>Stereotypes</h3>Outputs repeat common but unfair assumptions.</div>
-      <div><h3>Overreliance</h3>People accept the result without thinking.</div>
-    </div>
+    <p>Models learn from large datasets that may include biased or unrepresentative information. The results can reinforce stereotypes or leave some groups out, and because the output looks objective, people may not question it.</p>
+    <table class="rtab">
+      <tr><th>Source</th><th>What it means</th><th>Real example</th><th>At The Copper Table</th></tr>
+      <tr><td>Biased training data</td><td>Past decisions that favored one group get copied.</td><td>Amazon scrapped an experimental hiring tool (reported in 2018) after it learned from ten years of mostly male resumes and downgraded resumes that included the word &quot;women&#39;s.&quot;</td><td>A scheduling tool trained on past shifts keeps giving the best tables to the same servers.</td></tr>
+      <tr><td>Missing groups</td><td>People who are rare in the data get worse results.</td><td>The 2018 Gender Shades study found commercial face-analysis tools were far less accurate for darker-skinned women than for lighter-skinned men.</td><td>A voice-ordering line struggles with guests who have regional or non-native accents.</td></tr>
+      <tr><td>Stereotypes</td><td>Outputs repeat common but unfair assumptions.</td><td>A 2023 Bloomberg analysis of an image generator found it mostly pictured men as CEOs and doctors, and women in lower-paid jobs.</td><td>Asked for a &quot;chef&quot; image for the website, the tool shows only men.</td></tr>
+      <tr><td>Overreliance</td><td>People accept the output without checking.</td><td>In 2023, two New York lawyers were fined $5,000 after filing a brief with court cases ChatGPT had invented.</td><td>A manager posts AI-written allergy information on the menu without checking it.</td></tr>
+    </table>
   </div>
 </section>
 
@@ -762,9 +888,25 @@ button.fbx:disabled{cursor:default}
 
 <section class="slide" data-title="Use it, check it, or skip it">
   <div class="inner">
-    <div class="kicker">If time allows &middot; Responsible AI</div>
+    <div class="kicker">Responsible AI</div>
     <h2>How should AI be used here?</h2>
 <div class="dilist"><div class="di five" data-ans="Fine"><p>Ask AI to suggest ways to organize your study notes.</p><div class="dibtns"><button type="button" data-pick="Fine">Fine to use</button><button type="button" data-pick="Check">Use it, then check it</button><button type="button" data-pick="Skip">Do not do it</button></div><p class="diwhy">Low-risk help with organizing your own work is fine.</p></div><div class="di five" data-ans="Check"><p>Use a statistic that AI gave you in a report.</p><div class="dibtns"><button type="button" data-pick="Fine">Fine to use</button><button type="button" data-pick="Check">Use it, then check it</button><button type="button" data-pick="Skip">Do not do it</button></div><p class="diwhy">A number from AI must be checked against its original source before you use it.</p></div><div class="di five" data-ans="Check"><p>Run an AI-written formula on your real data.</p><div class="dibtns"><button type="button" data-pick="Fine">Fine to use</button><button type="button" data-pick="Check">Use it, then check it</button><button type="button" data-pick="Skip">Do not do it</button></div><p class="diwhy">Test the formula on a small example with a known answer first.</p></div><div class="di five" data-ans="Skip"><p>Paste guests&#39; names and emails into a public AI tool.</p><div class="dibtns"><button type="button" data-pick="Fine">Fine to use</button><button type="button" data-pick="Check">Use it, then check it</button><button type="button" data-pick="Skip">Do not do it</button></div><p class="diwhy">This exposes personal data. Do not do it.</p></div><div class="di five" data-ans="Skip"><p>Submit AI output you cannot explain or defend.</p><div class="dibtns"><button type="button" data-pick="Fine">Fine to use</button><button type="button" data-pick="Check">Use it, then check it</button><button type="button" data-pick="Skip">Do not do it</button></div><p class="diwhy">If you cannot explain it, you do not understand it, and you cannot be accountable for it.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Assignment 2 check-in">
+  <div class="inner">
+    <div class="kicker">Activity &middot; in class &middot; about 10 minutes</div>
+    <h2>Assignment 2 Check-In</h2>
+    <p>Assignment 2 is your Analyst Audit. Find out what is done, what is not, and what you are stuck on, while you can still ask for help.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Open the <b>Activity - A2 Check-In</b> tab.</span></label>
+      <label><input type="checkbox"><span><b>Audit 1</b> (rows 8 to 13): mark each item <b>Done</b>, <b>Started</b>, or <b>Not started</b>.</span></label>
+      <label><input type="checkbox"><span><b>Audit 2</b> (rows 18 to 22): mark each item the same way. Your original decision from Thursday&#39;s Consultant Log should be unchanged.</span></label>
+      <label><input type="checkbox"><span>In <b>B24</b>, write one question or obstacle you want help with before the due date.</span></label>
+      <label><input type="checkbox"><span>Copy your two checklists and your question into <b>Week 2 - Activity 5</b> in Canvas (text entry).</span></label>
+    </div>
+    <div class="warn">This check-in is not graded for correctness. It exists so problems surface before the due date. Completion credit.</div>
   </div>
 </section>
 
@@ -780,7 +922,7 @@ button.fbx:disabled{cursor:default}
       <div><b>Risk</b><span>Security, privacy, ethics, and sensitive data. (Day 9)</span></div>
       <div><b>AI</b><span>How LLMs work, where they fail, and how to verify them. (Day 10)</span></div>
     </div>
-    <div class="warn"><b>Before Tuesday:</b> Assignment 2 (Analyst Audit), Knowledge Check 2, and any Pearson projects still open. Due dates are in Canvas. There is no class Monday. Tuesday, January 19 is the Excel certification exam. Bring your laptop charged and your Pearson sign-in.</div>
+    <div class="warn"><b>Before Tuesday:</b> Assignment 2 (Analyst Audit), Knowledge Check 2, and any Pearson projects still open. Due dates are in Canvas. There is no class Monday. Tuesday, January 19 is the Excel certification exam, on the classroom computers. Create your <b>Certiport</b> account before then, and work through the <b>Weekend Drill</b> tab with no AI and no notes.</div>
     <div class="warn"><b>Your Consultant Log:</b> you now have ten entries. Look back at them together on the next slide.</div>
   </div>
 </section>
@@ -974,6 +1116,22 @@ button.fbx:disabled{cursor:default}
   })();
 
 
+  numCheck('pq1','pq1Btn','pq1Fb',[144],'Correct: 0144. MID starts at character 5 and returns 4 characters, keeping the leading zero.','Not quite. For RAL-0144-PCK, count to character 5 (the first digit) and take 4 characters.');
+  numCheck('pq2','pq2Btn','pq2Fb',[3],'Correct: 3. =COUNTIF(D2:D7,"DEL").','Not quite. Count the cells in D2:D7 that equal DEL, for example with COUNTIF.');
+  numCheck('pq3','pq3Btn','pq3Fb',[12],'Correct: 12 orders, 3001 to 3012.','Not quite. Count the data rows below the header row in the imported sheet.');
+  numCheck('pq4','pq4Btn','pq4Fb',[5],'Correct: 5 Delivery orders.','Not quite. Filter or COUNTIF the Type column for Delivery.');
+  (function(){
+    const txt='RAL-0142-DEL',box=document.getElementById('tfChars'),out=document.getElementById('tfOut');if(!box)return;
+    box.innerHTML=[...txt].map((c,i)=>'<div>'+c+'<small>'+(i+1)+'</small></div>').join('');
+    const cells=[...box.children];
+    const F={L:[0,3,'LEFT(A2,3) starts at the left and takes 3 characters: <b>RAL</b>, the location (Raleigh).'],
+             M:[4,8,'MID(A2,5,4) starts at character 5 and takes 4 characters: <b>0142</b>, the order number.'],
+             R:[9,12,'RIGHT(A2,3) starts at the right and takes 3 characters: <b>DEL</b>, the order type (delivery).']};
+    document.querySelectorAll('#tfBtns button').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('#tfBtns button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      const f=F[b.dataset.f];cells.forEach((c,i)=>c.classList.toggle('on',i>=f[0]&&i<f[1]));out.innerHTML=f[2];
+    });
+  })();
 })();
 </script>
 </body>
