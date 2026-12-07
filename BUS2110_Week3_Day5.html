@@ -616,7 +616,7 @@ button.fbx:disabled{cursor:default}
 </head>
 <body>
 <header class="bar">
-  <div class="course">BUS 2110 / Week 3, Day 5</div>
+  <div class="course">BUS 2110 / Week 3, Thursday</div>
   <div class="tools">
     <button id="fsBtn" type="button" title="Full screen (F)">Full screen</button>
   </div>
@@ -628,16 +628,16 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Week 3 &middot; Make the Recommendation</div>
     <h1>Technology gives you data.<span>Information gives you insight. Decisions give it purpose.</span></h1>
-    <p class="lede">Today you finish the Copper Table analysis, present a recommendation, and defend your reasoning. This is the day the whole course points to.</p>
+    <p class="lede">Today is our last class meeting. You finish your story, rehearse your presentation, and practice defending it. Friday, during the final exam period, you present to the Copper Table.</p>
     <div class="agenda">
       <div><h3>The course arc</h3>Technology, information, decision</div>
-      <div><h3>Final analysis</h3>Three last numbers</div>
+      <div><h3>Friday</h3>What presentation day looks like</div>
       <div><h3>Storyline</h3>Order your presentation</div>
       <div><h3>Practice timer</h3>Five minutes, five parts</div>
       <div><h3>Slide quality</h3>Good design or a problem</div>
       <div><h3>Defend your work</h3>Strong and weak answers</div>
       <div><h3>Self-assessment</h3>Where you stand</div>
-      <div><h3>Log it</h3>Consultant Log entry #15</div>
+      <div><h3>Log it</h3>Consultant Log entry #13</div>
     </div>
   </div>
 </section>
@@ -677,34 +677,6 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
-<section class="slide" data-title="Final analysis in Excel">
-  <div class="inner">
-    <div class="kicker">Final analysis</div>
-    <h2>Final analysis in Excel</h2>
-    <p>Use your cleaned file with profit columns. These three numbers are the core of the story.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th></tr><tr><td>Measure</td><td>Value</td></tr><tr><td>Total orders</td><td class="n">120</td></tr><tr><td>Delivery orders</td><td class="n">41</td></tr><tr><td>Total profit after commission</td><td class="n">2958.50</td></tr><tr><td>Delivery profit after commission</td><td class="n">542.50</td></tr><tr><td>Profit per dine-in order</td><td class="n">33.09</td></tr><tr><td>Profit per delivery order</td><td class="n">13.23</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Enter the measures in A1:B7.</span></label><label><input type="checkbox"><span>In <b>D1</b> find overall profit per order: <code>=B4/B2</code>.</span></label><label><input type="checkbox"><span>In <b>D2</b> enter delivery share of orders: <code>=B3/B2</code>. Format as <b>Percent</b>.</span></label><label><input type="checkbox"><span>In <b>D3</b> enter delivery share of profit: <code>=B5/B4</code>. Format as <b>Percent</b>.</span></label><label><input type="checkbox"><span>In <b>D4</b> estimate profit if 10 delivery orders had been dine-in orders: <code>=B4+10*(B6-B7)</code>.</span></label></div></div>
-    <div class="check">
-      <label for="fa1"><b>What percent of all orders are Delivery? (One decimal place, number only.)</b></label>
-      <input id="fa1" type="text" inputmode="decimal" placeholder="a percent">
-      <button class="btn" id="fa1Btn" type="button">Check</button>
-      <span class="feedback" id="fa1Fb" aria-live="polite"></span>
-    </div>
-    <div class="check">
-      <label for="fa2"><b>What percent of profit after commission comes from Delivery? (One decimal place, number only.)</b></label>
-      <input id="fa2" type="text" inputmode="decimal" placeholder="a percent">
-      <button class="btn" id="fa2Btn" type="button">Check</button>
-      <span class="feedback" id="fa2Fb" aria-live="polite"></span>
-    </div>
-    <div class="check">
-      <label for="fa3"><b>What is the estimated profit if 10 delivery orders had been dine-in? (Number only.)</b></label>
-      <input id="fa3" type="text" inputmode="decimal" placeholder="a dollar amount">
-      <button class="btn" id="fa3Btn" type="button">Check</button>
-      <span class="feedback" id="fa3Fb" aria-live="polite"></span>
-    </div>
-<div class="warn">Delivery is about 34% of orders but only about 18% of profit. That one comparison is the heart of your recommendation.</div>
-  </div>
-</section>
-
 <section class="slide" data-title="Storyline">
   <div class="inner">
     <div class="kicker">Presentation</div>
@@ -727,7 +699,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Presentation</div>
     <h2>Five minutes, five parts</h2>
-    <p>Practice with your team. The timer shows which part you should be in.</p>
+    <p>Practice with your team. The timer shows which part you should be in. Compare it with the plan on the <b>Timer</b> tab in yesterday&#39;s (Wednesday) workbook.</p>
     <div class="phase" id="tmPhase">Ready</div>
     <div class="timer" id="tmClock" aria-live="off">0:00</div>
     <div class="actions" style="justify-content:center"><button class="btn" id="tmGo" type="button">Start</button><button class="btn ghost" id="tmReset" type="button">Reset</button></div>
@@ -775,7 +747,7 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Defend</div>
     <h2>Practice with a tough question</h2>
-    <p>Select the button for a question. Answer it aloud with a number before you look at the hint.</p>
+    <p>Select the button for a question. Answer it aloud with a number before you look at the hint. Then write your team&#39;s best answers on the <b>Defend</b> tab of today&#39;s workbook (BUS2110_Week3_Thursday_Workbook.xlsx in Canvas).</p>
     <div class="qbox" id="qText" aria-live="polite">Select Ask me to begin.</div>
     <div class="actions"><button class="btn" id="qAsk" type="button">Ask me</button><button class="btn ghost" id="qHint" type="button">Show a hint</button></div>
     <div class="warn" id="qHintBox" hidden></div>
@@ -784,8 +756,8 @@ button.fbx:disabled{cursor:default}
 
 <section class="slide" data-title="Team presentations">
   <div class="inner">
-    <div class="kicker">Presentation and defense</div>
-    <h2>Team presentations</h2>
+    <div class="kicker">Friday &middot; Presentation and defense</div>
+    <h2>Friday: team presentations</h2>
     <p>Each team has five minutes to present and about five minutes of questions. Roughly an hour for the whole class.</p>
     <div class="strat">
       <div><h3>Present</h3>Question, data and method, findings, recommendation, risks. Lead with the finding.</div>
@@ -793,7 +765,24 @@ button.fbx:disabled{cursor:default}
       <div><h3>Your log</h3>Bring your Consultant Log to the front. You may be asked to return to an earlier entry and explain how your thinking developed.</div>
       <div><h3>A new fact</h3>You may be handed one new piece of information and asked how it changes your interpretation or recommendation.</div>
     </div>
-    <div class="warn"><b>While other teams present:</b> write one question for each team in your log. Good questions ask for evidence, not opinions.</div>
+    <div class="warn"><b>While other teams present:</b> on Friday you complete Activity 5 (next slide). Good questions ask for evidence, not opinions.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Questions for other teams">
+  <div class="inner">
+    <div class="kicker">Friday &middot; Week 3 - Activity 5 &middot; during the presentations</div>
+    <h2>Questions for Other Teams</h2>
+    <p>A preview of Friday. Listen the way a manager would. Your job is to decide whether you trust each recommendation and what you would still need to know.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>On Friday, open the <b>Activity - Questions for Teams</b> tab in today&#39;s workbook (bring it with you). One row per team that presents (not your own).</span></label>
+      <label><input type="checkbox"><span>Column B: one question about their <b>evidence, data, or verification</b>. Avoid questions that ask what they &quot;think.&quot;</span></label>
+      <label><input type="checkbox"><span>Column C: one thing you learned, or one choice you would have made differently.</span></label>
+      <label><input type="checkbox"><span>After the last presentation, copy your rows into <b>Week 3 - Activity 5</b> in Canvas (text entry).</span></label>
+      <label><input type="checkbox"><span>Then complete your confidential <b>Peer Evaluation</b> in Canvas. It is a separate assignment.</span></label>
+    </div>
+    <div class="warn"><b>Weak:</b> &quot;What made you choose delivery?&quot; <b>Strong:</b> &quot;Your $13.23 per delivery order: did that include the 18% commission, and did it match in Tableau?&quot;</div>
+    <p class="note">Completion credit. Leads to Assignment 3, Part 9 (Presentation &amp; Defense).</p>
   </div>
 </section>
 
@@ -801,13 +790,32 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Reflection</div>
     <h2>Where do you stand?</h2>
-    <p>Rate yourself from 1 (not yet) to 5 (confident) on each area of your Consultant Log.</p>
+    <p>Rate yourself from 1 (not yet) to 5 (confident) on each area of your Consultant Log. Then fill in the <b>Self-Assessment</b> tab: for each habit, say where you are and point to evidence from your own work.</p>
     <div class="slbl"><b>KNOW</b><input id="saK" type="range" min="1" max="5" value="3"><span id="saKv"></span></div>
     <div class="slbl"><b>DO</b><input id="saD" type="range" min="1" max="5" value="3"><span id="saDv"></span></div>
     <div class="slbl"><b>DECIDE</b><input id="saC" type="range" min="1" max="5" value="3"><span id="saCv"></span></div>
     <div class="slbl"><b>VERIFY</b><input id="saV" type="range" min="1" max="5" value="3"><span id="saVv"></span></div>
     <div class="slbl"><b>DEFEND</b><input id="saF" type="range" min="1" max="5" value="3"><span id="saFv"></span></div>
     <div class="warn" id="saMsg" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Course evaluations">
+  <div class="inner">
+    <div class="kicker">Your turn to give feedback</div>
+    <h2>Course evaluations: help shape the next class</h2>
+    <p>You have spent three weeks giving evidence for your claims. Now I&#39;m asking for yours. Your course evaluation is anonymous, and I only see the results after grades are submitted. I read every comment and use them to redesign the course.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Open the course evaluation link from your Elon email or Canvas, on your phone or laptop.</span></label>
+      <label><input type="checkbox"><span>Take the next <b>10 minutes</b> to complete it now, while the course is fresh.</span></label>
+      <label><input type="checkbox"><span>Be specific in the comments. Name what to keep and what to change.</span></label>
+    </div>
+    <div class="strat three">
+      <div><h3>Less helpful</h3><p>&quot;Good class.&quot;</p><p>&quot;Too much work.&quot;</p></div>
+      <div><h3>More helpful</h3><p>&quot;The Copper Table data made Excel make sense because every formula answered a real question.&quot;</p></div>
+      <div><h3>Also helpful</h3><p>&quot;The GMetrix practice exam helped most. One more timed practice before the certification would have helped me more than another review slide.&quot;</p></div>
+    </div>
+    <div class="warn">Think about what helped you learn: the Consultant Log, the Copper Table project, the in-class activities, the slides, the Excel practice and certification prep, the AI and verification work. Then tell me what you would change for the next group of students.</div>
   </div>
 </section>
 
@@ -985,9 +993,6 @@ button.fbx:disabled{cursor:default}
 
 
   makeSort('poolL','binsL','sortCheckL','sortResetL','sortFbL',9);
-  numCheck('fa1','fa1Btn','fa1Fb',[34.2],'Correct: 34.2%. That is 41 of 120 orders.','Not quite. Delivery orders divided by total orders.');
-  numCheck('fa2','fa2Btn','fa2Fb',[18.3],'Correct: 18.3%. That is $542.50 of $2,958.50.','Not quite. Delivery profit after commission divided by total profit after commission.');
-  numCheck('fa3','fa3Btn','fa3Fb',[3157.09,3157.1],'Correct: about $3,157.09. Ten orders earning $19.86 more each adds about $198.59.','Not quite. Add 10 times (dine-in profit per order minus delivery profit per order) to total profit.');
   (function(){
     const box=document.getElementById('ordBox'),fb=document.getElementById('ordFb');let seq=[];
     const btns=[...box.querySelectorAll('button')];
@@ -1015,7 +1020,7 @@ button.fbx:disabled{cursor:default}
     document.getElementById('qHint').onclick=()=>{if(i<0){qt.textContent='Select Ask me first.';return}hb.textContent=Q[i][1];hb.hidden=false};
   })();
   (function(){
-    const ids=[['saK','KNOW','Review the vocabulary in your log and explain two terms out loud.'],['saD','DO','Redo one Excel step from yesterday without notes.'],['saC','DECIDE','Write your recommendation again using finding, so what, action, and risk.'],['saV','VERIFY','Pick one number and prove it a second way.'],['saF','DEFEND','Practice the question timer with a teammate.']];
+    const ids=[['saK','KNOW','Review the vocabulary in your log and explain two terms out loud.'],['saD','DO','Redo one Excel step from this week without notes.'],['saC','DECIDE','Write your recommendation again using finding, so what, action, and risk.'],['saV','VERIFY','Pick one number and prove it a second way.'],['saF','DEFEND','Practice the question timer with a teammate.']];
     const m=document.getElementById('saMsg');
     function r(){const v=ids.map(x=>+document.getElementById(x[0]).value);ids.forEach((x,k)=>document.getElementById(x[0]+'v').textContent=v[k]);
       const lo=Math.min(...v),w=ids.filter((x,k)=>v[k]===lo);
