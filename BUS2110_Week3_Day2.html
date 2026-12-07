@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Day 12: From Data to Business Intelligence</title>
+<title>Day 11: Analytics and Decisions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -582,14 +582,43 @@ button.fbx:disabled{cursor:default}
 .frame{background:#fff;border:1px solid var(--line);border-left:6px solid var(--maroon);border-radius:0 10px 10px 0;padding:10px 18px;line-height:2.2;margin:.6em 0}
 .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:.6em}
 @media (max-width:860px){.tbx,.joingrid,.chain{grid-template-columns:1fr}.wts,.scorebar,.slbl{grid-template-columns:1fr}}
-.jointbl tr[data-k]{cursor:pointer}
-.jointbl tr.on td{background:#fdf0c9;font-weight:700}
 
+/* ---- Week 3 Day 1 revisions ---- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:.8em}
+.facts>div{background:var(--surface);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:12px 16px;text-align:center}
+.facts b{display:block;font-family:var(--display);font-size:2.1em;color:var(--maroon-ink);line-height:1.1}
+.facts span{font-size:.9em;color:var(--muted)}
+.rtab{width:100%;border-collapse:collapse;background:var(--surface);margin-top:.8em;font-size:.92em}
+.rtab th,.rtab td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+.rtab th{background:var(--teal-soft);font-family:var(--display)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1em}
+.tps>div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:12px 16px}
+.tps>div:nth-child(2){border-top-color:var(--teal)}.tps>div:nth-child(3){border-top-color:var(--gold)}
+.tps h3{margin:0 0 .2em}.tps .t{display:block;font-size:.85em;color:var(--muted);font-weight:700;margin-bottom:.4em}.tps p{margin:0}
+.mxsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:.6em 0}
+.mxsteps div{background:var(--surface);border-top:5px solid var(--teal);border-radius:0 0 8px 8px;padding:8px 12px;font-size:.9em}
+.mxsteps b{display:block;color:var(--maroon-ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0}
+.presets button{border:2px solid var(--maroon);background:var(--surface);border-radius:999px;padding:6px 16px;font-weight:700}
+.presets button[aria-pressed=true]{background:var(--maroon);color:#fff}
+.wm{width:100%;border-collapse:collapse;background:var(--surface);font-size:.95em}
+.wm th,.wm td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.wm th{background:var(--teal-soft);font-family:var(--display)}
+.wm td:first-child,.wm th:first-child{text-align:left}
+.wm small{display:block;color:var(--muted);font-size:.78em}
+.wm tr.win td{background:var(--gold-soft);font-weight:700}
+.wm td.tot{font-family:var(--display);font-weight:800;font-size:1.15em;color:var(--maroon-ink)}
+@media (max-width:860px){.facts,.tps,.mxsteps{grid-template-columns:1fr 1fr}}
+.jointbl tr[data-k]{cursor:pointer}
+.mini2{border-collapse:collapse;background:var(--surface);font-size:.85em}
+.mini2 th,.mini2 td{border:1px solid var(--line);padding:4px 10px}
+.mini2 th{background:var(--teal-soft)}
+.mini2 td.bad{background:var(--bad-soft)}
 </style>
 </head>
 <body>
 <header class="bar">
-  <div class="course">BUS 2110 / Week 3, Day 2</div>
+  <div class="course">BUS 2110 / Week 3, Tuesday</div>
   <div class="tools">
     <button id="fsBtn" type="button" title="Full screen (F)">Full screen</button>
   </div>
@@ -599,43 +628,156 @@ button.fbx:disabled{cursor:default}
 
 <section class="slide title-slide" data-title="Welcome">
   <div class="inner">
-    <div class="kicker">Week 3 &middot; From Data to Business Intelligence</div>
-    <h1>Every number starts as an event.<span>Someone ordered, someone clicked, someone paid.</span></h1>
-    <p class="lede">Today you will trace the Copper Table&#39;s data back to the systems that record it, learn how data is organized, stored in a warehouse, and turned into business intelligence, then clean the data for your final project and add the profit columns.</p>
+    <div class="kicker">Week 3 &middot; Certification Day, Analytics, and the Project</div>
+    <h1>Analytics exists to support a decision.<span>Today the Copper Table hires your team and hands over her data.</span></h1>
+    <p class="lede">You take the Excel certification exam first. Then you will see how businesses turn data into decisions, trace where data comes from, meet your team, and clean the project data and add the profit columns.</p>
     <div class="agenda">
-      <div><h3>Source systems</h3>Where records are created</div>
-      <div><h3>Big Data</h3>Volume, velocity, variety</div>
-      <div><h3>Data modeling</h3>Tables, keys, relationships</div>
-      <div><h3>Data dictionary</h3>Defining every field</div>
-      <div><h3>The project</h3>Your consulting case</div>
-      <div><h3>First look</h3>Spot the dirty data</div>
-      <div><h3>AI prompting</h3>Stronger prompts for your team</div>
-      <div><h3>Clean in Excel</h3>Prepare it for analysis</div>
-      <div><h3>Log it</h3>Consultant Log entry #12</div>
+      <div><h3>Certification exam</h3>Your Excel skills, AI-free</div>
+      <div><h3>Analytics</h3>Types, metrics, decisions</div>
+      <div><h3>Data to BI</h3>Source systems, warehouse, dashboards</div>
+      <div><h3>Your team</h3>Team charter (Activity 2, Part 1)</div>
+      <div><h3>The project</h3>The data and its problems</div>
+      <div><h3>Clean and profit</h3>Excel project work</div>
+      <div><h3>Data dictionary</h3>Activity 2, Part 2</div>
+      <div><h3>Log it</h3>Consultant Log entry #11</div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Warm-up">
+<section class="slide" data-title="Certification exam">
   <div class="inner">
-    <div class="kicker">Warm-up</div>
-    <h2>Yesterday in three questions</h2>
-    <p>Tap an answer.</p>
-<div class="q" data-quiz>
-<p><b>1.</b> &quot;What share of orders came from delivery last month?&quot; is which type of analytics?</p>
-<div class="opts"><button class="opt" data-right>Descriptive</button><button class="opt">Predictive</button><button class="opt">Prescriptive</button></div>
-<p class="explain">It describes what already happened.</p>
-</div>
-<div class="q" data-quiz>
-<p><b>2.</b> The loyalty program cost $1,200 and earned $1,800 in extra profit. What is the ROI?</p>
-<div class="opts"><button class="opt">33%</button><button class="opt" data-right>50%</button><button class="opt">150%</button></div>
-<p class="explain">(1,800 minus 1,200) divided by 1,200 is 50%.</p>
-</div>
-<div class="q" data-quiz>
-<p><b>3.</b> An AI says Saturday is 40% of sales. What is the best next step?</p>
-<div class="opts"><button class="opt">Use it because it sounds confident</button><button class="opt" data-right>Check it with a formula in Excel</button><button class="opt">Ask the AI to say it again</button></div>
-<p class="explain">Excel can prove the number. Confidence is not evidence.</p>
-</div>
+    <div class="kicker">Excel certification</div>
+    <h2>Excel certification exam: getting signed in</h2>
+    <p>You take the exam on the <b>classroom computers</b>. Same skills, same format as Friday&#39;s GMetrix practice exam. Follow these steps in order, then stop and wait.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span><b>Create your Certiport account</b> at certiport.com if you haven&#39;t already. Use your Elon email.</span></label>
+      <label><input type="checkbox"><span><b>Write down your Certiport username and password</b> now, on paper. Compass does not fill them in for you, and you can&#39;t look them up once the exam software is open.</span></label>
+      <label><input type="checkbox"><span>On the classroom computer, go to <b>appsanywhere.elon.edu</b> and sign in with your Elon account.</span></label>
+      <label><input type="checkbox"><span>Find and launch <b>Compass Cloud</b>.</span></label>
+      <label><input type="checkbox"><span>Sign in to Compass with your <b>Certiport</b> username and password (the ones you wrote down).</span></label>
+      <label><input type="checkbox"><span><b>Stop and wait.</b> I will give you the exam code. Do not start until I do.</span></label>
+    </div>
+    <div class="warn">If something technical goes wrong at any step, stop and raise your hand right away. Do not try to fix it yourself. If you cannot test today, the makeup exam is Friday, January 22.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Exam details">
+  <div class="inner">
+    <div class="kicker">Excel certification</div>
+    <h2>What to expect once you start</h2>
+    <p>The exam is <b>Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)</b>, exam MO-210, delivered by Certiport.</p>
+    <div class="facts">
+      <div><b>700</b><span>out of 1,000 to pass</span></div>
+      <div><b>50</b><span>minutes for the exam</span></div>
+      <div><b>0</b><span>minutes counted during the tutorial</span></div>
+      <div><b>Now</b><span>your score appears when you finish</span></div>
+    </div>
+    <div class="steps" style="margin-top:1em">
+      <label><input type="checkbox"><span><b>The tutorial comes first, and the clock has not started.</b> Read it calmly; your 50 minutes begin after you leave it.</span></label>
+      <label><input type="checkbox"><span>The exam is a series of <b>projects</b>, each a workbook with several tasks. You work in real Excel.</span></label>
+      <label><input type="checkbox"><span>Tasks describe <b>what to accomplish</b>, often without naming the button or function. Ask yourself, &quot;which Excel tool does that?&quot;</span></label>
+      <label><input type="checkbox"><span>Stuck on a task? Mark it and move on. Every task is worth trying, and you can come back.</span></label>
+      <label><input type="checkbox"><span>No AI, no notes, no phones, nothing else open. When you finish, sit quietly until everyone is done.</span></label>
+    </div>
+    <div class="warn">After a short break we start business analytics and meet your teams.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="What is business analytics?">
+  <div class="inner">
+    <div class="kicker">Business analytics</div>
+    <h2>Business analytics turns data into decisions</h2>
+    <p><b>Business analytics</b> is the practice of using data to answer business questions and make decisions. It connects raw data with insights people can act on.</p>
+    <div class="chevs4"><div class="chv">1. Question</div><div class="chv">2. Data</div><div class="chv">3. Analysis</div><div class="chv">4. Decision</div></div>
+    <div class="strat">
+      <div><h3>Question</h3>What does the business need to know?</div>
+      <div><h3>Data</h3>What information could answer it?</div>
+      <div><h3>Analysis</h3>What do the numbers show?</div>
+      <div><h3>Decision</h3>What will we do, and how will we check it worked?</div>
+    </div>
+    <div class="warn">The analysis is never the goal. A chart no one acts on has not helped the business.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Which type of analytics?">
+  <div class="inner">
+    <div class="kicker">Sort</div>
+    <h2>Descriptive, predictive, or prescriptive?</h2>
+    <p><b>Descriptive</b> asks what happened. <b>Predictive</b> asks what is likely to happen. <b>Prescriptive</b> asks what we should do. Sort these Copper Table questions.</p>
+    <div class="pool" id="poolY" aria-label="Items to sort">
+<button class="item" draggable="true" data-ans="Descriptive" aria-pressed="false">Which dish earned the most profit last quarter?</button>
+<button class="item" draggable="true" data-ans="Descriptive" aria-pressed="false">How many delivery orders did we take in December?</button>
+<button class="item" draggable="true" data-ans="Descriptive" aria-pressed="false">What share of orders came from dine-in?</button>
+<button class="item" draggable="true" data-ans="Predictive" aria-pressed="false">How many delivery orders will we get next month?</button>
+<button class="item" draggable="true" data-ans="Predictive" aria-pressed="false">Which guests are likely to stop visiting?</button>
+<button class="item" draggable="true" data-ans="Predictive" aria-pressed="false">Will profit per order keep falling if delivery keeps growing?</button>
+<button class="item" draggable="true" data-ans="Prescriptive" aria-pressed="false">Which channel should we promote to raise profit?</button>
+<button class="item" draggable="true" data-ans="Prescriptive" aria-pressed="false">How many servers should we schedule on Fridays?</button>
+<button class="item" draggable="true" data-ans="Prescriptive" aria-pressed="false">What price should we set for the new tasting menu?</button>
+    </div>
+    <div class="bins b3" id="binsY"><div class="bin" data-bin="Descriptive" role="button" tabindex="0"><div class="bin-title">Descriptive</div></div><div class="bin" data-bin="Predictive" role="button" tabindex="0"><div class="bin-title">Predictive</div></div><div class="bin" data-bin="Prescriptive" role="button" tabindex="0"><div class="bin-title">Prescriptive</div></div></div>
+    <div class="actions"><button class="btn" id="sortCheckY" type="button">Check my sort</button><button class="btn ghost" id="sortResetY" type="button">Start over</button><span class="feedback" id="sortFbY" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Which metric?">
+  <div class="inner">
+    <div class="kicker">Business metrics</div>
+    <h2>Which metric answers the owner&#39;s question?</h2>
+    <p>A <b>KPI (key performance indicator)</b> is a measurable value that tracks progress toward a goal. Four common ones:</p>
+    <div class="mxsteps">
+      <div><b>Profit margin</b>Profit &divide; sales. How much of each dollar you keep.</div>
+      <div><b>Market share</b>Your sales &divide; the whole market&#39;s sales.</div>
+      <div><b>ROI</b>(Benefit &minus; cost) &divide; cost.</div>
+      <div><b>Churn rate</b>Customers lost &divide; customers at the start.</div>
+    </div>
+    <p>Now pick the metric each question needs.</p>
+    <div class="dilist">
+      <div class="di five" data-ans="Margin"><p>&quot;Of every $100 we took in last month, how much did we actually keep after paying for food, staff, and rent?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Profit margin: profit divided by sales. It tells you how much of each dollar you keep.</p></div>
+      <div class="di five" data-ans="ROI"><p>&quot;We spent $3,000 on patio heaters to keep outdoor seating open in winter. Did it pay off?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">ROI compares what an investment earned with what it cost.</p></div>
+      <div class="di five" data-ans="Churn"><p>&quot;Of the 200 guests who joined our loyalty program last year, how many have stopped coming?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Churn rate: customers lost divided by customers at the start.</p></div>
+      <div class="di five" data-ans="Share"><p>&quot;Are we winning business from the other casual restaurants downtown, or just growing with the area?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Market share compares your sales with the whole market&#39;s. Your sales can grow while your share shrinks.</p></div>
+      <div class="di five" data-ans="ROI"><p>&quot;A catering package cost $2,500 to launch and brought in $4,000 of profit. Was it a good use of money?&quot;</p><div class="dibtns"><button type="button" data-pick="Margin">Profit margin</button><button type="button" data-pick="Share">Market share</button><button type="button" data-pick="ROI">ROI</button><button type="button" data-pick="Churn">Churn rate</button></div><p class="diwhy">Benefit compared with cost is ROI: ($4,000 &minus; $2,500) &divide; $2,500 = 60%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Decision process TPS">
+  <div class="inner">
+    <div class="kicker">Think, pair, share &middot; Decision-making</div>
+    <h2>Good decisions follow a process</h2>
+    <div class="chevs4" style="grid-template-columns:repeat(5,1fr)"><div class="chv">1. Define</div><div class="chv">2. Gather</div><div class="chv">3. Analyze</div><div class="chv">4. Choose</div><div class="chv">5. Act and check</div></div>
+    <p style="margin-top:.8em">State the problem, collect the data, find what it shows, weigh the options, then act and measure. Try it: the Copper Table&#39;s owner is wondering, <b>&quot;Should we open for Sunday brunch?&quot;</b></p>
+    <div class="tps">
+      <div><h3>Think</h3><span class="t">3 minutes, on your own</span><p>Write one sentence for each step: Define, Gather, Analyze, Choose, Act and check. Be specific about the data in Gather.</p></div>
+      <div><h3>Pair</h3><span class="t">3 minutes, with a neighbor</span><p>Compare. Did you define the same goal? Which step was hardest to make specific?</p></div>
+      <div><h3>Share</h3><span class="t">With the class</span><p>What would you measure in &quot;Act and check&quot; to know whether brunch worked?</p></div>
+    </div>
+    <div class="warn"><b>One way it could go:</b>
+      <b>Define:</b> Would brunch add profit without hurting Saturday dinner? <b>Gather:</b> Sunday foot traffic nearby, competitors&#39; brunch prices, staff availability, ingredient costs. <b>Analyze:</b> estimate covers, average check, and added labor cost. <b>Choose:</b> run brunch as a four-week pilot (last Wednesday&#39;s go-live idea) instead of committing. <b>Act and check:</b> compare brunch profit and Saturday sales with the four weeks before.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Decision matrix">
+  <div class="inner">
+    <div class="kicker">Interactive</div>
+    <h2>A decision matrix: score, weight, multiply, add</h2>
+    <p>The owner has three ideas and wants to pick one. A weighted decision matrix makes the choice visible in four steps.</p>
+    <div class="mxsteps">
+      <div><b>1. List options</b>A, B, and C below.</div>
+      <div><b>2. Score each</b>1 (poor) to 5 (strong) on each criterion.</div>
+      <div><b>3. Weight criteria</b>How much each matters. Weights add to 100%.</div>
+      <div><b>4. Multiply and add</b>Score &times; weight, then total each row. Highest wins.</div>
+    </div>
+    <p style="margin:.4em 0 0"><b>Which owner are you?</b> Pick one and watch the weights and totals change.</p>
+    <div class="presets" id="mxPre">
+      <button type="button" data-w="60,20,20" aria-pressed="true">Profit first</button>
+      <button type="button" data-w="20,60,20" aria-pressed="false">Short on staff (ease matters)</button>
+      <button type="button" data-w="20,20,60" aria-pressed="false">Can&#39;t afford a mistake (risk matters)</button>
+      <button type="button" data-w="40,30,30" aria-pressed="false">Balanced</button>
+    </div>
+    <table class="wm" id="mxTab"></table>
+    <div class="warn" id="mxMsg" aria-live="polite"></div>
   </div>
 </section>
 
@@ -655,78 +797,6 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
-<section class="slide" data-title="Which system recorded it?">
-  <div class="inner">
-    <div class="kicker">Sort</div>
-    <h2>Where was this record created?</h2>
-    <p>Select a record, then select the system that captured it.</p>
-    <div class="pool" id="poolS" aria-label="Items to sort">
-<button class="item" draggable="true" data-ans="POS" aria-pressed="false">A table ordered two salmon dishes and a soup.</button>
-<button class="item" draggable="true" data-ans="POS" aria-pressed="false">A guest paid $84 and left a $16 tip.</button>
-<button class="item" draggable="true" data-ans="Reservations" aria-pressed="false">A party of six booked Saturday at 7:30.</button>
-<button class="item" draggable="true" data-ans="Reservations" aria-pressed="false">A guest noted a shellfish allergy for the booking.</button>
-<button class="item" draggable="true" data-ans="Delivery app" aria-pressed="false">An order was placed online with a 7-mile delivery.</button>
-<button class="item" draggable="true" data-ans="Delivery app" aria-pressed="false">A commission of 18% was charged on an order.</button>
-<button class="item" draggable="true" data-ans="Inventory" aria-pressed="false">Forty pounds of salmon arrived Tuesday morning.</button>
-<button class="item" draggable="true" data-ans="Inventory" aria-pressed="false">Six pounds of tomatoes were thrown out.</button>
-<button class="item" draggable="true" data-ans="Payroll" aria-pressed="false">A server worked a 6-hour shift.</button>
-<button class="item" draggable="true" data-ans="Payroll" aria-pressed="false">Overtime hours were approved for the cook.</button>
-    </div>
-    <div class="bins b5" id="binsS"><div class="bin" data-bin="POS" role="button" tabindex="0"><div class="bin-title">POS</div></div><div class="bin" data-bin="Reservations" role="button" tabindex="0"><div class="bin-title">Reservations</div></div><div class="bin" data-bin="Delivery app" role="button" tabindex="0"><div class="bin-title">Delivery app</div></div><div class="bin" data-bin="Inventory" role="button" tabindex="0"><div class="bin-title">Inventory</div></div><div class="bin" data-bin="Payroll" role="button" tabindex="0"><div class="bin-title">Payroll</div></div></div>
-    <div class="actions"><button class="btn" id="sortCheckS" type="button">Check my sort</button><button class="btn ghost" id="sortResetS" type="button">Start over</button><span class="feedback" id="sortFbS" aria-live="polite"></span></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Big Data">
-  <div class="inner">
-    <div class="kicker">Big Data</div>
-    <h2>Big Data is data too large, fast, or varied for ordinary tools</h2>
-    <p>The Copper Table has 120 orders in our file, which Excel handles easily. A national chain has billions. <b>Big Data</b> is described by three Vs.</p>
-    <div class="strat three">
-      <div><h3>Volume</h3><p>How much data there is.</p><p>Example: every order from 2,000 restaurants for five years.</p></div>
-      <div><h3>Velocity</h3><p>How fast data arrives and must be used.</p><p>Example: live orders and delivery locations updating every second.</p></div>
-      <div><h3>Variety</h3><p>How many different forms data takes.</p><p>Example: order tables, photos, reviews, and sensor readings.</p></div>
-    </div>
-    <div class="warn">Big Data does not mean better data. Large amounts of wrong data produce confident but wrong answers.</div>
-  </div>
-</section>
-
-<section class="slide" data-title="Data modeling">
-  <div class="inner">
-    <div class="kicker">Data modeling</div>
-    <h2>A data model organizes data into related tables</h2>
-    <p>Instead of repeating a dish&#39;s name and price on every order, a data model stores each fact once and links the tables with keys.</p>
-    <div class="strat">
-      <div><h3>Table (entity)</h3>A group of records about one kind of thing, such as Orders or Menu.</div>
-      <div><h3>Field (attribute)</h3>One piece of information about a record, such as Price.</div>
-      <div><h3>Primary key</h3>A field that uniquely identifies each record, such as ItemID.</div>
-      <div><h3>Foreign key</h3>A field that points to another table&#39;s primary key, such as ItemID in Orders.</div>
-    </div>
-    <div class="warn">Why bother? If the price of Salmon changes, you update one row in Menu instead of thousands of orders.</div>
-  </div>
-</section>
-
-<section class="slide" data-title="Which table?">
-  <div class="inner">
-    <div class="kicker">Sort</div>
-    <h2>Which table does each field belong to?</h2>
-    <p>Select a field, then select the table where it should be stored once.</p>
-    <div class="pool" id="poolT" aria-label="Items to sort">
-<button class="item" draggable="true" data-ans="Orders" aria-pressed="false">OrderDate</button>
-<button class="item" draggable="true" data-ans="Orders" aria-pressed="false">Qty</button>
-<button class="item" draggable="true" data-ans="Orders" aria-pressed="false">ChannelID</button>
-<button class="item" draggable="true" data-ans="Menu" aria-pressed="false">ItemName</button>
-<button class="item" draggable="true" data-ans="Menu" aria-pressed="false">Price</button>
-<button class="item" draggable="true" data-ans="Menu" aria-pressed="false">Cost</button>
-<button class="item" draggable="true" data-ans="Channels" aria-pressed="false">ChannelName</button>
-<button class="item" draggable="true" data-ans="Channels" aria-pressed="false">CommissionRate</button>
-<button class="item" draggable="true" data-ans="Channels" aria-pressed="false">IsThirdParty</button>
-    </div>
-    <div class="bins b3" id="binsT"><div class="bin" data-bin="Orders" role="button" tabindex="0"><div class="bin-title">Orders</div></div><div class="bin" data-bin="Menu" role="button" tabindex="0"><div class="bin-title">Menu</div></div><div class="bin" data-bin="Channels" role="button" tabindex="0"><div class="bin-title">Channels</div></div></div>
-    <div class="actions"><button class="btn" id="sortCheckT" type="button">Check my sort</button><button class="btn ghost" id="sortResetT" type="button">Start over</button><span class="feedback" id="sortFbT" aria-live="polite"></span></div>
-  </div>
-</section>
-
 <section class="slide" data-title="Data warehouse">
   <div class="inner">
     <div class="kicker">Data warehouse</div>
@@ -738,7 +808,7 @@ button.fbx:disabled{cursor:default}
       <div><h3>Transform</h3>Clean it: fix formats, remove duplicates, and match fields.</div>
       <div><h3>Load</h3>Save it in the warehouse, ready for reports.</div>
     </div>
-    <div class="warn">You already did a small version of ETL: you took the order export, cleaned it in Excel, and prepared it for analysis.</div>
+    <div class="warn">Later today you do a small version of ETL yourself: take the order export, clean it in Excel, and prepare it for analysis.</div>
   </div>
 </section>
 
@@ -766,7 +836,23 @@ button.fbx:disabled{cursor:default}
       <tr><td>Price</td><td>Menu price for one item</td><td>Currency</td><td>0 or more</td></tr>
       <tr><td>Channel</td><td>How the guest ordered</td><td>Text</td><td>Dine-in, Pickup, Delivery</td></tr>
       <tr><td>Qty</td><td>Number of that item ordered</td><td>Whole number</td><td>1 to 10</td></tr></table>
-    <div class="warn">Notice that Qty allows only 1 to 10. That rule would have caught the 40 in our data.</div>
+    <div class="warn">Notice that Qty allows only 1 to 10. Keep that rule in mind: it catches a problem in the project data you are about to see.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Final engagement: your team">
+  <div class="inner">
+    <div class="kicker">Assignment 3</div>
+    <h2>Final Consulting Engagement: meet your team</h2>
+    <p>The Copper Table&#39;s owner is hiring consulting teams this week. Today you get organized and get her data. Class time is short, so use it well.</p>
+    <p><b>Your teams are set.</b> I assigned them over the weekend based on your answers to Friday&#39;s team skills survey, so each team has a mix of strengths. Find your team and sit together.</p>
+    <div class="strat">
+      <div><h3>The team</h3>Teams of about four, built from Friday&#39;s survey. Sit together for the next three days and swap contact details today.</div>
+      <div><h3>The question</h3>Compare the business questions from your Client Discovery Briefs. Later today, once you see the data, your team will agree on one question it can answer: keep, modify, or replace.</div>
+      <div><h3>The work</h3>In class: clean, analyze, and visualize the data together. Outside class: the management deliverable and your slides.</div>
+      <div><h3>Friday, January 22</h3>A five-minute team presentation, then questions. Every team member should be ready to answer, with a Consultant Log in hand.</div>
+    </div>
+    <div class="warn">The full assignment and rubric are in Canvas. <b>Before next class:</b> install Tableau Public (instructions at the end of today&#39;s slides) so it is ready when we need it.</div>
   </div>
 </section>
 
@@ -780,7 +866,24 @@ button.fbx:disabled{cursor:default}
       <div><h3>The data</h3>Three months of orders: date, channel, item, quantity, price, and cost.</div>
       <div><h3>The deliverable</h3>A management deliverable and a five-minute team presentation, with a recommendation you can defend. This is Assignment 3.</div>
     </div>
-    <div class="warn">Today you prepare the data and add profit. Thursday you visualize it and build your case. Friday, during the final exam period, you present.</div>
+    <div class="warn">Today you prepare the data and add profit. Next class you visualize it in Tableau and build your case. Friday, during the final exam period, you present.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Team charter activity">
+  <div class="inner">
+    <div class="kicker">Activity &middot; in class &middot; about 15 minutes &middot; with your team</div>
+    <h2>Team Charter &amp; Candidate Questions</h2>
+    <p><b>This is Part 1 of Week 3 - Activity 2.</b> Part 2, the Data Dictionary and Preparation Record, comes at the end of class, once you have cleaned the data.</p>
+    <p>A team that agrees how it will work finishes better work. One person shares their screen; everyone fills in their own copy.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Open the <b>Activity - Team Charter</b> tab. In rows 6 to 9, list each member, the best way to reach them, and a starting role: <b>Analyst</b>, <b>Visualizer</b>, <b>Checker</b>, or <b>Writer</b>.</span></label>
+      <label><input type="checkbox"><span>In rows 14 to 17, each member adds the final business question from their Client Discovery Brief. Rate each: specific, answerable with data, matters to The Copper Table, could change a decision?</span></label>
+      <label><input type="checkbox"><span>In <b>B19</b>, choose your <b>two candidate questions</b>. Once you see the data, you&#39;ll keep, modify, or replace them.</span></label>
+      <label><input type="checkbox"><span>Agree on two team rules: where you keep shared files (<b>B21</b>) and what happens if someone misses a deadline (<b>B23</b>).</span></label>
+      <label><input type="checkbox"><span>Save the workbook. You submit Parts 1 and 2 together in <b>Week 3 - Activity 2</b> at the end of class.</span></label>
+    </div>
+    <p class="note">Completion credit. This leads to Assignment 3, Parts 1 and 2, and your team contribution statement.</p>
   </div>
 </section>
 
@@ -788,131 +891,11 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Final project</div>
     <h2>The order file</h2>
-    <p>Copy the data into Excel. If it lands in one column, use <b>Data</b>, <b>Text to Columns</b>, and choose Comma. This is sample data with no real guests.</p>
-    <textarea class="csvbox" id="csvData" readonly>OrderID,Date,Day,Channel,Item,Category,Qty,Price,Cost
-5001,10/6/25,Mon,Dine-in,Salmon,Entree,2,28,11
-5002,10/6/25,Mon,Dine-in,Soup,Starter,3,9,2
-5003,10/8/25,Wed,Dine-in,Steak,Entree,2,34,15
-5004,10/8/25,Wed,Dine-in,Soup,Starter,3,9,2
-5005,10/9/25,Thu,delivery,Tacos,Entree,1,15,4
-5006,10/10/25,Fri,Dine-in,Cake,Dessert,2,10,3
-5007,10/10/25,Fri,Dine-in,Salad,Starter,2,12,3
-5008,10/11/25,Sat,Delivery,Tacos,Entree,1,15,4
-5009,10/11/25,Sat,Delivery,Burger,Entree,1,16,5
-5010,10/12/25,Sun,Dine-in,Steak,Entree,4,34,15
-5011,10/12/25,Sun,Dine-in,Salad,Starter,1,12,3
-5012,10/13/25,Mon,delivery,Pasta,Entree,2,18,5
-5013,10/14/25,Tue,Dine-in,Soup,Starter,3,9,2
-5014,10/15/25,Wed,Dine-in,Burger,Entree,4,16,5
-5015,10/16/25,Thu,Dine-in,Pasta,Entree,40,18,5
-5016,10/16/25,Thu,DINE-IN,Steak,Entree,2,34,15
-5017,10/17/25,Fri,Dine-in,Salad,Starter,2,12,3
-5018,10/17/25,Fri,delivery,Tacos,Entree,1,15,4
-5019,10/18/25,Sat,Dine-in,Steak,Entree,2,34,15
-5020,10/18/25,Sat,Dine-in,Salad,Starter,2,12,3
-5021,10/21/25,Tue,Dine-in,Cake,Dessert,4,10,3
-5022,10/22/25,Wed,Delivery,Tacos,Entree,1,15,4
-5023,10/22/25,Wed,Delivery,Pasta,Entree,2,18,5
-5024,10/22/25,Wed,Pickup,Steak,Entree,1,34,15
-5025,10/23/25,Thu,Dine-in,Salmon,Entree,4,28,11
-5026,10/23/25,Thu,Dine-in,Steak,Entree,2,34,15
-5027,10/23/25,Thu,Delivery,Tacos,Entree,3,15,4
-5028,10/24/25,Fri,Pickup,Tacos,Entree,3,15,4
-5029,10/24/25,Fri,Delivery,Soup,Starter,1,9,2
-5030,10/25/25,Sat,Pickup,Salmon,Entree,1,28,11
-5030,10/25/25,Sat,Pickup,Salmon,Entree,1,28,11
-5031,10/25/25,Sat,Dine-in,Cake,Dessert,2,10,3
-5032,10/26/25,Sun,Dine-in,Burger,Entree,3,16,5
-5033,10/26/25,Sun,Dine-in,Salmon,Entree,2,28,11
-5034,10/27/25,Mon,Dine-in,Salad,Starter,3,12,3
-5035,10/28/25,Tue,Dine-in,Salad,Starter,1,12,3
-5036,10/28/25,Tue,Dine-in,Salmon,Entree,4,28,11
-5037,10/30/25,Thu,Delivery,Burger,Entree,1,16,5
-5038,10/31/25,Fri,DINE-IN,Salmon,Entree,1,28,11
-5039,10/31/25,Fri,Dine-in,Salmon,Entree,3,28,11
-5040,10/31/25,Fri,Dine-in,Steak,Entree,2,34,15
-5041,11/1/25,Sat,Dine-in,Salmon,Entree,4,28,11
-5042,11/1/25,Sat,Dine-in,Salmon,Entree,2,28,11
-5043,11/1/25,Sat,Pickup,Soup,Starter,1,9,2
-5044,11/1/25,Sat,Dine-in,Soup,Starter,3,9,2
-5045,11/2/25,Sun,Dine-in,Tacos,Entree,2,15,4
-5046,11/2/25,Sun,Delivery,Burger,Entree,2,16,5
-5047,11/4/25,Tue,Dine-in,Salad,Starter,2,12,3
-5048,11/6/25,Thu,Dine-in,Steak,Entree,2,34,15
-5049,11/6/25,Thu,Pickup,Salad,Starter,2,12,3
-5050,11/7/25,Fri,Dine-in,Soup,Starter,2,9,2
-5051,11/7/25,Fri,Dine-in,Steak,Entree,3,34,15
-5052,11/7/25,Fri,Delivery,Pasta,Entree,2,18,5
-5053,11/7/25,Fri,Dine-in,Salmon,Entree,2,28,11
-5054,11/8/25,Sat,delivery,Salad,Starter,1,12,3
-5055,11/8/25,Sat,Dine-in,Salmon,Entree,2,28,11
-5056,11/9/25,Sun,Dine-in,Salmon,Entree,2,28,11
-5057,11/9/25,Sun,Dine-in,Steak,Entree,2,34,15
-5058,11/9/25,Sun,Dine-in,Salad,Starter,3,12,3
-5059,11/10/25,Mon,Delivery,Tacos,Entree,1,15,4
-5060,11/11/25,Tue,Delivery,Burger,Entree,1,16,5
-5061,11/12/25,Wed,Dine-in,Burger,Entree,2,16,5
-5062,11/13/25,Thu,Delivery,Cake,Dessert,2,10,3
-5063,11/13/25,Thu,Dine-in,Salmon,Entree,4,28,11
-5064,11/16/25,Sun,Dine-in,Steak,Entree,3,34,15
-5065,11/16/25,Sun,Dine-in,Cake,Dessert,4,10,3
-5066,11/16/25,Sun,Dine-in,Salmon,Entree,4,28,11
-5067,11/19/25,Wed,Dine-in,Cake,Dessert,2,10,3
-5068,11/20/25,Thu,Delivery,Pasta,Entree,1,18,5
-5069,11/20/25,Thu,Delivery,Pasta,Entree,1,18,5
-5070,11/21/25,Fri,Delivery,Burger,Entree,1,16,5
-5071,11/21/25,Fri,Delivery,Salad,Starter,3,12,3
-5072,11/21/25,Fri,Delivery,Burger,Entree,1,16,5
-5073,11/22/25,Sat,Dine-in,Steak,Entree,3,34,15
-5074,11/22/25,Sat,Dine-in,Salmon,Entree,2,28,11
-5074,11/22/25,Sat,Dine-in,Salmon,Entree,2,28,11
-5075,11/23/25,Sun,Delivery,Burger,Entree,1,16,5
-5076,11/23/25,Sun,Pickup,Steak,Entree,1,34,15
-5077,11/24/25,Mon,Dine-in,Salad,Starter,2,12,3
-5078,11/27/25,Thu,Dine-in,Burger,Entree,2,16,5
-5079,11/30/25,Sun,Delivery,Tacos,Entree,2,15,4
-5080,12/2/25,Tue,Pickup,Burger,Entree,3,16,5
-5081,12/2/25,Tue,Dine-in,Pasta,Entree,2,18,5
-5082,12/4/25,Thu,Pickup,Pasta,Entree,2,18,5
-5083,12/5/25,Fri,Pickup,Pasta,Entree,2,18,5
-5084,12/5/25,Fri,Dine-in,Salmon,Entree,2,28,11
-5085,12/5/25,Fri,Delivery,Burger,Entree,1,16,5
-5086,12/6/25,Sat,Delivery,Steak,Entree,2,34,15
-5087,12/7/25,Sun,Delivery,Salmon,Entree,3,28,11
-5088,12/9/25,Tue,Dine-in,Salad,Starter,3,12,3
-5089,12/11/25,Thu,Dine-in,Pasta,Entree,2,18,5
-5090,12/11/25,Thu,Pickup,Cake,Dessert,1,10,3
-5091,12/11/25,Thu,Delivery,Salad,Starter,2,12,3
-5092,12/12/25,Fri,Delivery,Burger,Entree,1,16,5
-5093,12/13/25,Sat,Dine-in,Steak,Entree,1,34,15
-5094,12/13/25,Sat,Pickup,Salad,Starter,1,12,3
-5095,12/13/25,Sat,Dine-in,Salad,Starter,1,12,3
-5096,12/14/25,Sun,Dine-in,Soup,Starter,2,9,2
-5097,12/14/25,Sun,Delivery,Tacos,Entree,2,15,4
-5098,12/15/25,Mon,Dine-in,Steak,Entree,4,34,15
-5099,12/15/25,Mon,Delivery,Salmon,Entree,1,28,11
-5100,12/16/25,Tue,Delivery,Pasta,Entree,2,18,5
-5101,12/17/25,Wed,Delivery,Tacos,Entree,2,15,4
-5102,12/18/25,Thu,Dine-in,Steak,Entree,4,34,15
-5103,12/18/25,Thu,Delivery,Tacos,Entree,1,15,4
-5104,12/18/25,Thu,Delivery,Steak,Entree,3,34,15
-5105,12/19/25,Fri,Dine-in,Salmon,Entree,1,28,11
-5106,12/19/25,Fri,Delivery,Burger,Entree,1,16,5
-5107,12/20/25,Sat,Delivery,Tacos,Entree,2,15,4
-5108,12/20/25,Sat,Delivery,Soup,Starter,1,9,2
-5109,12/20/25,Sat,Dine-in,Soup,Starter,1,9,2
-5110,12/21/25,Sun,Dine-in,Salmon,Entree,2,28,11
-5111,12/21/25,Sun,Pickup,Burger,Entree,1,16,5
-5112,12/22/25,Mon,Pickup,Cake,Dessert,1,10,3
-5113,12/24/25,Wed,Delivery,Tacos,Entree,2,15,4
-5114,12/24/25,Wed,Delivery,Salad,Starter,1,12,3
-5115,12/27/25,Sat,Delivery,Tacos,Entree,1,15,4
-5116,12/27/25,Sat,Dine-in,Soup,Starter,3,9,2
-5117,12/27/25,Sat,Dine-in,Salmon,Entree,4,28,11
-5118,12/27/25,Sat,Delivery,Tacos,Entree,1,15,4
-5119,12/28/25,Sun,Dine-in,Burger,Entree,1,16,5
-5120,12/28/25,Sun,Dine-in,Tacos,Entree,3,15,4</textarea>
-    <div class="actions"><button class="btn" id="csvCopy" type="button">Copy the data</button><span class="feedback" id="csvFb" aria-live="polite"></span></div>
+    <p>Download <b>BUS2110_Week3_Tuesday_Workbook.xlsx</b> from Canvas (Week 3, Tuesday). The <b>Original Data</b> tab holds the export exactly as it came out of the POS system; leave it untouched. You work on the <b>Project Data</b> tab, a copy of the same 122 rows. This is sample data with no real guests.</p>
+    <table class="mini2"><tr><th>A OrderID</th><th>B Date</th><th>C Day</th><th>D Channel</th><th>E Item</th><th>F Category</th><th>G Qty</th><th>H Price</th><th>I Cost</th></tr>
+      <tr><td>5001</td><td>10/6/25</td><td>Mon</td><td>Dine-in</td><td>Salmon</td><td>Entree</td><td>2</td><td>28</td><td>11</td></tr>
+      <tr><td>5005</td><td>10/9/25</td><td>Thu</td><td>delivery</td><td>Tacos</td><td>Entree</td><td>1</td><td>15</td><td>4</td></tr>
+      <tr><td colspan="9" style="text-align:center;color:var(--muted)">&hellip; 122 rows, October to December &hellip;</td></tr></table>
     <div class="warn"><b>Fields:</b> Price is what the guest pays per item. Cost is what the kitchen spends on ingredients per item. Revenue is Qty times Price. Gross profit is Qty times (Price minus Cost).</div>
   </div>
 </section>
@@ -928,34 +911,17 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
-<section class="slide" data-title="Build a prompt">
-  <div class="inner">
-    <div class="kicker">Interactive</div>
-    <h2>Add parts and watch the prompt improve</h2>
-    <p>The task is always included. Switch the other parts on or off and compare.</p>
-    <div class="chips" id="pbChips">
-      <button class="btn ghost" type="button" data-p="role" aria-pressed="false">Role</button>
-      <button class="btn ghost" type="button" data-p="context" aria-pressed="false">Context</button>
-      <button class="btn ghost" type="button" data-p="format" aria-pressed="false">Format</button>
-      <button class="btn ghost" type="button" data-p="constraint" aria-pressed="false">Constraints</button>
-      <button class="btn ghost" type="button" data-p="example" aria-pressed="false">Example</button>
-    </div>
-    <div class="pbuild" id="pbOut" aria-live="polite"></div>
-    <div class="warn" id="pbMsg" aria-live="polite"></div>
-  </div>
-</section>
-
 <section class="slide" data-title="Plan with AI">
   <div class="inner">
     <div class="kicker">AI as a planner</div>
     <h2>Ask AI for a cleaning plan, then check it</h2>
-    <p>Open Gemini with your Elon account. Ask for a plan, not a cleaned file. Paste only the header row and the first 30 rows. This is sample data with no real guests.</p>
+    <p>Open Gemini with your Elon account. Ask for a plan, not a cleaned file. Copy the header row and the first 30 rows from the Project Data tab (A1:I31). This is sample data with no real guests.</p>
     <textarea class="csvbox" id="planPrompt" readonly style="height:170px">I am cleaning a restaurant order export. It is sample data with no real people. The columns are OrderID, Date, Day, Channel, Item, Category, Qty, Price, Cost. List the data-quality problems I should look for, grouped as duplicates, inconsistent formats, outliers, and missing values. For each one, tell me how to find it in Excel. Do not fix or change the data. Then tell me which of your suggestions I must verify myself.
 
 [paste the header row and the first 30 rows here]</textarea>
     <div class="actions"><button class="btn" type="button" data-copy="planPrompt">Copy the prompt</button><span class="feedback" aria-live="polite"></span></div>
     <div class="steps"><label><input type="checkbox"><span>Compare its list with the five problems you just found. What did it catch, and what did it miss or invent?</span></label><label><input type="checkbox"><span>Write down one suggestion you accepted and one you rejected, with your reason. You will need both for your Evidence Trail and your defense on Friday.</span></label></div>
-    <div class="warn">The AI has seen 30 rows. You are responsible for all 122. You clean the data yourself in Excel on the next slide.</div>
+    <div class="warn">The AI has seen 30 rows. You are responsible for all 122. You clean the data yourself in Excel next.</div>
   </div>
 </section>
 
@@ -963,8 +929,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Clean in Excel</div>
     <h2>Clean the project data</h2>
-    <p>Work on a copy of the file. Keep the original untouched.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>OrderID</td><td>Date</td><td>Channel</td><td>Item</td><td>Qty</td><td>Price</td></tr><tr><td class="n">5012</td><td>10/13/25</td><td>delivery</td><td>Pasta</td><td class="n">2</td><td class="n">18</td></tr><tr><td class="n">5015</td><td>10/16/25</td><td>Dine-in</td><td>Pasta</td><td class="n">40</td><td class="n">18</td></tr><tr><td class="n">5016</td><td>10/16/25</td><td>DINE-IN</td><td>Steak</td><td class="n">2</td><td class="n">34</td></tr><tr><td class="n">5030</td><td>10/25/25</td><td>Pickup</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr><tr><td class="n">5030</td><td>10/25/25</td><td>Pickup</td><td>Salmon</td><td class="n">1</td><td class="n">28</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Sort or filter and standardize Channel to <b>Dine-in</b>, <b>Pickup</b> or <b>Delivery</b>.</span></label><label><input type="checkbox"><span>Use <b>Remove Duplicates</b> on OrderID. There are two duplicate orders.</span></label><label><input type="checkbox"><span>Order 5015 should be Qty <b>2</b>. In the real world you would confirm this with the POS record. Fix it and note the change.</span></label><label><input type="checkbox"><span>Add a column <b>Revenue</b> with <code>=Qty*Price</code> and fill down.</span></label><label><input type="checkbox"><span>Check the total with <code>=SUM()</code> and the count of rows.</span></label></div></div>
+    <p>Work on the <b>Project Data</b> tab. The Original Data tab stays untouched so you can show what changed.</p>
+    <div class="xlsplit"><div><table class="mini2"><tr><th>OrderID</th><th>Channel (D)</th><th>Qty (G)</th></tr><tr><td>5012</td><td class="bad">delivery</td><td>2</td></tr><tr><td>5015</td><td>Dine-in</td><td class="bad">40</td></tr><tr><td>5016</td><td class="bad">DINE-IN</td><td>2</td></tr><tr><td class="bad">5030</td><td>Pickup</td><td>1</td></tr><tr><td class="bad">5030</td><td>Pickup</td><td>1</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Sort or filter and standardize Channel to <b>Dine-in</b>, <b>Pickup</b> or <b>Delivery</b>.</span></label><label><input type="checkbox"><span>Use <b>Data</b> &rarr; <b>Remove Duplicates</b> on OrderID. There are two duplicate orders.</span></label><label><input type="checkbox"><span>Order 5015 should be Qty <b>2</b>. In the real world you would confirm this with the POS record. Fix it and note the change.</span></label><label><input type="checkbox"><span>In <b>J2</b> (Revenue) enter <code>=G2*H2</code> and fill down.</span></label><label><input type="checkbox"><span>Check the row count and total revenue in the yellow cells at the right (<b>P2:P3</b>).</span></label></div></div>
     <div class="check">
       <label for="cl1"><b>How many orders remain after removing duplicates?</b></label>
       <input id="cl1" type="text" inputmode="decimal" placeholder="a number">
@@ -987,40 +953,12 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
-<section class="slide" data-title="First look: by channel">
-  <div class="inner">
-    <div class="kicker">Clean in Excel</div>
-    <h2>First look: by channel</h2>
-    <p>Now that the data is clean, filter by channel and use a Total Row to compare. Turn the data into a table with <b>Insert</b>, <b>Table</b> and turn on <b>Total Row</b>.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>Channel</td><td>Orders</td><td>Revenue</td></tr><tr><td>Dine-in</td><td>?</td><td>?</td></tr><tr><td>Delivery</td><td>?</td><td>?</td></tr><tr><td>Pickup</td><td>?</td><td>?</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Click inside your data and press <b>Ctrl+T</b> to make it a table. Check &quot;My table has headers.&quot;</span></label><label><input type="checkbox"><span>In <b>Table Design</b>, check <b>Total Row</b>.</span></label><label><input type="checkbox"><span>Use the Channel filter arrow to show only Delivery. Read the Revenue total and the row count.</span></label><label><input type="checkbox"><span>Repeat for Dine-in and Pickup.</span></label></div></div>
-    <div class="check">
-      <label for="fl1"><b>How many Delivery orders are there?</b></label>
-      <input id="fl1" type="text" inputmode="decimal" placeholder="a number">
-      <button class="btn" id="fl1Btn" type="button">Check</button>
-      <span class="feedback" id="fl1Fb" aria-live="polite"></span>
-    </div>
-    <div class="check">
-      <label for="fl2"><b>What is Delivery revenue? (Number only.)</b></label>
-      <input id="fl2" type="text" inputmode="decimal" placeholder="a dollar amount">
-      <button class="btn" id="fl2Btn" type="button">Check</button>
-      <span class="feedback" id="fl2Fb" aria-live="polite"></span>
-    </div>
-    <div class="check">
-      <label for="fl3"><b>What is Dine-in revenue? (Number only.)</b></label>
-      <input id="fl3" type="text" inputmode="decimal" placeholder="a dollar amount">
-      <button class="btn" id="fl3Btn" type="button">Check</button>
-      <span class="feedback" id="fl3Fb" aria-live="polite"></span>
-    </div>
-<div class="warn">Delivery is $1,075 of revenue from 41 orders. Hold that thought. Later today you will see how much of that is left after the delivery commission.</div>
-  </div>
-</section>
-
 <section class="slide" data-title="Excel project work: profit columns">
   <div class="inner">
     <div class="kicker">Excel project work</div>
     <h2>Excel project work: profit columns</h2>
-    <p>Add four columns to your cleaned order file. Delivery apps charge the Copper Table an 18% commission on each delivery order.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr><tr><td>OrderID</td><td>Date</td><td>Day</td><td>Channel</td><td>Item</td><td>Category</td><td>Qty</td><td>Price</td><td>Cost</td></tr><tr><td class="n">5001</td><td>10/6/25</td><td>Mon</td><td>Dine-in</td><td>Salmon</td><td>Entree</td><td class="n">2</td><td class="n">28</td><td class="n">11</td></tr><tr><td class="n">5005</td><td>10/9/25</td><td>Thu</td><td>Delivery</td><td>Tacos</td><td>Entree</td><td class="n">1</td><td class="n">15</td><td class="n">4</td></tr><tr><td class="n">5012</td><td>10/13/25</td><td>Mon</td><td>Delivery</td><td>Pasta</td><td>Entree</td><td class="n">2</td><td class="n">18</td><td class="n">5</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>In <b>J1</b> type Revenue. In <b>J2</b> enter <code>=G2*H2</code> and fill down.</span></label><label><input type="checkbox"><span>In <b>K1</b> type Gross profit. In <b>K2</b> enter <code>=G2*(H2-I2)</code> and fill down.</span></label><label><input type="checkbox"><span>In <b>L1</b> type Commission. In <b>L2</b> enter <code>=IF(D2=&quot;Delivery&quot;,0.18*J2,0)</code> and fill down.</span></label><label><input type="checkbox"><span>In <b>M1</b> type Profit after commission. In <b>M2</b> enter <code>=K2-L2</code> and fill down.</span></label><label><input type="checkbox"><span>Use <code>=SUM()</code> to total columns K, L and M.</span></label></div></div>
+    <p>Add three profit columns next to Revenue on the Project Data tab. Delivery apps charge the Copper Table an 18% commission on each delivery order.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr><tr><td>OrderID</td><td>Date</td><td>Day</td><td>Channel</td><td>Item</td><td>Category</td><td>Qty</td><td>Price</td><td>Cost</td></tr><tr><td class="n">5001</td><td>10/6/25</td><td>Mon</td><td>Dine-in</td><td>Salmon</td><td>Entree</td><td class="n">2</td><td class="n">28</td><td class="n">11</td></tr><tr><td class="n">5005</td><td>10/9/25</td><td>Thu</td><td>Delivery</td><td>Tacos</td><td>Entree</td><td class="n">1</td><td class="n">15</td><td class="n">4</td></tr><tr><td class="n">5012</td><td>10/13/25</td><td>Mon</td><td>Delivery</td><td>Pasta</td><td>Entree</td><td class="n">2</td><td class="n">18</td><td class="n">5</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Revenue is already in column J. In <b>K2</b> (Gross profit) enter <code>=G2*(H2-I2)</code> and fill down.</span></label><label><input type="checkbox"><span>In <b>L2</b> (Commission) enter <code>=IF(D2=&quot;Delivery&quot;,0.18*J2,0)</code> and fill down.</span></label><label><input type="checkbox"><span>In <b>M2</b> (Profit after commission) enter <code>=K2-L2</code> and fill down.</span></label><label><input type="checkbox"><span>Total columns K, L and M in the yellow cells <b>P4:P6</b>.</span></label></div></div>
     <div class="check">
       <label for="pf1"><b>What is total gross profit? (Number only.)</b></label>
       <input id="pf1" type="text" inputmode="decimal" placeholder="a dollar amount">
@@ -1047,8 +985,8 @@ button.fbx:disabled{cursor:default}
   <div class="inner">
     <div class="kicker">Excel project work</div>
     <h2>Excel project work: profit per order</h2>
-    <p>Compare channels on profit per order, not just total profit. Use your table, its filter arrow, and the Total Row.</p>
-    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Channel</td><td>Orders</td><td>Profit after commission</td><td>Profit per order</td></tr><tr><td>Dine-in</td><td>?</td><td>?</td><td>?</td></tr><tr><td>Delivery</td><td>?</td><td>?</td><td>?</td></tr><tr><td>Pickup</td><td>?</td><td>?</td><td>?</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>Filter Channel to <b>Dine-in</b>. Read the row count and the Total Row for column M.</span></label><label><input type="checkbox"><span>Repeat for Delivery and Pickup.</span></label><label><input type="checkbox"><span>In D2 enter <code>=C2/B2</code> for each channel.</span></label><label><input type="checkbox"><span>Format profit per order as <b>Currency</b> with 2 decimals.</span></label></div></div>
+    <p>Compare channels on profit per order, not just total profit. Use the <b>Channel Summary</b> tab. Get each channel&#39;s order count and profit with a filter on the Project Data tab, or with <code>COUNTIF</code> and <code>SUMIF</code>.</p>
+    <div class="xlsplit"><div><table class="dtab xlike"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>Channel</td><td>Orders</td><td>Profit after commission</td><td>Profit per order</td></tr><tr><td>Dine-in</td><td>?</td><td>?</td><td>?</td></tr><tr><td>Delivery</td><td>?</td><td>?</td><td>?</td></tr><tr><td>Pickup</td><td>?</td><td>?</td><td>?</td></tr></table></div><div class="steps"><label><input type="checkbox"><span>In <b>B2</b>: <code>=COUNTIF('Project Data'!D:D,A2)</code>. In <b>C2</b>: <code>=SUMIF('Project Data'!D:D,A2,'Project Data'!M:M)</code>. Fill down.</span></label><label><input type="checkbox"><span>Check one channel a second way: filter Project Data to it and compare.</span></label><label><input type="checkbox"><span>In D2 enter <code>=C2/B2</code> for each channel.</span></label><label><input type="checkbox"><span>Format profit per order as <b>Currency</b> with 2 decimals.</span></label></div></div>
     <div class="check">
       <label for="pp1"><b>What is the profit per order for Dine-in? (Number only.)</b></label>
       <input id="pp1" type="text" inputmode="decimal" placeholder="a dollar amount">
@@ -1067,44 +1005,35 @@ button.fbx:disabled{cursor:default}
       <button class="btn" id="pp3Btn" type="button">Check</button>
       <span class="feedback" id="pp3Fb" aria-live="polite"></span>
     </div>
+<p class="note">Record your answers on the <b>Checkpoints</b> tab.</p>
 <div class="warn">A dine-in order earns about $33. A delivery order earns about $13. Delivery is growing, so profit per order is being pulled down.</div>
   </div>
 </section>
 
 <section class="slide" data-title="Team data dictionary">
   <div class="inner">
-    <div class="kicker">Assignment 3 &middot; Know your data</div>
-    <h2>Start your team&#39;s data dictionary</h2>
-    <p>Before you analyze, show that you understand what you are working with. Start a sheet named <b>Dictionary</b> in your project workbook and write one row for each variable you will use.</p>
+    <div class="kicker">Activity &middot; Week 3 - Activity 2, Part 2 &middot; with your team</div>
+    <h2>Data Dictionary &amp; Preparation Record</h2>
+    <p>Before you analyze, show that you understand what you are working with. Finish the <b>Dictionary</b> tab: one row for each variable you will use.</p>
     <table class="dtab"><tr><th>Variable</th><th>What it represents</th><th>Type or format</th><th>Units or categories</th><th>Problems found</th><th>What an analyst should know</th></tr><tr><td>Channel</td><td>How the guest ordered</td><td>Text (category)</td><td>Dine-in, Pickup, Delivery</td><td>Mixed capitalization in 6 rows</td><td>Standardized before filtering</td></tr><tr><td>Qty</td><td>Number of that item on the order</td><td>Whole number</td><td>Items, 1 to 10</td><td>Order 5015 showed 40</td><td>Corrected to 2. Confirm with the POS record</td></tr><tr><td>Cost</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr></table>
-    <div class="steps"><label><input type="checkbox"><span>Finish the Cost row, then add rows for Date, Price, and every calculated field you create (Revenue so far).</span></label><label><input type="checkbox"><span>Below the table, list each change you made to the data today and why. That is your preparation record.</span></label><label><input type="checkbox"><span>One judgment call goes in every member&#39;s Consultant Log tonight: what you decided about order 5015 and how you would defend it.</span></label></div>
-    <div class="warn">The data dictionary and preparation record are Part 2 of the Final Consulting Engagement. Keep them in the workbook your whole team uses.</div>
+    <div class="steps"><label><input type="checkbox"><span>Finish the Cost row, then add rows for Date, Price, and every calculated field you created (Revenue, Gross profit, Commission, Profit after commission).</span></label><label><input type="checkbox"><span>Under the table, list each change you made to the data today and why. That is your <b>preparation record</b>.</span></label><label><input type="checkbox"><span>Each member: write one judgment you made about preparing or interpreting the data (for example, order 5015) and how you would defend it. Put it in your Consultant Log too.</span></label><label><input type="checkbox"><span>Submit Parts 1 and 2 in <b>Week 3 - Activity 2</b> in Canvas: one member attaches a screenshot of the Dictionary tab and preparation record; every member submits a text entry.</span></label></div>
+    <div class="warn">Completion credit. This is Part 2 of the Final Consulting Engagement (Know Your Data). Keep the workbook where your whole team can reach it.</div>
   </div>
 </section>
 
-<section class="slide" data-title="Good question">
+<section class="slide" data-title="Install Tableau Public">
   <div class="inner">
-    <div class="kicker">Project analysis</div>
-    <h2>Which question can this data answer?</h2>
-    <p>Good analysis starts with a question the data can really answer.</p>
-<div class="q" data-quiz>
-<p></p>
-<div class="opts"><button class="opt">Why do guests dislike our service?</button><button class="opt" data-right>Which channel earns the most profit per order?</button><button class="opt">Will our competitors open next year?</button><button class="opt">What are guests thinking when they order?</button></div>
-<p class="explain">The file holds orders, items, prices, costs, and channels. It can show profit per order by channel. It cannot show opinions or competitors.</p>
-</div>
-  </div>
-</section>
-
-<section class="slide" data-title="Your call">
-  <div class="inner">
-    <div class="kicker">Decide</div>
-    <h2>Order 5015 shows a quantity of 40</h2>
-    <p>One Pasta order shows Qty 40, but the Copper Table has never sold more than a few at a time. What do you do?</p>
-<div class="q" data-quiz>
-<p></p>
-<div class="opts"><button class="opt">Delete the row so it does not distort the totals.</button><button class="opt">Change it to 2 without telling anyone.</button><button class="opt" data-right>Flag it, check the POS record or ask the manager, correct it, and note the change.</button><button class="opt">Leave it in because it is in the data.</button></div>
-<p class="explain">Check the source system. Your correction should be documented so others can follow what you did and why.</p>
-</div>
+    <div class="kicker">Before next class &middot; on your own laptop</div>
+    <h2>Download Tableau Public</h2>
+    <p>Tableau is the visualization tool your team will use for the project. The free version is called <b>Tableau Public</b> (the app is Tableau Desktop Public Edition). It runs on <b>Windows and Mac</b>, not Chromebooks or iPads.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Go to <b>tableau.com/products/public/download</b>.</span></label>
+      <label><input type="checkbox"><span>Enter your Elon email and select the download button. The site detects whether you are on Windows or Mac.</span></label>
+      <label><input type="checkbox"><span>Open the downloaded installer, accept the license, and select <b>Install</b>. On a Mac, drag Tableau Public into Applications if asked.</span></label>
+      <label><input type="checkbox"><span>Open Tableau Public. On the start page, under <b>Connect</b>, you should see <b>Microsoft Excel</b> and <b>Text file</b>. If you do, you&#39;re ready.</span></label>
+      <label><input type="checkbox"><span>Optional: create a free Tableau Public profile at public.tableau.com. You only need it if you want to publish a view online.</span></label>
+    </div>
+    <div class="warn"><b>Remember Day 9:</b> anything you <i>publish</i> to Tableau Public is visible to anyone on the internet. Save your project work on your own computer with <b>File &rarr; Save As</b> and never publish the Copper Table data. If the install fails or you don&#39;t have a Windows or Mac laptop, tell me before next class.</div>
   </div>
 </section>
 
@@ -1119,7 +1048,7 @@ button.fbx:disabled{cursor:default}
       <div class="entryhead" aria-label="Entry heading">
         <div><b>Date:</b> <span class="blank"></span></div>
         <div><b>Log #:</b> <span class="blank"></span></div>
-        <div><b>Topic:</b> From Data to Business Intelligence</div>
+        <div><b>Topic:</b> Analytics, Data, and the Project</div>
       </div>
     </div>
     <div class="qstrip" aria-label="Today's questions">
@@ -1129,8 +1058,8 @@ button.fbx:disabled{cursor:default}
       <div class="on">VERIFY<small>How do I know?</small></div>
       <div class="on">DEFEND<small>Could I explain and defend this?</small></div>
     </div>
-    <div class="prompts"><div><span class="tag">KNOW</span><p>Name three source systems at the Copper Table and one thing each records.</p></div><div><span class="tag">DO</span><p>Describe how you cleaned the project data in Excel, step by step.</p></div><div><span class="tag">DECIDE</span><p>Order 5015 shows Qty 40. What did you do and why?</p></div><div><span class="tag">VERIFY</span><p>How did you check that your cleaned total of $4,916 is right?</p></div><div><span class="tag">DEFEND</span><p>A classmate says, "Dirty data is fine because the totals are close." Defend or challenge that claim.</p></div></div>
-    <div class="warn"><b>Looking ahead:</b> tomorrow we use Tableau and run the project lab. Save your cleaned data with the profit columns as an Excel workbook, and make sure Tableau opens on your laptop tonight.</div>
+    <div class="prompts"><div><span class="tag">KNOW</span><p>Trace one Copper Table order from the source system to a warehouse to a BI dashboard.</p></div><div><span class="tag">DO</span><p>Describe how you cleaned the project data and built the profit columns, step by step.</p></div><div><span class="tag">DECIDE</span><p>Order 5015 shows Qty 40. What did your team do, and why?</p></div><div><span class="tag">VERIFY</span><p>How did you check that your cleaned revenue total of $4,916 is right?</p></div><div><span class="tag">DEFEND</span><p>A classmate says, &quot;The data decides, so priorities do not matter.&quot; Use the decision matrix to defend or challenge that claim.</p></div></div>
+    <div class="warn"><b>Looking ahead:</b> next class is Tableau and the project lab. Save your workbook with the cleaned data and profit columns, and make sure Tableau Public opens on your laptop.</div>
   </div>
 </section>
 
@@ -1256,58 +1185,34 @@ button.fbx:disabled{cursor:default}
   }
 
 
-  makeSort('poolS','binsS','sortCheckS','sortResetS','sortFbS',10);
-  makeSort('poolV','binsV','sortCheckV','sortResetV','sortFbV',9);
-  makeSort('poolT','binsT','sortCheckT','sortResetT','sortFbT',9);
+  makeSort('poolY','binsY','sortCheckY','sortResetY','sortFbY',9);
+
+  (function(){
+    const O=[['A. Weekend dine-in promotion',[5,4,4]],['B. Expand delivery',[2,3,3]],['C. Pickup discount',[3,5,5]]];
+    const C=['Profit impact','Ease','Low risk'];
+    const tab=document.getElementById('mxTab'),msg=document.getElementById('mxMsg'),pre=document.getElementById('mxPre');
+    function r(w){
+      const W=w.map(x=>x/100);
+      const tot=O.map(o=>o[1].reduce((a,s,k)=>a+s*W[k],0));const best=tot.indexOf(Math.max(...tot));
+      let h='<tr><th>Option</th>'+C.map((c,k)=>'<th>'+c+'<small>weight '+w[k]+'%</small></th>').join('')+'<th>Total</th></tr>';
+      h+=O.map((o,i)=>'<tr'+(i===best?' class="win"':'')+'><td>'+o[0]+'</td>'+o[1].map((s,k)=>'<td>'+s+' &times; '+W[k].toFixed(2)+' = <b>'+(s*W[k]).toFixed(1)+'</b></td>').join('')+'<td class="tot">'+tot[i].toFixed(1)+'</td></tr>').join('');
+      tab.innerHTML=h;
+      msg.innerHTML='<b>'+O[best][0]+'</b> wins with '+tot[best].toFixed(1)+' out of 5. The scores never changed; only the owner&#39;s priorities did. Notice that B never wins: it scores lowest on every criterion, so no weighting can rescue it.';
+    }
+    pre.querySelectorAll('button').forEach(b=>b.onclick=()=>{pre.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r(b.dataset.w.split(',').map(Number))});
+    r([60,20,20]);
+  })();
+
   hotGame('dirtyBox','dirtyCheck','dirtyReset','dirtyFb','dirtyRev');
   numCheck('cl1','cl1Btn','cl1Fb',[120],'Correct: 120 orders. 122 rows minus 2 duplicates.','Not quite. The file has 122 rows and 2 duplicates.');
   numCheck('cl2','cl2Btn','cl2Fb',[4916],'Correct: $4,916.','Not quite. Fix the duplicates and the Qty 40, then sum Qty times Price.');
-  numCheck('cl3','cl3Btn','cl3Fb',[5684],'Correct: $5,684. The dirty file overstates revenue by $768.','Not quite. Sum Qty times Price over all 122 rows without fixing anything.');
-  numCheck('fl1','fl1Btn','fl1Fb',[41],'Correct: 41 Delivery orders.','Not quite. Filter Channel to Delivery and count the rows.');
-  numCheck('fl2','fl2Btn','fl2Fb',[1075],'Correct: $1,075.','Not quite. Filter to Delivery and read the Revenue total.');
-  numCheck('fl3','fl3Btn','fl3Fb',[3499],'Correct: $3,499.','Not quite. Filter to Dine-in and read the Revenue total.');
-  function copyBtn(btn,ta,fb){document.getElementById(btn).onclick=()=>{const t=document.getElementById(ta);t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.getElementById(fb).textContent=ok?'Copied.':'Selected. Press Ctrl+C (or Cmd+C) to copy.'}}
-  copyBtn('csvCopy','csvData','csvFb');
-  (function(){
-    const o=document.getElementById('jOrders'),m=document.getElementById('jMenu'),msg=document.getElementById('jMsg');
-    o.addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]');if(!tr)return;
-      o.querySelectorAll('tr').forEach(r=>r.classList.remove('on'));m.querySelectorAll('tr').forEach(r=>r.classList.remove('on'));
-      tr.classList.add('on');const k=tr.dataset.k,mr=m.querySelector('tr[data-k="'+k+'"]');mr.classList.add('on');
-      const c=tr.children,d=mr.children;
-      msg.innerHTML='Order '+c[0].textContent+' has ItemID <b>'+k+'</b>. In Menu, <b>'+k+'</b> is '+d[1].textContent+' at $'+d[2].textContent+'. So the order is worth '+c[1].textContent+' &times; $'+d[2].textContent+' = <b>$'+(+c[1].textContent*+d[2].textContent)+'</b>.';
-    });
-  })();
-  (function(){
-    const t=document.getElementById('ddT'),fb=document.getElementById('ddFb');
-    document.getElementById('ddCheck').onclick=()=>{let n=0;const sel=[...t.querySelectorAll('select')];
-      sel.forEach(s=>{const ok=s.value===s.dataset.a;s.style.outline=ok?'3px solid #4a9a62':(s.value?'3px solid #d98a2b':'');if(ok)n++});
-      fb.textContent=n+' of '+sel.length+' correct.'+(n===sel.length?' Nice work.':'')};
-  })();
-
-  makeSort('poolT','binsT','sortCheckT','sortResetT','sortFbT',8);
-
-  // prompt builder
-  (function(){
-    const P={role:'You are a social media manager for a family-owned restaurant.',context:'The audience is local families. Brunch runs 10 am to 2 pm, and the signature dish is lemon ricotta pancakes.',task:'Write a Facebook post announcing The Copper Table&#39;s new Sunday brunch.',format:'Write one short paragraph followed by three hashtags.',constraint:'Keep it under 60 words and do not mention prices.',example:'Match this tone: &quot;We&#39;re thrilled to share this with you!&quot;'};
-    const order=['role','context','task','format','constraint','example'];
-    const on={task:true};const btns=[...document.querySelectorAll('#pbChips button')],out=document.getElementById('pbOut'),msg=document.getElementById('pbMsg');
-    function render(){
-      out.innerHTML=order.filter(k=>on[k]).map(k=>'<p><span class="tag">'+k+'</span> '+P[k]+'</p>').join('');
-      const n=Object.keys(on).filter(k=>on[k]).length;
-      msg.innerHTML=n<=1?'<b>Task only.</b> The AI must guess the audience, voice, length, and layout. Expect a generic result.':(n<6?'<b>'+n+' of 6 parts.</b> Each part you add removes a guess. Compare what the AI would have to assume now.':'<b>All 6 parts.</b> A detailed prompt gives the AI little room to guess. You still need to verify the facts it writes.');
-    }
-    btns.forEach(b=>b.onclick=()=>{const k=b.dataset.p;on[k]=!on[k];b.setAttribute('aria-pressed',!!on[k]);b.classList.toggle('ghost',!on[k]);render()});
-    render();
-  })();
-
-
-numCheck('pf1','pf1Btn','pf1Fb',[3152],'Correct: $3,152.','Not quite. Sum the Gross profit column, Qty times (Price minus Cost).');
-numCheck('pf2','pf2Btn','pf2Fb',[193.5],'Correct: $193.50. That is 18% of $1,075 in delivery revenue.','Not quite. Sum the Commission column. Only Delivery orders have commission.');
-numCheck('pf3','pf3Btn','pf3Fb',[2958.5],'Correct: $2,958.50.','Not quite. Gross profit minus commission.');
-
-numCheck('pp1','pp1Btn','pp1Fb',[33.09],'Correct: $33.09. That is $2,184 over 66 orders.','Not quite. Filter to Dine-in. Divide profit after commission by the number of orders.');
-numCheck('pp2','pp2Btn','pp2Fb',[13.23],'Correct: $13.23. That is $542.50 over 41 orders.','Not quite. Filter to Delivery. Divide profit after commission by the number of orders.');
-numCheck('pp3','pp3Btn','pp3Fb',[17.85],'Correct: $17.85. That is $232 over 13 orders.','Not quite. Filter to Pickup. Divide profit after commission by the number of orders.');
+  numCheck('cl3','cl3Btn','cl3Fb',[5684],'Correct: $5,684. The dirty file overstates revenue by $768.','Not quite. Use the Original Data tab: sum Qty times Price over all 122 rows without fixing anything.');
+  numCheck('pf1','pf1Btn','pf1Fb',[3152],'Correct: $3,152.','Not quite. Sum the Gross profit column, Qty times (Price minus Cost).');
+  numCheck('pf2','pf2Btn','pf2Fb',[193.5],'Correct: $193.50. That is 18% of $1,075 in delivery revenue.','Not quite. Sum the Commission column. Only Delivery orders have commission.');
+  numCheck('pf3','pf3Btn','pf3Fb',[2958.5],'Correct: $2,958.50.','Not quite. Gross profit minus commission.');
+  numCheck('pp1','pp1Btn','pp1Fb',[33.09],'Correct: $33.09. That is $2,184 over 66 orders.','Not quite. Divide Dine-in profit after commission by the number of Dine-in orders.');
+  numCheck('pp2','pp2Btn','pp2Fb',[13.23],'Correct: $13.23. That is $542.50 over 41 orders.','Not quite. Divide Delivery profit after commission by the number of Delivery orders.');
+  numCheck('pp3','pp3Btn','pp3Fb',[17.85],'Correct: $17.85. That is $232 over 13 orders.','Not quite. Divide Pickup profit after commission by the number of Pickup orders.');
 })();
 </script>
 <script>
