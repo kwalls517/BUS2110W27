@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Day 15: Make the Recommendation</title>
+<title>Final Exam Period: Present and Defend</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -616,7 +616,7 @@ button.fbx:disabled{cursor:default}
 </head>
 <body>
 <header class="bar">
-  <div class="course">BUS 2110 / Week 3, Thursday</div>
+  <div class="course">BUS 2110 / Week 3, Friday (Final Exam Period)</div>
   <div class="tools">
     <button id="fsBtn" type="button" title="Full screen (F)">Full screen</button>
   </div>
@@ -626,97 +626,31 @@ button.fbx:disabled{cursor:default}
 
 <section class="slide title-slide" data-title="Welcome">
   <div class="inner">
-    <div class="kicker">Week 3 &middot; Make the Recommendation</div>
+    <div class="kicker">Week 3 &middot; Final Exam Period</div>
     <h1>Technology gives you data.<span>Information gives you insight. Decisions give it purpose.</span></h1>
-    <p class="lede">Today is our last class meeting. You finish your story, rehearse your presentation, and practice defending it. Friday, during the final exam period, you present to the Copper Table.</p>
+    <p class="lede">Today your team presents its recommendation and defends its reasoning. This is the day the whole course points to.</p>
     <div class="agenda">
-      <div><h3>The course arc</h3>Technology, information, decision</div>
-      <div><h3>Friday</h3>What presentation day looks like</div>
-      <div><h3>Storyline</h3>Order your presentation</div>
-      <div><h3>Practice timer</h3>Five minutes, five parts</div>
-      <div><h3>Slide quality</h3>Good design or a problem</div>
-      <div><h3>Defend your work</h3>Strong and weak answers</div>
-      <div><h3>Self-assessment</h3>Where you stand</div>
-      <div><h3>Log it</h3>Consultant Log entry #13</div>
+      <div><h3>Makeup exam</h3>Certification makeup, if you need it</div>
+      <div><h3>Before you present</h3>Say how you did the work</div>
+      <div><h3>Presentations</h3>Five minutes, then questions</div>
+      <div><h3>Activity 5</h3>Questions for other teams</div>
+      <div><h3>Peer evaluation</h3>Confidential, in Canvas</div>
+      <div><h3>Log it</h3>Consultant Log entry #14 and Week 3 reflection</div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="The arc">
+<section class="slide" data-title="Certification makeup">
   <div class="inner">
-    <div class="kicker">Course wrap</div>
-    <h2>Technology, then information, then decisions</h2>
-    <div class="chevs4" style="grid-template-columns:repeat(3,1fr)"><div class="chv">Technology</div><div class="chv">Information</div><div class="chv">Decision</div></div>
-    <div class="strat three">
-      <div><h3>Technology</h3>Hardware, software, networks, the cloud, and AI: the tools that capture and move data.</div>
-      <div><h3>Information</h3>Data that has been cleaned, organized, and analyzed so it answers a question.</div>
-      <div><h3>Decision</h3>A choice a person makes and stands behind, using the information.</div>
+    <div class="kicker">Excel certification</div>
+    <h2>Certification makeup exam</h2>
+    <p>If you were absent on Tuesday, or I approved a retake, this is your makeup. Teams present first, so the makeup runs at the time I announce. Same exam, same rules: classroom computers, no AI, no notes, 700 out of 1,000 to pass, and the clock starts after the tutorial.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span>Have your <b>Certiport username and password</b> written down. Compass does not fill them in.</span></label>
+      <label><input type="checkbox"><span>On a classroom computer, go to <b>appsanywhere.elon.edu</b> and launch <b>Compass Cloud</b>.</span></label>
+      <label><input type="checkbox"><span>Sign in with your Certiport details, then <b>stop and wait</b> for the exam code from me.</span></label>
     </div>
-    <div class="warn">Every step can fail. Bad technology loses data, bad data gives false information, and bad judgment wastes good information.</div>
-  </div>
-</section>
-
-<section class="slide" data-title="Which layer?">
-  <div class="inner">
-    <div class="kicker">Sort</div>
-    <h2>Technology, information, or decision?</h2>
-    <p>Select an item from the Copper Table story, then select where it belongs.</p>
-    <div class="pool" id="poolL" aria-label="Items to sort">
-<button class="item" draggable="true" data-ans="Technology" aria-pressed="false">The POS system that records each order.</button>
-<button class="item" draggable="true" data-ans="Technology" aria-pressed="false">The delivery app that sends orders to the kitchen.</button>
-<button class="item" draggable="true" data-ans="Technology" aria-pressed="false">A cloud service that stores the order history.</button>
-<button class="item" draggable="true" data-ans="Information" aria-pressed="false">Profit per order by channel: $33.09, $13.23, and $17.85.</button>
-<button class="item" draggable="true" data-ans="Information" aria-pressed="false">A cleaned order file with duplicates removed.</button>
-<button class="item" draggable="true" data-ans="Information" aria-pressed="false">A chart showing delivery orders rising each month.</button>
-<button class="item" draggable="true" data-ans="Decision" aria-pressed="false">Adding a minimum order for delivery.</button>
-<button class="item" draggable="true" data-ans="Decision" aria-pressed="false">Choosing not to discount dine-in weekends.</button>
-<button class="item" draggable="true" data-ans="Decision" aria-pressed="false">Deciding to track profit per order every month.</button>
-    </div>
-    <div class="bins b3" id="binsL"><div class="bin" data-bin="Technology" role="button" tabindex="0"><div class="bin-title">Technology</div></div><div class="bin" data-bin="Information" role="button" tabindex="0"><div class="bin-title">Information</div></div><div class="bin" data-bin="Decision" role="button" tabindex="0"><div class="bin-title">Decision</div></div></div>
-    <div class="actions"><button class="btn" id="sortCheckL" type="button">Check my sort</button><button class="btn ghost" id="sortResetL" type="button">Start over</button><span class="feedback" id="sortFbL" aria-live="polite"></span></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Storyline">
-  <div class="inner">
-    <div class="kicker">Presentation</div>
-    <h2>Put the story in order</h2>
-    <p>Select the parts of a consulting presentation in the order you would present them. Select a numbered part to undo it.</p>
-    <div class="ordbox" id="ordBox">
-      <button type="button" data-pos="5"><span class="no"></span>Recommendation</button>
-      <button type="button" data-pos="2"><span class="no"></span>Data and method</button>
-      <button type="button" data-pos="6"><span class="no"></span>Risks and next steps</button>
-      <button type="button" data-pos="1"><span class="no"></span>The question</button>
-      <button type="button" data-pos="4"><span class="no"></span>Evidence chart</button>
-      <button type="button" data-pos="3"><span class="no"></span>Key finding</button>
-    </div>
-    <div class="actions"><button class="btn" id="ordCheck" type="button">Check</button><button class="btn ghost" id="ordReset" type="button">Start over</button><span class="feedback" id="ordFb" aria-live="polite"></span></div>
-    <div class="warn">Lead with the finding, not the process. The owner wants the answer first and the proof right after.</div>
-  </div>
-</section>
-
-<section class="slide" data-title="Practice timer">
-  <div class="inner">
-    <div class="kicker">Presentation</div>
-    <h2>Five minutes, five parts</h2>
-    <p>Practice with your team. The timer shows which part you should be in. Compare it with the plan on the <b>Timer</b> tab in yesterday&#39;s (Wednesday) workbook.</p>
-    <div class="phase" id="tmPhase">Ready</div>
-    <div class="timer" id="tmClock" aria-live="off">0:00</div>
-    <div class="actions" style="justify-content:center"><button class="btn" id="tmGo" type="button">Start</button><button class="btn ghost" id="tmReset" type="button">Reset</button></div>
-    <table class="rub"><tr><th>Part</th><th>Time</th><th>Goal</th></tr>
-      <tr><td>The question</td><td>0:00 to 0:30</td><td>What the owner asked</td></tr>
-      <tr><td>Data and method</td><td>0:30 to 1:30</td><td>What you used and how you cleaned it</td></tr>
-      <tr><td>Findings</td><td>1:30 to 3:00</td><td>Two or three numbers with charts</td></tr>
-      <tr><td>Recommendation</td><td>3:00 to 4:30</td><td>The action and why</td></tr>
-      <tr><td>Risks and next steps</td><td>4:30 to 5:00</td><td>What could go wrong and how you will check</td></tr></table>
-  </div>
-</section>
-
-<section class="slide" data-title="Slide quality">
-  <div class="inner">
-    <div class="kicker">Presentation</div>
-    <h2>Good slide or a problem?</h2>
-<div class="dilist"><div class="di five" data-ans="Good"><p>A slide title that states the finding: &quot;Delivery earns $20 less per order than dine-in&quot;.</p><div class="dibtns"><button type="button" data-pick="Good">Good practice</button><button type="button" data-pick="Problem">Problem</button></div><p class="diwhy">A title that makes the point guides the audience.</p></div><div class="di five" data-ans="Problem"><p>A slide with an 80-word paragraph that you read aloud.</p><div class="dibtns"><button type="button" data-pick="Good">Good practice</button><button type="button" data-pick="Problem">Problem</button></div><p class="diwhy">Reading dense text loses the room.</p></div><div class="di five" data-ans="Good"><p>A bar chart with labeled axes and the delivery bar highlighted.</p><div class="dibtns"><button type="button" data-pick="Good">Good practice</button><button type="button" data-pick="Problem">Problem</button></div><p class="diwhy">Labels and one highlight make the point at a glance.</p></div><div class="di five" data-ans="Problem"><p>Six different colors with no legend.</p><div class="dibtns"><button type="button" data-pick="Good">Good practice</button><button type="button" data-pick="Problem">Problem</button></div><p class="diwhy">Color without meaning confuses.</p></div><div class="di five" data-ans="Good"><p>A recommendation that includes the $13.23 and $33.09 figures.</p><div class="dibtns"><button type="button" data-pick="Good">Good practice</button><button type="button" data-pick="Problem">Problem</button></div><p class="diwhy">A number makes the recommendation concrete and checkable.</p></div></div>
+    <div class="warn">If you are not taking the makeup, you may leave after the presentations, your Activity 5 submission, your peer evaluation, and your Log it entry.</div>
   </div>
 </section>
 
@@ -734,30 +668,10 @@ button.fbx:disabled{cursor:default}
   </div>
 </section>
 
-<section class="slide" data-title="Defend your work">
-  <div class="inner">
-    <div class="kicker">Defend</div>
-    <h2>Strong answer or weak answer?</h2>
-    <p>A skeptical owner asks questions. Which answers hold up?</p>
-<div class="dilist"><div class="di five" data-ans="Strong"><p>&quot;Why not stop delivery?&quot; &mdash; &quot;Delivery still earns $542.50, and some guests only order that way. I would raise what each order earns instead.&quot;</p><div class="dibtns"><button type="button" data-pick="Strong">Strong answer</button><button type="button" data-pick="Weak">Weak answer</button></div><p class="diwhy">It uses a number, respects the trade-off, and proposes something specific.</p></div><div class="di five" data-ans="Weak"><p>&quot;Why not stop delivery?&quot; &mdash; &quot;Because it is popular.&quot;</p><div class="dibtns"><button type="button" data-pick="Strong">Strong answer</button><button type="button" data-pick="Weak">Weak answer</button></div><p class="diwhy">Popularity is not the measure. It has no evidence.</p></div><div class="di five" data-ans="Strong"><p>&quot;How do you know the data is right?&quot; &mdash; &quot;I removed two duplicates, fixed one Qty, and matched my totals in Excel and Tableau.&quot;</p><div class="dibtns"><button type="button" data-pick="Strong">Strong answer</button><button type="button" data-pick="Weak">Weak answer</button></div><p class="diwhy">It names what was done and how it was checked.</p></div><div class="di five" data-ans="Weak"><p>&quot;How do you know the data is right?&quot; &mdash; &quot;The AI said so.&quot;</p><div class="dibtns"><button type="button" data-pick="Strong">Strong answer</button><button type="button" data-pick="Weak">Weak answer</button></div><p class="diwhy">AI is not a source of truth. You must verify.</p></div><div class="di five" data-ans="Strong"><p>&quot;What if you are wrong?&quot; &mdash; &quot;We would see profit per order stay flat after a month. Then we would try the dine-in offer instead.&quot;</p><div class="dibtns"><button type="button" data-pick="Strong">Strong answer</button><button type="button" data-pick="Weak">Weak answer</button></div><p class="diwhy">It names how you would find out and what you would do.</p></div></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Practice questions">
-  <div class="inner">
-    <div class="kicker">Defend</div>
-    <h2>Practice with a tough question</h2>
-    <p>Select the button for a question. Answer it aloud with a number before you look at the hint. Then write your team&#39;s best answers on the <b>Defend</b> tab of today&#39;s workbook (BUS2110_Week3_Thursday_Workbook.xlsx in Canvas).</p>
-    <div class="qbox" id="qText" aria-live="polite">Select Ask me to begin.</div>
-    <div class="actions"><button class="btn" id="qAsk" type="button">Ask me</button><button class="btn ghost" id="qHint" type="button">Show a hint</button></div>
-    <div class="warn" id="qHintBox" hidden></div>
-  </div>
-</section>
-
 <section class="slide" data-title="Team presentations">
   <div class="inner">
-    <div class="kicker">Friday &middot; Presentation and defense</div>
-    <h2>Friday: team presentations</h2>
+    <div class="kicker">Presentation and defense</div>
+    <h2>Team presentations</h2>
     <p>Each team has five minutes to present and about five minutes of questions. Roughly an hour for the whole class.</p>
     <div class="strat">
       <div><h3>Present</h3>Question, data and method, findings, recommendation, risks. Lead with the finding.</div>
@@ -765,70 +679,37 @@ button.fbx:disabled{cursor:default}
       <div><h3>Your log</h3>Bring your Consultant Log to the front. You may be asked to return to an earlier entry and explain how your thinking developed.</div>
       <div><h3>A new fact</h3>You may be handed one new piece of information and asked how it changes your interpretation or recommendation.</div>
     </div>
-    <div class="warn"><b>While other teams present:</b> on Friday you complete Activity 5 (next slide). Good questions ask for evidence, not opinions.</div>
+    <div class="warn"><b>While other teams present:</b> complete Activity 5 (next slide). Good questions ask for evidence, not opinions.</div>
   </div>
 </section>
 
 <section class="slide" data-title="Questions for other teams">
   <div class="inner">
-    <div class="kicker">Friday &middot; Week 3 - Activity 5 &middot; during the presentations</div>
+    <div class="kicker">Activity &middot; Week 3 - Activity 5 &middot; during the presentations</div>
     <h2>Questions for Other Teams</h2>
-    <p>A preview of Friday. Listen the way a manager would. Your job is to decide whether you trust each recommendation and what you would still need to know.</p>
+    <p>Listen the way a manager would. Your job is to decide whether you trust each recommendation and what you would still need to know.</p>
     <div class="steps">
-      <label><input type="checkbox"><span>On Friday, open the <b>Activity - Questions for Teams</b> tab in today&#39;s workbook (bring it with you). One row per team that presents (not your own).</span></label>
+      <label><input type="checkbox"><span>Open the <b>Activity - Questions for Teams</b> tab in Thursday&#39;s workbook (BUS2110_Week3_Thursday_Workbook.xlsx). One row per team that presents (not your own).</span></label>
       <label><input type="checkbox"><span>Column B: one question about their <b>evidence, data, or verification</b>. Avoid questions that ask what they &quot;think.&quot;</span></label>
       <label><input type="checkbox"><span>Column C: one thing you learned, or one choice you would have made differently.</span></label>
       <label><input type="checkbox"><span>After the last presentation, copy your rows into <b>Week 3 - Activity 5</b> in Canvas (text entry).</span></label>
-      <label><input type="checkbox"><span>Then complete your confidential <b>Peer Evaluation</b> in Canvas. It is a separate assignment.</span></label>
     </div>
     <div class="warn"><b>Weak:</b> &quot;What made you choose delivery?&quot; <b>Strong:</b> &quot;Your $13.23 per delivery order: did that include the 18% commission, and did it match in Tableau?&quot;</div>
     <p class="note">Completion credit. Leads to Assignment 3, Part 9 (Presentation &amp; Defense).</p>
   </div>
 </section>
 
-<section class="slide" data-title="Self-assessment">
+<section class="slide" data-title="Peer evaluation">
   <div class="inner">
-    <div class="kicker">Reflection</div>
-    <h2>Where do you stand?</h2>
-    <p>Rate yourself from 1 (not yet) to 5 (confident) on each area of your Consultant Log. Then fill in the <b>Self-Assessment</b> tab: for each habit, say where you are and point to evidence from your own work.</p>
-    <div class="slbl"><b>KNOW</b><input id="saK" type="range" min="1" max="5" value="3"><span id="saKv"></span></div>
-    <div class="slbl"><b>DO</b><input id="saD" type="range" min="1" max="5" value="3"><span id="saDv"></span></div>
-    <div class="slbl"><b>DECIDE</b><input id="saC" type="range" min="1" max="5" value="3"><span id="saCv"></span></div>
-    <div class="slbl"><b>VERIFY</b><input id="saV" type="range" min="1" max="5" value="3"><span id="saVv"></span></div>
-    <div class="slbl"><b>DEFEND</b><input id="saF" type="range" min="1" max="5" value="3"><span id="saFv"></span></div>
-    <div class="warn" id="saMsg" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Course evaluations">
-  <div class="inner">
-    <div class="kicker">Your turn to give feedback</div>
-    <h2>Course evaluations: help shape the next class</h2>
-    <p>You have spent three weeks giving evidence for your claims. Now I&#39;m asking for yours. Your course evaluation is anonymous, and I only see the results after grades are submitted. I read every comment and use them to redesign the course.</p>
+    <div class="kicker">After the presentations</div>
+    <h2>Peer evaluation: confidential, in Canvas</h2>
+    <p>Your teammates&#39; contributions are part of how the project is graded. Open the <b>Peer Evaluation</b> in Canvas and rate each teammate, including yourself.</p>
     <div class="steps">
-      <label><input type="checkbox"><span>Open the course evaluation link from your Elon email or Canvas, on your phone or laptop.</span></label>
-      <label><input type="checkbox"><span>Take the next <b>10 minutes</b> to complete it now, while the course is fresh.</span></label>
-      <label><input type="checkbox"><span>Be specific in the comments. Name what to keep and what to change.</span></label>
+      <label><input type="checkbox"><span>Rate each person on what they actually did: analysis, visuals, writing, checking, showing up, meeting deadlines.</span></label>
+      <label><input type="checkbox"><span>For each person, write one specific sentence: what they contributed, or what they could have done differently.</span></label>
+      <label><input type="checkbox"><span>Be honest. Your answers are confidential; your teammates will not see them.</span></label>
     </div>
-    <div class="strat three">
-      <div><h3>Less helpful</h3><p>&quot;Good class.&quot;</p><p>&quot;Too much work.&quot;</p></div>
-      <div><h3>More helpful</h3><p>&quot;The Copper Table data made Excel make sense because every formula answered a real question.&quot;</p></div>
-      <div><h3>Also helpful</h3><p>&quot;The GMetrix practice exam helped most. One more timed practice before the certification would have helped me more than another review slide.&quot;</p></div>
-    </div>
-    <div class="warn">Think about what helped you learn: the Consultant Log, the Copper Table project, the in-class activities, the slides, the Excel practice and certification prep, the AI and verification work. Then tell me what you would change for the next group of students.</div>
-  </div>
-</section>
-
-<section class="slide" data-title="Your final call">
-  <div class="inner">
-    <div class="kicker">Decide</div>
-    <h2>The owner loves delivery growth and dislikes your finding</h2>
-    <p>Your data shows delivery earns far less per order. She asks you to soften it. What do you do?</p>
-<div class="q" data-quiz>
-<p></p>
-<div class="opts"><button class="opt">Remove the profit-per-order slide so she is happy.</button><button class="opt" data-right>Present the evidence clearly, acknowledge what delivery does well, and recommend how to improve its profit.</button><button class="opt">Tell her she is wrong and that delivery is bad.</button><button class="opt">Say the data is uncertain so she can decide.</button></div>
-<p class="explain">A good consultant is honest about the evidence and constructive about what to do next. Softening a finding until it disappears helps no one.</p>
-</div>
+    <div class="warn"><b>Specific beats general.</b> &quot;Great teammate&quot; tells me little. &quot;Built both Tableau views and checked every number against Excel&quot; tells me a lot.</div>
   </div>
 </section>
 
@@ -856,7 +737,7 @@ button.fbx:disabled{cursor:default}
       <div class="entryhead" aria-label="Entry heading">
         <div><b>Date:</b> <span class="blank"></span></div>
         <div><b>Log #:</b> <span class="blank"></span></div>
-        <div><b>Topic:</b> Make the Recommendation</div>
+        <div><b>Topic:</b> Present and Defend</div>
       </div>
     </div>
     <div class="qstrip" aria-label="Today's questions">
@@ -867,7 +748,7 @@ button.fbx:disabled{cursor:default}
       <div class="on">DEFEND<small>Could I explain and defend this?</small></div>
     </div>
     <div class="prompts"><div><span class="tag">KNOW</span><p>Describe how technology, information, and decisions connect, using the Copper Table.</p></div><div><span class="tag">DO</span><p>Which analysis and visuals did you finish for the project?</p></div><div><span class="tag">DECIDE</span><p>State your final recommendation in one sentence with a number.</p></div><div><span class="tag">VERIFY</span><p>How did you confirm your key numbers?</p></div><div><span class="tag">DEFEND</span><p>Write the toughest question you were asked and your answer.</p></div></div>
-    <div class="warn"><b>Looking back:</b> choose one habit from this course that you will keep, and write why.</div>
+    <div class="warn"><b>Week 3 reflection:</b> reread your entries from this week. Choose one habit from this course that you will keep, and write why.</div>
   </div>
 </section>
 
@@ -881,7 +762,8 @@ button.fbx:disabled{cursor:default}
   <button class="navbtn" id="next" type="button">Next</button>
 </footer>
 
-<script>
+<script>(function(){var g=document.getElementById.bind(document);document.getElementById=function(i){return g(i)||document.createElement('div')}})();
+
 (function(){
   const slides=[...document.querySelectorAll('.slide')];
   const dots=document.getElementById('dots');
@@ -1019,15 +901,7 @@ button.fbx:disabled{cursor:default}
     document.getElementById('qAsk').onclick=()=>{let k;do{k=Math.floor(Math.random()*Q.length)}while(k===i&&Q.length>1);i=k;qt.textContent=Q[i][0];hb.hidden=true};
     document.getElementById('qHint').onclick=()=>{if(i<0){qt.textContent='Select Ask me first.';return}hb.textContent=Q[i][1];hb.hidden=false};
   })();
-  (function(){
-    const ids=[['saK','KNOW','Review the vocabulary in your log and explain two terms out loud.'],['saD','DO','Redo one Excel step from this week without notes.'],['saC','DECIDE','Write your recommendation again using finding, so what, action, and risk.'],['saV','VERIFY','Pick one number and prove it a second way.'],['saF','DEFEND','Practice the question timer with a teammate.']];
-    const m=document.getElementById('saMsg');
-    function r(){const v=ids.map(x=>+document.getElementById(x[0]).value);ids.forEach((x,k)=>document.getElementById(x[0]+'v').textContent=v[k]);
-      const lo=Math.min(...v),w=ids.filter((x,k)=>v[k]===lo);
-      if(lo===5){m.innerHTML='You rate yourself confident in everything. Test that: ask a teammate to quiz you on your weakest slide.';return}
-      m.innerHTML='Your lowest rating is <b>'+w.map(x=>x[1]).join(' and ')+'</b>. Next step: '+w[0][2]}
-    ids.forEach(x=>document.getElementById(x[0]).oninput=r);r();
-  })();
+
 
 })();
 </script>
